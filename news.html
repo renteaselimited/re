@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News & Updates | RE World by Rentease Limited</title>
+<meta name="description" content="Latest news, updates and insights from RE World and Rentease Limited about aerial work platforms, equipment, and industry developments.">
+<meta name="theme-color" content="#4A4949">
+<link rel="icon" type="image/png" href="images/re-logo.png">
+<!-- Fonts -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css">
+<link rel="stylesheet" href="css/grid-preview.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/rent.css">
+<style>
+/* News Page Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(202, 32, 38, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 5px rgba(202, 32, 38, 0.2);
+  }
+}
+
+.re-animate-fade-up {
+  opacity: 0;
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+.re-animate-scale {
+  opacity: 0;
+  animation: fadeInScale 0.6s ease forwards;
+}
+
+.re-animate-left {
+  opacity: 0;
+  animation: slideInLeft 0.7s ease forwards;
+}
+
+.re-animate-right {
+  opacity: 0;
+  animation: slideInRight 0.7s ease forwards;
+}
+
+.re-animate-delay-1 { animation-delay: 0.1s; }
+.re-animate-delay-2 { animation-delay: 0.2s; }
+.re-animate-delay-3 { animation-delay: 0.3s; }
+.re-animate-delay-4 { animation-delay: 0.4s; }
+.re-animate-delay-5 { animation-delay: 0.5s; }
+.re-animate-delay-6 { animation-delay: 0.6s; }
+
+/* News Hero */
+.re-news-hero {
+  position: relative;
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  background: linear-gradient(135deg, var(--re-ink) 0%, var(--re-ink-deep) 100%);
+  color: var(--re-paper);
+  overflow: hidden;
+}
+
+.re-news-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--re-accent) 0%, transparent 70%);
+  opacity: 0.1;
+}
+
+.re-news-hero__pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Featured News Card */
+.re-featured-news {
+  position: relative;
+  border-radius: 8px;
+  background: var(--re-white);
+  box-shadow: 0 20px 60px -20px rgba(58,57,57,.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border-left: 5px solid var(--re-accent);
+}
+
+.re-featured-news:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 80px -20px rgba(58,57,57,.4);
+}
+
+.re-featured-news__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--re-accent);
+  color: var(--re-on-accent);
+  padding: 0.4rem 1rem;
+  font-family: var(--re-f-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.re-featured-news__content {
+  padding: 2.5rem;
+}
+
+.re-featured-news__date {
+  font-family: var(--re-f-mono);
+  font-size: 0.85rem;
+  color: var(--re-accent);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.re-featured-news__title {
+  font-family: var(--re-f-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  color: var(--re-ink);
+}
+
+.re-featured-news__summary {
+  color: var(--re-steel);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+  font-size: 1.05rem;
+}
+
+/* News Grid */
+.re-news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 767px) {
+  .re-news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.re-news-card {
+  background: var(--re-white);
+  border-radius: 8px;
+  border: 1px solid var(--re-line);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.re-news-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--re-accent);
+  transition: height 0.3s ease;
+}
+
+.re-news-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px -12px rgba(58,57,57,.25);
+  border-color: var(--re-accent);
+}
+
+.re-news-card:hover::before {
+  height: 100%;
+}
+
+.re-news-card__header {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--re-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.re-news-card__category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--re-paper-2);
+  color: var(--re-ink);
+  padding: 0.35rem 0.85rem;
+  font-family: var(--re-f-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.re-news-card__date {
+  font-family: var(--re-f-mono);
+  font-size: 0.8rem;
+  color: var(--re-steel);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.re-news-card__content {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.re-news-card__title {
+  font-family: var(--re-f-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+  color: var(--re-ink);
+  transition: color 0.3s ease;
+}
+
+.re-news-card:hover .re-news-card__title {
+  color: var(--re-accent);
+}
+
+.re-news-card__summary {
+  color: var(--re-steel);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.re-news-card__footer {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.re-news-card__read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--re-ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.re-news-card__read-more .re-ico {
+  transition: transform 0.3s ease;
+}
+
+.re-news-card:hover .re-news-card__read-more {
+  color: var(--re-accent);
+  gap: 0.6rem;
+}
+
+.re-news-card:hover .re-news-card__read-more .re-ico {
+  transform: translateX(4px);
+}
+
+/* Category Filter */
+.re-category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.re-category-filter__btn {
+  padding: 0.6rem 1.25rem;
+  font-family: var(--re-f-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--re-ink);
+  background: var(--re-white);
+  border: 1.5px solid var(--re-line);
+  border-radius: var(--re-radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.re-category-filter__btn:hover {
+  border-color: var(--re-ink);
+  background: var(--re-paper-2);
+}
+
+.re-category-filter__btn.is-active {
+  background: var(--re-accent);
+  border-color: var(--re-accent);
+  color: var(--re-on-accent);
+}
+
+/* Newsletter Section */
+.re-newsletter {
+  background: linear-gradient(135deg, var(--re-ink) 0%, var(--re-ink-deep) 100%);
+  color: var(--re-paper);
+  border-radius: 8px;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.re-newsletter::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(202,32,38,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.re-newsletter__form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.re-newsletter__input {
+  flex: 1;
+  min-width: 250px;
+  padding: 0.9rem 1.25rem;
+  font-family: var(--re-f-body);
+  font-size: 1rem;
+  background: var(--re-white);
+  border: 1.5px solid transparent;
+  border-radius: var(--re-radius);
+  color: var(--re-ink);
+}
+
+.re-newsletter__input:focus {
+  outline: none;
+  border-color: var(--re-accent);
+}
+
+.re-newsletter__btn {
+  padding: 0.9rem 2rem;
+  font-family: var(--re-f-body);
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--re-accent);
+  color: var(--re-on-accent);
+  border: 1.5px solid var(--re-accent);
+  border-radius: var(--re-radius);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.re-newsletter__btn:hover {
+  background: var(--re-accent-dark);
+  border-color: var(--re-accent-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .re-animate-fade-up,
+  .re-animate-scale,
+  .re-animate-left,
+  .re-animate-right {
+    animation: none;
+    opacity: 1;
+  }
+  .re-featured-news,
+  .re-news-card {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+<a class="re-skip" href="#main">Skip to content</a>
+
+<!-- SVG SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-scissor" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="58" width="60" height="9"/><circle cx="38" cy="71" r="4"/><circle cx="82" cy="71" r="4"/><path d="M36 58 84 44M84 58 36 44M36 44 84 30M84 44 36 30"/><rect x="28" y="24" width="64" height="6"/><path d="M30 24V12h60v12M50 12v12M70 12v12"/></g></symbol>
+    <symbol id="i-artic" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="56" width="42" height="10"/><circle cx="21" cy="70" r="4"/><circle cx="45" cy="70" r="4"/><path d="M24 56v-8h20v8"/><path d="M34 48 56 26l32 4"/><circle cx="56" cy="26" r="2.4"/><path d="M88 30h6"/><rect x="94" y="18" width="16" height="13"/><path d="M94 25h16"/></g></symbol>
+    <symbol id="i-tele" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="56" width="42" height="10"/><circle cx="21" cy="70" r="4"/><circle cx="45" cy="70" r="4"/><path d="M24 56v-8h20v8"/><path d="M34 48 92 14"/><path d="M34 51 66 32"/><rect x="92" y="4" width="16" height="13"/><path d="M92 11h16"/></g></symbol>
+    <symbol id="i-spider" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="54" width="28" height="9"/><path d="M48 60 30 72h-6M72 60l18 12h6M52 63l-8 10M68 63l8 10"/><path d="M60 54 74 30l28-8"/><rect x="100" y="10" width="14" height="12"/><path d="M100 16h14"/></g></symbol>
+    <symbol id="i-truck" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 62V52h66v10M78 62V44h16l8 10v8z"/><path d="M84 47h8l5 7H84z"/><circle cx="26" cy="66" r="6"/><circle cx="90" cy="66" r="6"/><path d="M32 62h52"/><path d="M28 52 42 22l36-8"/><rect x="78" y="4" width="15" height="12"/><path d="M78 10h15"/></g></symbol>
+    <symbol id="i-mast" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="58" width="40" height="9"/><circle cx="48" cy="71" r="4"/><circle cx="72" cy="71" r="4"/><path d="M56 58V20h8v38M60 20v38"/><rect x="46" y="16" width="30" height="5"/><path d="M48 16V6h26v10"/></g></symbol>
+    <symbol id="i-pallet" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 60h70M14 66h70"/><rect x="82" y="40" width="16" height="30"/><path d="M90 40 100 12M96 12h10"/><circle cx="20" cy="71" r="3"/><circle cx="90" cy="73" r="3"/></g></symbol>
+    <symbol id="i-weld" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="22" width="54" height="42"/><circle cx="36" cy="40" r="7"/><path d="M36 40l4-4M52 34h14M52 42h14M52 50h14M30 22v-6h34v6"/><path d="M74 52c18 0 14 18 30 14l6-8"/></g></symbol>
+    <symbol id="i-power" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="20" width="60" height="48"/><path d="M44 20v-6h32v6"/><path d="M63 28 53 45h10l-5 15 14-19H62z"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 10c0 2 2 4.5 5 5l1.2-1.2-1.8-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-1.8z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<!-- TOP BAR -->
+<div class="re-topbar">
+  <div class="container re-topbar__row">
+    <p class="re-topbar__alert"><span class="re-dot" aria-hidden="true"></span>24/7 breakdown <a data-cfg="phone" href="#">+91</a></p>
+    <ul class="re-topbar__links">
+      <li><a data-cfg="whatsapp" href="#" target="_blank" rel="noopener"><svg class="re-ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a></li>
+      <li><a data-cfg="email" href="#"><svg class="re-ico" aria-hidden="true"><use href="#i-mail"/></svg><span data-cfg-text="email">email</span></a></li>
+      <li><a href="index.html#dealers"><svg class="re-ico" aria-hidden="true"><use href="#i-pin"/></svg>Depots</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="re-header" data-re="nav">
+  <div class="container re-header__row">
+    <a class="re-logo" href="index.html" aria-label="RE World, home">
+      <img class="re-logo__img" src="images/re-logo.png" alt="RE" width="64" height="44">
+      <span class="re-logo__word">World<small>Rentease Limited</small></span>
+    </a>
+
+    <nav class="re-nav" id="re-nav" aria-label="Main">
+      <ul class="re-nav__list">
+        <li class="re-nav__item has-mega">
+          <button class="re-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-buy">Buy</button>
+          <div class="re-mega" id="mega-buy">
+            <div class="re-mega__col">
+              <p class="re-mega__label">New equipment</p>
+              <a href="index.html#buy?family=RELift"><strong>RELift</strong><span>Booms, scissors, spiders, masts, truck mounts</span></a>
+              <a href="index.html#buy?family=RE Move"><strong>RE Move</strong><span>Pallet trucks, forklifts, stackers, duct lifts</span></a>
+              <a href="index.html#buy?family=RE Weld"><strong>RE Weld</strong><span>Welding equipment</span></a>
+              <a href="index.html#buy?family=RE Power"><strong>RE Power</strong><span>Power stations</span></a>
+            </div>
+            <div class="re-mega__col">
+              <p class="re-mega__label">Pre-owned</p>
+              <a href="index.html#buy?family=RE Used"><strong>RE Used</strong><span>Inspected ex-fleet booms, scissors, masts and spiders</span></a>
+              <p class="re-mega__label mt">Spare parts</p>
+              <a href="index.html#parts"><strong>RE Parts</strong><span>Genuine spare parts with exploded diagrams</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="re-nav__item has-mega">
+          <button class="re-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-rent">Rent</button>
+          <div class="re-mega re-mega--narrow" id="mega-rent">
+            <div class="re-mega__col">
+              <p class="re-mega__label">Aerial work platforms</p>
+              <a href="index.html#rent?cat=boom"><strong>Boom lift</strong></a>
+              <a href="index.html#rent?cat=scissor"><strong>Scissor lift</strong></a>
+              <a href="index.html#rent?cat=vertical"><strong>Vertical lift</strong></a>
+              <a href="index.html#rent?cat=spider"><strong>Spider lift</strong></a>
+            </div>
+            <div class="re-mega__col">
+              <p class="re-mega__label">Renting with Rentease</p>
+              <a href="index.html#rent"><strong>Rentals overview</strong></a>
+              <a href="index.html#rent?s=rent-how"><strong>How it works</strong></a>
+            </div>
+          </div>
+        </li>
+        <li class="re-nav__item has-mega">
+          <button class="re-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-svc">Services</button>
+          <div class="re-mega re-mega--narrow" id="mega-svc">
+            <div class="re-mega__col">
+              <p class="re-mega__label">Fleet support</p>
+              <a href="index.html#services?s=svc-depot"><strong>Depot management</strong></a>
+              <a href="index.html#services?s=svc-maint"><strong>Maintenance plans</strong></a>
+              <a href="index.html#services?s=svc-field"><strong>Field service and repair</strong></a>
+            </div>
+            <div class="re-mega__col">
+              <p class="re-mega__label">Training</p>
+              <a href="index.html#services?s=trn-operator"><strong>MEWP operator training</strong></a>
+              <a href="index.html#services?s=trn-demo"><strong>Demonstration training</strong></a>
+            </div>
+          </div>
+        </li>
+        <li class="re-nav__item has-mega">
+          <button class="re-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-company">Company</button>
+          <div class="re-mega re-mega--narrow" id="mega-company">
+            <div class="re-mega__col">
+              <p class="re-mega__label">About</p>
+              <a href="about.html"><strong>About Us</strong><span>Our story, mission and values</span></a>
+              <a href="news.html"><strong>News</strong><span>Latest updates and announcements</span></a>
+            </div>
+            <div class="re-mega__col">
+              <p class="re-mega__label">Join us</p>
+              <a href="index.html#careers"><strong>Careers</strong><span>Open positions and culture</span></a>
+              <a href="index.html#dealers"><strong>Depots &amp; dealers</strong><span>Find a location near you</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="re-nav__item"><a href="index.html#safety">Safety hub</a></li>
+      </ul>
+    </nav>
+
+    <div class="re-header__cta">
+      <a class="re-btn re-btn--line d-none d-xl-inline-flex" data-cfg="phone" href="#"><svg class="re-ico" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+      <a class="re-btn re-btn--amber" href="index.html#contact">Get a quote</a>
+      <button class="re-burger" type="button" aria-controls="re-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- NEWS HERO -->
+<section class="re-news-hero">
+  <div class="re-news-hero__pattern"></div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <p class="re-eyebrow re-animate-fade-up" style="color:rgba(255,255,255,0.7);">News &amp; Updates</p>
+        <h1 class="re-display re-animate-fade-up re-animate-delay-1" style="color:var(--re-paper);">Stay informed with<br>the latest from RE.</h1>
+        <p class="re-lead re-animate-fade-up re-animate-delay-2" style="color:rgba(255,255,255,0.85);">Industry insights, product launches, company updates, and expert perspectives on work at height.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED NEWS -->
+<section class="re-section re-section--tight">
+  <div class="container">
+    <div class="re-section__head">
+      <div class="re-animate-fade-up">
+        <p class="re-eyebrow">Featured</p>
+        <h2 class="re-h2">Latest highlight</h2>
+      </div>
+    </div>
+    <div class="re-featured-news re-animate-scale re-animate-delay-1">
+      <div class="re-featured-news__content">
+        <span class="re-featured-news__badge">
+          <svg class="re-ico" aria-hidden="true"><use href="#i-star"/></svg>
+          Featured
+        </span>
+        <time class="re-featured-news__date" datetime="2026-09-22">
+          <svg class="re-ico" aria-hidden="true"><use href="#i-calendar"/></svg>
+          September 22, 2026
+        </time>
+        <h3 class="re-featured-news__title">RE Makes a Strong Debut at bauma CONEXPO INDIA 2026</h3>
+        <p class="re-featured-news__summary">Four exciting days, hundreds of conversations and one important new beginning for RE. bauma CONEXPO INDIA 2026 marked the official public debut of our brand, featuring RE-Lift, RE-Move and RE-Weld equipment.</p>
+        <a class="re-btn re-btn--amber" href="#" target="_blank" rel="noopener">Read full story <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY FILTER -->
+<section class="re-section">
+  <div class="container">
+    <div class="re-section__head">
+      <div class="re-animate-fade-up">
+        <p class="re-eyebrow">All News</p>
+        <h2 class="re-h2">Browse by category</h2>
+      </div>
+    </div>
+    <div class="re-category-filter re-animate-fade-up re-animate-delay-1">
+      <button class="re-category-filter__btn is-active" data-category="all">All</button>
+      <button class="re-category-filter__btn" data-category="product">Products</button>
+      <button class="re-category-filter__btn" data-category="company">Company</button>
+      <button class="re-category-filter__btn" data-category="industry">Industry</button>
+      <button class="re-category-filter__btn" data-category="safety">Safety</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS GRID -->
+<section class="re-section re-section--tight">
+  <div class="container">
+    <div class="re-news-grid" id="news-grid">
+      <!-- News items will be loaded dynamically from news-data.js -->
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="re-section">
+  <div class="container">
+    <div class="re-newsletter re-animate-scale">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <p class="re-eyebrow">Stay connected</p>
+          <h2 class="re-h2">Get the latest updates</h2>
+          <p style="color:rgba(255,255,255,0.8);margin-top:1rem;">Subscribe to our newsletter for industry insights, product news, and exclusive content delivered to your inbox.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="re-newsletter__form" onsubmit="return false;">
+            <input type="email" class="re-newsletter__input" placeholder="Enter your email address" required>
+            <button type="submit" class="re-newsletter__btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="re-cta">
+  <div class="container re-cta__row">
+    <h2 class="re-h2 re-animate-fade-up">Have a question about our news?</h2>
+    <div class="re-actions re-animate-fade-up re-animate-delay-1">
+      <a class="re-btn re-btn--amber re-btn--lg" href="index.html#contact">Contact us</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="re-footer">
+  <div class="re-footer__stripe" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="re-logo re-logo--light" href="index.html" aria-label="RE World, home"><img class="re-logo__img" src="images/re-logo.png" alt="RE" width="64" height="44"><span class="re-logo__word">World<small>Rentease Limited</small></span></a>
+        <p class="re-footer__about">Equipment sales, rental, service and training for work at height and material handling. Navi Mumbai, India.</p>
+        <a class="re-btn re-btn--amber" data-cfg="phone" href="#"><svg class="re-ico" aria-hidden="true"><use href="#i-phone"/></svg>24/7 breakdown line</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="re-footer__h">Buy</p>
+        <ul><li><a href="index.html#buy?family=RELift">RELift</a></li><li><a href="index.html#buy?family=RE Move">RE Move</a></li><li><a href="index.html#buy?family=RE Weld">RE Weld</a></li><li><a href="index.html#buy?family=RE Power">RE Power</a></li><li><a href="index.html#buy?family=RE Used">RE Used</a></li><li><a href="index.html#parts">RE Parts</a></li></ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="re-footer__h">Rent and services</p>
+        <ul><li><a href="index.html#rent">Rentals</a></li><li><a href="index.html#services?s=svc-maint">Maintenance</a></li><li><a href="index.html#services?s=svc-field">Field service</a></li><li><a href="index.html#services?s=svc-parts">Parts</a></li><li><a href="index.html#services?s=trn-operator">Training</a></li></ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="re-footer__h">Company</p>
+        <ul><li><a href="about.html">About us</a></li><li><a href="news.html">News</a></li><li><a href="index.html#careers">Careers</a></li><li><a href="index.html#dealers">Depots and dealers</a></li><li><a href="index.html#safety">Safety hub</a></li></ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="re-footer__h">Contact</p>
+        <ul><li><a data-cfg="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a data-cfg="email" href="#">Email us</a></li><li><a href="index.html#contact">Get a quote</a></li><li><a href="index.html#contact?type=dealer">Become a dealer</a></li></ul>
+      </div>
+    </div>
+    <div class="re-footer__base">
+      <p>© 2026 Rentease Limited</p>
+      <ul><li><a href="index.html#about?s=legal">Terms of supply and hire</a></li><li><a href="index.html#about?s=legal">Privacy policy</a></li><li><a href="index.html#about?s=legal">Cookie policy</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<a class="re-wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="re-ico" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+
+<script src="js/news-data.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/main.js"></script>
+<script>
+// Load news dynamically
+document.addEventListener('DOMContentLoaded', function() {
+  const newsGrid = document.getElementById('news-grid');
+  const filterButtons = document.querySelectorAll('.re-category-filter__btn');
+  
+  // Format date
+  function formatDate(dateString) {
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    return new Date(dateString).toLocaleDateString('en-US', options);
+  }
+  
+  // Determine category based on title
+  function getCategory(title) {
+    const lowerTitle = title.toLowerCase();
+    if (lowerTitle.includes('bauma') || lowerTitle.includes('launch') || lowerTitle.includes('debut')) {
+      return 'Company';
+    } else if (lowerTitle.includes('aerial') || lowerTitle.includes('platform') || lowerTitle.includes('lift') || lowerTitle.includes('boom') || lowerTitle.includes('scissor')) {
+      return 'Industry';
+    } else if (lowerTitle.includes('safety') || lowerTitle.includes('choose')) {
+      return 'Safety';
+    } else if (lowerTitle.includes('buying') || lowerTitle.includes('renting')) {
+      return 'Product';
+    }
+    return 'Industry';
+  }
+  
+  // Render news cards
+  function renderNews(filter = 'all') {
+    newsGrid.innerHTML = '';
+    
+    const filteredNews = filter === 'all' 
+      ? window.RE_NEWS 
+      : window.RE_NEWS.filter(item => getCategory(item.title).toLowerCase() === filter);
+    
+    filteredNews.forEach((item, index) => {
+      const category = getCategory(item.title);
+      const delay = (index % 6) * 0.1;
+      
+      const card = document.createElement('article');
+      card.className = 're-news-card re-animate-fade-up';
+      card.style.animationDelay = `${delay}s`;
+
+      card.innerHTML = `
+        <div class="re-news-card__header">
+          <span class="re-news-card__category">
+            <svg class="re-ico" aria-hidden="true"><use href="#i-tag"/></svg>
+            ${category}
+          </span>
+          <time class="re-news-card__date" datetime="${item.date}">
+            <svg class="re-ico" aria-hidden="true"><use href="#i-calendar"/></svg>
+            ${formatDate(item.date)}
+          </time>
+        </div>
+        <div class="re-news-card__content">
+          <h3 class="re-news-card__title">${item.title}</h3>
+          <p class="re-news-card__summary">${item.summary}</p>
+        </div>
+        <div class="re-news-card__footer">
+          <a class="re-news-card__read-more" href="${item.url}" target="_blank" rel="noopener">
+            Read more <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      `;
+
+      newsGrid.appendChild(card);
+    });
+  }
+  
+  // Filter functionality
+  filterButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      filterButtons.forEach(btn => btn.classList.remove('is-active'));
+      this.classList.add('is-active');
+      renderNews(this.dataset.category);
+    });
+  });
+  
+  // Initial render
+  renderNews();
+});
+</script>
+</body>
+</html>

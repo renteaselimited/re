@@ -1,0 +1,46 @@
+# Copies public data from the Odoo website into the HTML site.
+# No API key or secret is needed: the sync reads only public Odoo pages.
+# Set the Odoo address once: GitHub repo > Settings > Secrets and variables > Actions > Variables > ODOO_URL
+#
+# Schedule: every 5 minutes. GitHub only guarantees cron roughly (scheduled
+# workflows can be delayed a few minutes on busy runners), so treat this as
+# "about every 5 minutes", not exact. The "Run workflow" button always works.
+name: Sync data from Odoo
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"     # every 5 minutes (GitHub may delay under load)
+  workflow_dispatch: {}        # "Run workflow" button for an immediate update
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-odoo
+  cancel-in-progress: false   # never interrupt a sync halfway through
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read products, rentals, news and careers from Odoo
+        run: python3 tools/sync_odoo.py --verbose ${{ vars.ODOO_URL && format('--odoo-url {0}', vars.ODOO_URL) || '' }}
+
+      - name: Publish changes (only if something changed)
+        run: |
+          git add -A images/products images/rentals js/products-data.js js/rentals-data.js js/news-data.js js/careers-data.js js/sync-version.json
+          if git diff --cached --quiet; then
+            echo "No changes in Odoo since the last sync."
+            exit 0
+          fi
+          git config user.name  "re-world-sync"
+          git config user.email "sync@re-world.com"
+          git commit -m "Sync products, rentals, photos and news from Odoo"
+          git push

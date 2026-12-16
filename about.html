@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | RE World by Rentease Limited</title>
+<meta name="description" content="Learn about Rentease Limited and RE - our journey, mission, and the team behind work-at-height equipment in India.">
+<meta name="theme-color" content="#4A4949">
+<link rel="icon" type="image/png" href="images/re-logo.png">
+<!-- Fonts -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css">
+<link rel="stylesheet" href="css/grid-preview.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/rent.css">
+<style>
+/* About Page Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLine {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.re-animate-fade-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.re-animate-fade-left {
+  opacity: 0;
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.re-animate-fade-right {
+  opacity: 0;
+  animation: fadeInRight 0.8s ease forwards;
+}
+
+.re-animate-scale {
+  opacity: 0;
+  animation: scaleIn 0.6s ease forwards;
+}
+
+.re-animate-delay-1 { animation-delay: 0.1s; }
+.re-animate-delay-2 { animation-delay: 0.2s; }
+.re-animate-delay-3 { animation-delay: 0.3s; }
+.re-animate-delay-4 { animation-delay: 0.4s; }
+.re-animate-delay-5 { animation-delay: 0.5s; }
+.re-animate-delay-6 { animation-delay: 0.6s; }
+
+.re-hero-number {
+  position: relative;
+  display: inline-block;
+}
+
+.re-hero-number::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 3px;
+  background: var(--re-accent);
+  animation: slideInLine 1s ease forwards;
+  animation-delay: 0.5s;
+  width: 0;
+}
+
+.re-mission-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.re-mission-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--re-accent);
+  transition: height 0.4s ease;
+}
+
+.re-mission-card:hover::before {
+  height: 100%;
+}
+
+.re-mission-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.re-mission-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px -12px rgba(58,57,57,.2);
+}
+
+.re-value-icon {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.re-value-card:hover .re-value-icon {
+  transform: scale(1.1) rotate(5deg);
+  color: var(--re-accent);
+}
+
+.re-timeline-item {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.re-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--re-line);
+}
+
+.re-timeline-item::after {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--re-accent);
+  border: 3px solid var(--re-paper);
+  transition: transform 0.3s ease;
+}
+
+.re-timeline-item:hover::after {
+  transform: scale(1.3);
+}
+
+.re-team-card {
+  transition: transform 0.3s ease;
+}
+
+.re-team-card:hover {
+  transform: translateY(-8px);
+}
+
+.re-team-card img {
+  transition: filter 0.3s ease;
+}
+
+.re-team-card:hover img {
+  filter: brightness(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .re-animate-fade-up,
+  .re-animate-fade-left,
+  .re-animate-fade-right,
+  .re-animate-scale {
+    animation: none;
+    opacity: 1;
+  }
+}
+</style>
+</head>
+<body>
+<a class="re-skip" href="#main">Skip to content</a>
+
+<!-- SVG SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-scissor" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="58" width="60" height="9"/><circle cx="38" cy="71" r="4"/><circle cx="82" cy="71" r="4"/><path d="M36 58 84 44M84 58 36 44M36 44 84 30M84 44 36 30"/><rect x="28" y="24" width="64" height="6"/><path d="M30 24V12h60v12M50 12v12M70 12v12"/></g></symbol>
+    <symbol id="i-artic" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="56" width="42" height="10"/><circle cx="21" cy="70" r="4"/><circle cx="45" cy="70" r="4"/><path d="M24 56v-8h20v8"/><path d="M34 48 56 26l32 4"/><circle cx="56" cy="26" r="2.4"/><path d="M88 30h6"/><rect x="94" y="18" width="16" height="13"/><path d="M94 25h16"/></g></symbol>
+    <symbol id="i-tele" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="56" width="42" height="10"/><circle cx="21" cy="70" r="4"/><circle cx="45" cy="70" r="4"/><path d="M24 56v-8h20v8"/><path d="M34 48 92 14"/><path d="M34 51 66 32"/><rect x="92" y="4" width="16" height="13"/><path d="M92 11h16"/></g></symbol>
+    <symbol id="i-spider" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="54" width="28" height="9"/><path d="M48 60 30 72h-6M72 60l18 12h6M52 63l-8 10M68 63l8 10"/><path d="M60 54 74 30l28-8"/><rect x="100" y="10" width="14" height="12"/><path d="M100 16h14"/></g></symbol>
+    <symbol id="i-truck" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 62V52h66v10M78 62V44h16l8 10v8z"/><path d="M84 47h8l5 7H84z"/><circle cx="26" cy="66" r="6"/><circle cx="90" cy="66" r="6"/><path d="M32 62h52"/><path d="M28 52 42 22l36-8"/><rect x="78" y="4" width="15" height="12"/><path d="M78 10h15"/></g></symbol>
+    <symbol id="i-mast" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="58" width="40" height="9"/><circle cx="48" cy="71" r="4"/><circle cx="72" cy="71" r="4"/><path d="M56 58V20h8v38M60 20v38"/><rect x="46" y="16" width="30" height="5"/><path d="M48 16V6h26v10"/></g></symbol>
+    <symbol id="i-pallet" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 60h70M14 66h70"/><rect x="82" y="40" width="16" height="30"/><path d="M90 40 100 12M96 12h10"/><circle cx="20" cy="71" r="3"/><circle cx="90" cy="73" r="3"/></g></symbol>
+    <symbol id="i-weld" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="22" width="54" height="42"/><circle cx="36" cy="40" r="7"/><path d="M36 40l4-4M52 34h14M52 42h14M52 50h14M30 22v-6h34v6"/><path d="M74 52c18 0 14 18 30 14l6-8"/></g></symbol>
+    <symbol id="i-power" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="20" width="60" height="48"/><path d="M44 20v-6h32v6"/><path d="M63 28 53 45h10l-5 15 14-19H62z"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 10c0 2 2 4.5 5 5l1.2-1.2-1.8-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-1.8z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  </defs>
+</svg>
+
+<!-- TOP BAR -->
+<div class="re-topbar">
+  <div class="container re-topbar__row">
+    <p class="re-topbar__alert"><span class="re-dot" aria-hidden="true"></span>24/7 breakdown <a data-cfg="phone" href="#">+91</a></p>
+    <ul class="re-topbar__links">
+      <li><a data-cfg="whatsapp" href="#" target="_blank" rel="noopener"><svg class="re-ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a></li>
+      <li><a data-cfg="email" href="#"><svg class="re-ico" aria-hidden="true"><use href="#i-mail"/></svg><span data-cfg-text="email">email</span></a></li>
+      <li><a href="index.html#dealers"><svg class="re-ico" aria-hidden="true"><use href="#i-pin"/></svg>Depots</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="re-header" data-re="nav">
+  <div class="container re-header__row">
+    <a class="re-logo" href="index.html" aria-label="RE World, home">
+      <img class="re-logo__img" src="images/re-logo.png" alt="RE" width="64" height="44">
+      <span class="re-logo__word">World<small>Rentease Limited</small></span>
+    </a>
+
+    <nav class="re-nav" id="re-nav" aria-label="Main">
+      <ul class="re-nav__list">
+        <li class="re-nav__item has-mega">
+          <button class="re-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-buy">Buy</button>
+          <div class="re-mega" id="mega-buy">
+            <div class="re-mega__col">
+              <p class="re-mega__label">New equipment</p>
+              <a href="index.html#buy?family=RELift"><strong>RELift</strong><span>Booms, scissors, spiders, masts, truck mounts</span></a>
+              <a href="index.html#buy?family=RE Move"><strong>RE Move</strong><span>Pallet trucks, forklifts, stackers, duct lifts</span></a>
+              <a href="index.html#buy?family=RE Weld"><strong>RE Weld</strong><span>Welding equipment</span></a>
+              <a href="index.html#buy?family=RE Power"><strong>RE Power</strong><span>Power stations</span></a>
+            </div>
+            <div class="re-mega__col">
+              <p class="re-mega__label">Pre-owned</p>
+              <a href="index.html#buy?family=RE Used"><strong>RE Used</strong><span>Inspected ex-fleet booms, scissors, masts and spiders</span></a>
+              <p class="re-mega__label mt">Spare parts</p>
+              <a href="index.html#parts"><strong>RE Parts</strong><span>Genuine spare parts with exploded diagrams</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="re-nav__item has-mega">
+          <button class="re-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-rent">Rent</button>
+          <div class="re-mega re-mega--narrow" id="mega-rent">
+            <div class="re-mega__col">
+              <p class="re-mega__label">Aerial work platforms</p>
+              <a href="index.html#rent?cat=boom"><strong>Boom lift</strong></a>
+              <a href="index.html#rent?cat=scissor"><strong>Scissor lift</strong></a>
+              <a href="index.html#rent?cat=vertical"><strong>Vertical lift</strong></a>
+              <a href="index.html#rent?cat=spider"><strong>Spider lift</strong></a>
+            </div>
+            <div class="re-mega__col">
+              <p class="re-mega__label">Renting with Rentease</p>
+              <a href="index.html#rent"><strong>Rentals overview</strong></a>
+              <a href="index.html#rent?s=rent-how"><strong>How it works</strong></a>
+            </div>
+          </div>
+        </li>
+        <li class="re-nav__item has-mega">
+          <button class="re-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-svc">Services</button>
+          <div class="re-mega re-mega--narrow" id="mega-svc">
+            <div class="re-mega__col">
+              <p class="re-mega__label">Fleet support</p>
+              <a href="index.html#services?s=svc-depot"><strong>Depot management</strong></a>
+              <a href="index.html#services?s=svc-maint"><strong>Maintenance plans</strong></a>
+              <a href="index.html#services?s=svc-field"><strong>Field service and repair</strong></a>
+            </div>
+            <div class="re-mega__col">
+              <p class="re-mega__label">Training</p>
+              <a href="index.html#services?s=trn-operator"><strong>MEWP operator training</strong></a>
+              <a href="index.html#services?s=trn-demo"><strong>Demonstration training</strong></a>
+            </div>
+          </div>
+        </li>
+        <li class="re-nav__item has-mega">
+          <button class="re-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-company">Company</button>
+          <div class="re-mega re-mega--narrow" id="mega-company">
+            <div class="re-mega__col">
+              <p class="re-mega__label">About</p>
+              <a href="about.html"><strong>About Us</strong><span>Our story, mission and values</span></a>
+              <a href="index.html#about?s=news"><strong>News</strong><span>Latest updates and announcements</span></a>
+            </div>
+            <div class="re-mega__col">
+              <p class="re-mega__label">Join us</p>
+              <a href="index.html#careers"><strong>Careers</strong><span>Open positions and culture</span></a>
+              <a href="index.html#dealers"><strong>Depots & dealers</strong><span>Find a location near you</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="re-nav__item"><a href="index.html#safety">Safety hub</a></li>
+      </ul>
+    </nav>
+
+    <div class="re-header__cta">
+      <a class="re-btn re-btn--line d-none d-xl-inline-flex" data-cfg="phone" href="#"><svg class="re-ico" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+      <a class="re-btn re-btn--amber" href="index.html#contact">Get a quote</a>
+      <button class="re-burger" type="button" aria-controls="re-nav" aria-expanded="false" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- HERO SECTION -->
+<section class="re-hero">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7 re-hero__copy">
+        <p class="re-eyebrow re-animate-fade-up">About Us</p>
+        <h1 class="re-display re-animate-fade-up re-animate-delay-1">Building the future<br>of work at height.</h1>
+        <p class="re-lead re-animate-fade-up re-animate-delay-2">From a single rental operation in 2017 to a comprehensive equipment brand today. We're redefining what it means to work safely and efficiently at height across India and beyond.</p>
+        <div class="re-actions re-animate-fade-up re-animate-delay-3">
+          <a class="re-btn re-btn--amber re-btn--lg" href="#our-story">Our story <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="re-btn re-btn--line re-btn--lg" href="index.html#careers">Join our team</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <dl class="re-ledger re-animate-scale re-animate-delay-2">
+          <div><dt>Founded</dt><dd class="re-hero-number">2017</dd></div>
+          <div><dt>Cities served</dt><dd class="re-hero-number">200+</dd></div>
+          <div><dt>Machines in field</dt><dd class="re-hero-number">1,500+</dd></div>
+          <div><dt>Team members</dt><dd class="re-hero-number">500+</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY SECTION -->
+<section class="re-section" id="our-story">
+  <div class="container">
+    <div class="re-section__head">
+      <div class="re-animate-fade-up">
+        <p class="re-eyebrow">Our Story</p>
+        <h2 class="re-h2">From rental to manufacturing</h2>
+      </div>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-6 re-animate-fade-left">
+        <p class="re-lead">We started in 2017 renting aerial work platforms in India, at a time when few companies were investing in new access equipment. Nearly a decade of rental work taught us what operators and owners need from a machine.</p>
+        <p>RE is where we put that learning into equipment of our own. Every design decision comes from real job sites, real challenges, and real feedback from the people who use our machines every day.</p>
+        <p>Today, Rentease Limited brings together operations in India, Dubai, the USA, Sri Lanka and Bangladesh. We don't just rent equipment—we build it, service it, and support it through its entire lifecycle.</p>
+      </div>
+      <div class="col-lg-6 re-animate-fade-right">
+        <div class="re-panel re-dark">
+          <p class="re-eyebrow">The Journey</p>
+          <ol class="re-timeline">
+            <li class="re-timeline-item">
+              <time>2017</time>
+              <div><strong>Founded in Mumbai</strong><p>RentEase International set up to rent aerial work platforms.</p></div>
+            </li>
+            <li class="re-timeline-item">
+              <time>2018</time>
+              <div><strong>Fleet growth</strong><p>52 new Haulotte platforms delivered and 48 more ordered.</p></div>
+            </li>
+            <li class="re-timeline-item">
+              <time>2020</time>
+              <div><strong>Niftylift distribution</strong><p>Appointed Niftylift's partner and distributor in India.</p></div>
+            </li>
+            <li class="re-timeline-item">
+              <time>2022</time>
+              <div><strong>International expansion</strong><p>Operations expanded to Dubai, USA, Sri Lanka and Bangladesh.</p></div>
+            </li>
+            <li class="re-timeline-item">
+              <time>2026</time>
+              <div><strong>RE brand launched</strong><p>RE-Lift, RE-Move and RE-Weld unveiled at bauma CONEXPO INDIA.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION SECTION -->
+<section class="re-section re-section--tint">
+  <div class="container">
+    <div class="re-section__head">
+      <div class="re-animate-fade-up">
+        <p class="re-eyebrow">Our Mission</p>
+        <h2 class="re-h2">What drives us every day</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 re-animate-fade-up re-animate-delay-1">
+        <div class="re-mission-card re-panel">
+          <h3 class="re-h3">Safety First</h3>
+          <p>Every machine we build and every service we provide starts with safety. We believe everyone deserves to work at height with confidence and return home safely.</p>
+        </div>
+      </div>
+      <div class="col-md-4 re-animate-fade-up re-animate-delay-2">
+        <div class="re-mission-card re-panel">
+          <h3 class="re-h3">Customer Success</h3>
+          <p>Your success is our success. We don't just sell equipment—we partner with you to ensure it works for your specific needs, your site conditions, and your timeline.</p>
+        </div>
+      </div>
+      <div class="col-md-4 re-animate-fade-up re-animate-delay-3">
+        <div class="re-mission-card re-panel">
+          <h3 class="re-h3">Continuous Innovation</h3>
+          <p>We're never satisfied with "good enough." From our designs to our service processes, we're constantly learning, improving, and pushing boundaries.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES SECTION -->
+<section class="re-section">
+  <div class="container">
+    <div class="re-section__head">
+      <div class="re-animate-fade-up">
+        <p class="re-eyebrow">Our Values</p>
+        <h2 class="re-h2">The principles that guide us</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-1">
+        <div class="re-value-card re-card re-card--plain">
+          <svg class="re-value-icon re-ico re-ico--lg" aria-hidden="true"><use href="#i-shield"/></svg>
+          <h3 class="re-h3">Integrity</h3>
+          <p>We do what we say. Our commitments— to customers, to partners, to each other— are binding.</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-2">
+        <div class="re-value-card re-card re-card--plain">
+          <svg class="re-value-icon re-ico re-ico--lg" aria-hidden="true"><use href="#i-star"/></svg>
+          <h3 class="re-h3">Excellence</h3>
+          <p>Good isn't good enough. We aim for exceptional in everything—from machine quality to service response.</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-3">
+        <div class="re-value-card re-card re-card--plain">
+          <svg class="re-value-icon re-ico re-ico--lg" aria-hidden="true"><use href="#i-heart"/></svg>
+          <h3 class="re-h3">Care</h3>
+          <p>We care about our people, our customers, and the communities we serve. Business is personal.</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-4">
+        <div class="re-value-card re-card re-card--plain">
+          <svg class="re-value-icon re-ico re-ico--lg" aria-hidden="true"><use href="#i-check"/></svg>
+          <h3 class="re-h3">Accountability</h3>
+          <p>We own our decisions and our outcomes. When things go wrong, we fix them and learn from them.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP SECTION -->
+<section class="re-section re-section--tint">
+  <div class="container">
+    <div class="re-section__head">
+      <div class="re-animate-fade-up">
+        <p class="re-eyebrow">Leadership</p>
+        <h2 class="re-h2">The people behind RE</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-1">
+        <div class="re-team-card re-panel">
+          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
+            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
+          </div>
+          <h3 class="re-h3">Meghraj Singh</h3>
+          <p class="re-muted">Chairman</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-2">
+        <div class="re-team-card re-panel">
+          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
+            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
+          </div>
+          <h3 class="re-h3">Seema Singh</h3>
+          <p class="re-muted">Managing Director</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-3">
+        <div class="re-team-card re-panel">
+          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
+            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
+          </div>
+          <h3 class="re-h3">Samuel Gozlan</h3>
+          <p class="re-muted">CEO</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-4">
+        <div class="re-team-card re-panel">
+          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
+            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
+          </div>
+          <h3 class="re-h3">Vipul Tulsian</h3>
+          <p class="re-muted">Managing Director</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS SECTION -->
+<section class="re-section">
+  <div class="container">
+    <div class="re-section__head">
+      <div class="re-animate-fade-up">
+        <p class="re-eyebrow">Our Presence</p>
+        <h2 class="re-h2">Where we operate</h2>
+      </div>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-6 re-animate-fade-left">
+        <p class="re-lead">From our headquarters in Navi Mumbai, we serve customers across India and beyond. Our depots are strategically located to ensure quick response times and efficient equipment delivery.</p>
+        <ul class="re-ticks">
+          <li><strong>Headquarters:</strong> Nerul MIDC, Navi Mumbai, Maharashtra</li>
+          <li><strong>Operations:</strong> Navi Mumbai · Bangalore · Haripuram, Andhra Pradesh</li>
+          <li><strong>International:</strong> Dubai · USA · Sri Lanka · Bangladesh</li>
+        </ul>
+        <div class="re-actions">
+          <a class="re-btn re-btn--amber" href="index.html#dealers">Find a depot near you <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="col-lg-6 re-animate-fade-right">
+        <dl class="re-ledger re-ledger--stack">
+          <div><dt>Depots in India</dt><dd class="re-hero-number">12</dd></div>
+          <div><dt>Cities served</dt><dd class="re-hero-number">200+</dd></div>
+          <div><dt>Countries</dt><dd class="re-hero-number">5</dd></div>
+          <div><dt>Service radius</dt><dd class="re-dd-sm">Pan-India with international coverage</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="re-cta">
+  <div class="container re-cta__row">
+    <h2 class="re-h2 re-animate-fade-up">Ready to work with us?</h2>
+    <div class="re-actions re-animate-fade-up re-animate-delay-1">
+      <a class="re-btn re-btn--amber re-btn--lg" href="index.html#contact">Get a quote</a>
+      <a class="re-btn re-btn--line-light re-btn--lg" href="index.html#careers">Join our team</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="re-footer">
+  <div class="re-footer__stripe" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="re-logo re-logo--light" href="index.html" aria-label="RE World, home"><img class="re-logo__img" src="images/re-logo.png" alt="RE" width="64" height="44"><span class="re-logo__word">World<small>Rentease Limited</small></span></a>
+        <p class="re-footer__about">Equipment sales, rental, service and training for work at height and material handling. Navi Mumbai, India.</p>
+        <a class="re-btn re-btn--amber" data-cfg="phone" href="#"><svg class="re-ico" aria-hidden="true"><use href="#i-phone"/></svg>24/7 breakdown line</a>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="re-footer__h">Buy</p>
+        <ul><li><a href="index.html#buy?family=RELift">RELift</a></li><li><a href="index.html#buy?family=RE Move">RE Move</a></li><li><a href="index.html#buy?family=RE Weld">RE Weld</a></li><li><a href="index.html#buy?family=RE Power">RE Power</a></li><li><a href="index.html#buy?family=RE Used">RE Used</a></li><li><a href="index.html#parts">RE Parts</a></li></ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="re-footer__h">Rent and services</p>
+        <ul><li><a href="index.html#rent">Rentals</a></li><li><a href="index.html#services?s=svc-maint">Maintenance</a></li><li><a href="index.html#services?s=svc-field">Field service</a></li><li><a href="index.html#services?s=svc-parts">Parts</a></li><li><a href="index.html#services?s=trn-operator">Training</a></li></ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="re-footer__h">Company</p>
+        <ul><li><a href="about.html">About us</a></li><li><a href="news.html">News</a></li><li><a href="index.html#careers">Careers</a></li><li><a href="index.html#dealers">Depots and dealers</a></li><li><a href="index.html#safety">Safety hub</a></li></ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <p class="re-footer__h">Contact</p>
+        <ul><li><a data-cfg="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a data-cfg="email" href="#">Email us</a></li><li><a href="index.html#contact">Get a quote</a></li><li><a href="index.html#contact?type=dealer">Become a dealer</a></li></ul>
+      </div>
+    </div>
+    <div class="re-footer__base">
+      <p>© 2026 Rentease Limited</p>
+      <ul><li><a href="index.html#about?s=legal">Terms of supply and hire</a></li><li><a href="index.html#about?s=legal">Privacy policy</a></li><li><a href="index.html#about?s=legal">Cookie policy</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<a class="re-wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="re-ico" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+
+<script src="js/fx.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

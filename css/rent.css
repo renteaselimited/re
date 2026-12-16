@@ -1,0 +1,57 @@
+/* =========================================================================
+   RE World: Rent menu and rental fleet (js/rent.js)
+   Builds on the shared card, tab and filter styles in style.css.
+   ========================================================================= */
+
+/* Rent menu: machine counts under each category */
+.re-mega__col>a [data-rent-meta]{font-family:var(--re-f-mono);font-size:.75rem}
+
+/* Category tiles on the rent page are links into the fleet list */
+.re-families--rent .re-fam:hover .re-fam__meta{color:var(--re-accent)}
+
+/* Fleet list */
+.re-rent-fleet__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem}
+.re-rent-fleet__head .re-small{margin:0}
+.re-rent-tabs{margin-top:1.25rem}
+.re-rent-tabs small{font-family:var(--re-f-mono);font-size:.72rem;color:var(--re-steel);margin-left:.4rem}
+.re-rent-tabs button[aria-selected="true"] small{color:var(--re-accent)}
+
+.re-rent-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--re-line);margin-bottom:1.5rem}
+.re-rent-bar__power{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+.re-rent-bar__power[hidden],.re-rent-bar label[hidden]{display:none}
+.re-rent-bar .re-check small{font-family:var(--re-f-mono);font-size:.72rem;color:var(--re-steel);margin-left:.3rem}
+.re-rent-bar__end{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-left:auto}
+.re-rent-bar__count{margin:0;font-family:var(--re-f-mono);font-size:.82rem;color:var(--re-steel)}
+.re-rent-bar .re-sort select{width:auto}
+
+.re-rent-card .re-card__model{font-size:1.05rem;margin-bottom:.15rem}
+.re-rent-card__code{margin:0 0 .75rem;font-family:var(--re-f-mono);font-size:.75rem;color:var(--re-steel);letter-spacing:.04em}
+.re-rent-card__art img{height:150px}
+.re-rent-card__art svg{height:150px}
+
+/* When rental makes sense */
+.re-rent-why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--re-line);border-left:1px solid var(--re-line);margin:0;padding:0;list-style:none}
+.re-rent-why li{padding:1.5rem;border-right:1px solid var(--re-line);border-bottom:1px solid var(--re-line)}
+.re-rent-why b{display:block;font-family:var(--re-f-mono);font-size:.75rem;color:var(--re-accent);margin-bottom:.75rem}
+.re-rent-why strong{display:block;font-family:var(--re-f-display);font-size:1.25rem;line-height:1.15;margin-bottom:.5rem}
+.re-rent-why p{margin:0;font-size:.92rem;color:var(--re-steel)}
+@media(max-width:991px){.re-rent-why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575px){.re-rent-why{grid-template-columns:minmax(0,1fr)}}
+
+/* Buy instead of renting */
+.re-rent-buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;background:var(--re-ink);color:var(--re-paper);padding:2rem}
+.re-rent-buy .re-eyebrow{color:rgba(255,255,255,.7)}
+.re-rent-buy h2{color:var(--re-paper);margin:0 0 .5rem}
+.re-rent-buy p{margin:0;max-width:46rem;color:rgba(255,255,255,.8)}
+.re-rent-buy .re-btn--line{color:var(--re-paper);border-color:rgba(255,255,255,.5)}
+.re-rent-buy .re-btn--line:hover{border-color:var(--re-paper)}
+
+@media(max-width:575px){
+  .re-rent-bar__end{margin-left:0;width:100%;justify-content:space-between}
+  .re-rent-buy{padding:1.5rem}
+}
+
+/* Search and min-height controls in the fleet bar */
+.re-rent-bar .re-sort .re-input{width:11rem;min-width:0}
+.re-rent-bar .re-sort input[type="search"]{width:13rem}
+@media(max-width:575px){.re-rent-bar .re-sort{flex:1 1 100%}.re-rent-bar .re-sort .re-input{flex:1;width:auto}}

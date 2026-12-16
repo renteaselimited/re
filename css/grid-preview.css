@@ -1,0 +1,14 @@
+/* PREVIEW ONLY — a minimal copy of the Bootstrap 5.3 classes this design uses.
+   Odoo 19 loads the real Bootstrap 5.3, so do NOT add this file to Odoo. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+.container{width:100%;max-width:1320px;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+.row{--gx:1.5rem;--gy:0;display:flex;flex-wrap:wrap;margin-left:calc(var(--gx)*-.5);margin-right:calc(var(--gx)*-.5);margin-top:calc(var(--gy)*-1)}
+.row>*{flex-shrink:0;width:100%;max-width:100%;padding-left:calc(var(--gx)*.5);padding-right:calc(var(--gx)*.5);margin-top:var(--gy)}
+.g-0{--gx:0;--gy:0}.g-3{--gx:1rem;--gy:1rem}.g-4{--gx:1.5rem;--gy:1.5rem}.g-5{--gx:3rem;--gy:3rem}
+.col-6{flex:0 0 auto;width:50%}.col-12{flex:0 0 auto;width:100%}
+.align-items-center{align-items:center}.align-items-end{align-items:flex-end}.align-items-start{align-items:flex-start}.align-items-stretch{align-items:stretch}
+.d-none{display:none!important}.w-100{width:100%!important}.mt-4{margin-top:1.5rem!important}
+@media(min-width:768px){.col-md-3{flex:0 0 auto;width:25%}.col-md-4{flex:0 0 auto;width:33.3333%}.col-md-6{flex:0 0 auto;width:50%}}
+@media(min-width:992px){.col-lg-2{flex:0 0 auto;width:16.6667%}.col-lg-3{flex:0 0 auto;width:25%}.col-lg-4{flex:0 0 auto;width:33.3333%}.col-lg-5{flex:0 0 auto;width:41.6667%}.col-lg-6{flex:0 0 auto;width:50%}.col-lg-7{flex:0 0 auto;width:58.3333%}.col-lg-8{flex:0 0 auto;width:66.6667%}.col-lg-9{flex:0 0 auto;width:75%}}
+@media(min-width:1200px){.d-xl-inline-flex{display:inline-flex!important}}

@@ -1,0 +1,144 @@
+{
+  "odoo_url": "https://rentease-international-llp1.odoo.com",
+  "families": [
+    {
+      "name": "RELift",
+      "url": "/shop/category/relift-59"
+    },
+    {
+      "name": "RELift - Boom",
+      "url": "/shop/category/relift-boom-lift-67"
+    },
+    {
+      "name": "RELift - Scissor",
+      "url": "/shop/category/relift-scissor-lift-71"
+    },
+    {
+      "name": "RELift - Vertical",
+      "url": "/shop/category/relift-vertical-lift-74"
+    },
+    {
+      "name": "RELift - Spider",
+      "url": "/shop/category/relift-spider-lift-72"
+    },
+    {
+      "name": "RELift - Truck Mounted",
+      "url": "/shop/category/relift-truck-mounted-lift-81"
+    },
+    {
+      "name": "RE Move",
+      "url": "/shop/category/re-move-86"
+    },
+    {
+      "name": "RE Move - Pallet Truck",
+      "url": "/shop/category/relift-pallet-truck-70"
+    },
+    {
+      "name": "RE Move - Forklift",
+      "url": "/shop/category/relift-forklift-69"
+    },
+    {
+      "name": "RE Move - Stacker",
+      "url": "/shop/category/relift-stacker-lift-73"
+    },
+    {
+      "name": "RE Move - Duct Lift",
+      "url": "/shop/category/relift-duct-lift-87"
+    },
+    {
+      "name": "RE Weld",
+      "url": "/shop/category/re-weld-60"
+    },
+    {
+      "name": "RE Power",
+      "url": "/shop/category/e-power-station-84"
+    },
+    {
+      "name": "RE Power",
+      "url": "/shop/category/re-power-solutions-83"
+    },
+    {
+      "name": "RE Parts",
+      "url": "/shop/category/re-parts-61"
+    },
+    {
+      "name": "RE Used",
+      "url": "/shop/category/re-used-58"
+    },
+    {
+      "name": "RE Used - Boom",
+      "url": "/shop/category/re-used-boom-lift-63"
+    },
+    {
+      "name": "RE Used - Scissor",
+      "url": "/shop/category/re-used-scissor-lift-64"
+    },
+    {
+      "name": "RE Used - Vertical",
+      "url": "/shop/category/re-used-vertical-lift-66"
+    },
+    {
+      "name": "RE Used - Spider",
+      "url": "/shop/category/re-used-spider-lift-65"
+    }
+  ],
+  "blog_feed": "/blog/resources-32/feed",
+  "news_limit": 6,
+  "max_pages_per_family": 50,
+  "request_timeout_seconds": 30,
+  "parallel_requests": 8,
+  "min_products": 5,
+  "max_drop_ratio": 0.5,
+  "rent_page": "/rentals",
+  "rent_categories": [
+    {
+      "key": "boom",
+      "name": "Boom Lift",
+      "url": "/shop/category/rentease-boom-lift-75"
+    },
+    {
+      "key": "scissor",
+      "name": "Scissor Lift",
+      "url": "/shop/category/rentease-scissor-lift-78"
+    },
+    {
+      "key": "vertical",
+      "name": "Vertical Lift",
+      "url": "/shop/category/rentease-vertical-lift-77"
+    },
+    {
+      "key": "spider",
+      "name": "Spider Lift",
+      "url": "/shop/category/rentease-spider-lift-79"
+    },
+    {
+      "key": "deck",
+      "name": "Deck Rider Lift",
+      "url": "/shop/category/rentease-deck-rider-76"
+    },
+    {
+      "key": "climber",
+      "name": "Mast Climber Lift",
+      "url": "/shop/category/rentease-mast-climber-88"
+    },
+    {
+      "key": "truck",
+      "name": "Truck Mounted Lift",
+      "url": "/shop/category/rentease-truck-mounted-lift-89"
+    }
+  ],
+  "min_rentals": 5,
+  "jobs_page": "/jobs",
+  "job_type_default": "Permanent",
+  "default_location": "Navi Mumbai, MH, India",
+  "job_departments": [
+    "Technology",
+    "Marketing",
+    "Finance",
+    "Sales",
+    "Purchase",
+    "Operations",
+    "Human Resources",
+    "Management"
+  ]
+}
