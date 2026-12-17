@@ -168,7 +168,7 @@
     const track = $(".re-ruler__track", fig);
     const out = $(".re-ruler__readout", fig);
     const MAX = 60;
-    const picks = ["RE08ES", "RE12ES", "RE17AJLI", "RE29AJLI", "RE30HY", "RETM36", "RED48AJ", "RETM60"].map(byId).filter(function (p) { return p && p.h; });
+    const picks = ["RE08ES", "RE12ES", "RE17AJLI", "RE29AJLI", "RE30HY", "RETM36", "RETM60"].map(byId).filter(function (p) { return p && p.h; });
     let html = "";
     let tickIdx = 0;
     for (let m = 0; m <= MAX; m += 5) {
