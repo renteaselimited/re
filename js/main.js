@@ -10,8 +10,8 @@
 
   /* ---------- 1. Site settings: replace with the real numbers ---------- */
   const CONFIG = {
-    phoneDisplay: "+91 00000 00000",   // TODO: real sales / breakdown number
-    phone: "+910000000000",
+    phoneDisplay: "+91 74560 25602",   // TODO: real sales / breakdown number
+    phone: "+917456025602",
     whatsapp: "910000000000",          // TODO: WhatsApp Business number, digits only
     whatsappText: "Hello RE team, I'd like a quote.",
     email: "info@rentease.co",       // TODO: confirm address
