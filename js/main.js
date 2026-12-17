@@ -14,10 +14,10 @@
     phone: "+910000000000",
     whatsapp: "910000000000",          // TODO: WhatsApp Business number, digits only
     whatsappText: "Hello RE team, I'd like a quote.",
-    email: "sales@re-world.com",       // TODO: confirm address
+    email: "info@rentease.co",       // TODO: confirm address
     // Quote requests become Odoo CRM leads by email (no API key): set this to your CRM sales-team
     // alias (CRM > Configuration > Sales Teams > Email alias), e.g. "sales@re-world.odoo.com".
-    crmEmail: "sales@re-world.com",
+    crmEmail: "info@rentease.co",
     // Optional: a form-to-email service URL (Netlify Forms, Formspree, your host's mailer).
     // Leave empty to send through the visitor's email app instead.
     formEndpoint: ""
