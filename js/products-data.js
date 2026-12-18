@@ -639,6 +639,17 @@ window.RE_PRODUCTS = [
     "suffix": "Diesel"
   },
   {
+    "id": "RE40SJLI",
+    "name": "RE40SJLI",
+    "family": "RELift",
+    "type": "scissor",
+    "power": "lithium",
+    "h": 40,
+    "image": "images/products/RE40SJLI.webp",
+    "odooUrl": "https://rentease-international-llp1.odoo.com/shop/sal-re40sjli-relift-re40sjli-40m-electric-scissor-lift-lithium",
+    "fullName": "RELIFT RE40SJLI (40M ELECTRIC SCISSOR LIFT) (LITHIUM)"
+  },
+  {
     "id": "RETM18",
     "name": "RETM18",
     "family": "RELift",
