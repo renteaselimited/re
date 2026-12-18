@@ -12,7 +12,7 @@
   const CONFIG = {
     phoneDisplay: "+91 74560 25602",   // TODO: real sales / breakdown number
     phone: "+917456025602",
-    whatsapp: "910000000000",          // TODO: WhatsApp Business number, digits only
+    whatsapp: "917456025602",          // TODO: WhatsApp Business number, digits only
     whatsappText: "Hello RE team, I'd like a quote.",
     email: "info@rentease.co",       // TODO: confirm address
     // Quote requests become Odoo CRM leads by email (no API key): set this to your CRM sales-team
