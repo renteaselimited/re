@@ -479,12 +479,12 @@
   </div>
 </div>
 
-<!-- HEADER -->
+<!-- ============ HEADER (Odoo: custom header template + Website > Menus) ============ -->
 <header class="re-header" data-re="nav">
   <div class="container re-header__row">
-    <a class="re-logo" href="index.html" aria-label="RE World, home">
+    <a class="re-logo" href="index.html" aria-label="RE, home">
       <img class="re-logo__img" src="images/re-logo.png" alt="RE" width="64" height="44">
-      <span class="re-logo__word">World<small>Rentease Limited</small></span>
+      <span class="re-logo__word"></span>
     </a>
 
     <nav class="re-nav" id="re-nav" aria-label="Main">
@@ -504,24 +504,42 @@
               <a href="index.html#buy?family=RE Used"><strong>RE Used</strong><span>Inspected ex-fleet booms, scissors, masts and spiders</span></a>
               <p class="re-mega__label mt">Spare parts</p>
               <a href="index.html#parts"><strong>RE Parts</strong><span>Genuine spare parts with exploded diagrams</span></a>
+              <p class="re-mega__label mt">By machine</p>
+              <div class="re-mega__chips">
+                <a href="index.html#buy?type=artic">Articulated booms</a><a href="index.html#buy?type=tele">Telescopic booms</a><a href="index.html#buy?type=scissor">Scissor lifts</a><a href="index.html#buy?type=spider">Spider lifts</a><a href="index.html#buy?type=mast">Vertical masts</a><a href="index.html#buy?type=truck">Truck mounts</a>
+              </div>
             </div>
+            <a class="re-mega__promo" href="index.html#home?s=lift-finder">
+              <span class="re-eyebrow">Not sure which lift?</span>
+              <strong>Answer four questions and get a shortlist.</strong>
+              <span class="re-link">Open the lift finder <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </a>
           </div>
         </li>
         <li class="re-nav__item has-mega">
           <button class="re-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-rent">Rent</button>
           <div class="re-mega re-mega--narrow" id="mega-rent">
             <div class="re-mega__col">
-              <p class="re-mega__label">Aerial work platforms</p>
-              <a href="index.html#rent?cat=boom"><strong>Boom lift</strong></a>
-              <a href="index.html#rent?cat=scissor"><strong>Scissor lift</strong></a>
-              <a href="index.html#rent?cat=vertical"><strong>Vertical lift</strong></a>
-              <a href="index.html#rent?cat=spider"><strong>Spider lift</strong></a>
+              <p class="re-mega__label"><a href="index.html#rent?s=rent-fleet">Aerial work platforms</a></p>
+              <a href="index.html#rent?cat=boom&amp;s=rent-fleet"><strong>Boom lift</strong><span data-rent-meta="boom">Rental fleet</span></a>
+              <a href="index.html#rent?cat=scissor&amp;s=rent-fleet"><strong>Scissor lift</strong><span data-rent-meta="scissor">Rental fleet</span></a>
+              <a href="index.html#rent?cat=vertical&amp;s=rent-fleet"><strong>Vertical lift</strong><span data-rent-meta="vertical">Rental fleet</span></a>
+              <a href="index.html#rent?cat=spider&amp;s=rent-fleet"><strong>Spider lift</strong><span data-rent-meta="spider">Rental fleet</span></a>
+              <a href="index.html#rent?cat=deck&amp;s=rent-fleet"><strong>Deck rider lift</strong><span data-rent-meta="deck">Rental fleet</span></a>
+              <a href="index.html#rent?cat=climber&amp;s=rent-fleet"><strong>Mast climber lift</strong><span data-rent-meta="climber">Rental fleet</span></a>
             </div>
             <div class="re-mega__col">
               <p class="re-mega__label">Renting with Rentease</p>
-              <a href="index.html#rent"><strong>Rentals overview</strong></a>
-              <a href="index.html#rent?s=rent-how"><strong>How it works</strong></a>
+              <a href="index.html#rent"><strong>Rentals overview</strong><span>When renting makes sense</span></a>
+              <a href="index.html#rent?s=rent-how"><strong>How it works</strong><span>Enquiry to machine on site</span></a>
+              <a href="index.html#rent?s=rent-terms"><strong>Rental terms</strong><span>Tenure, billing and what's included</span></a>
+              <a href="index.html#rent?s=rent-faq"><strong>Rental FAQ</strong><span>Breakdowns, transport, operators</span></a>
             </div>
+            <a class="re-mega__promo" href="index.html#contact?type=rent">
+              <span class="re-eyebrow">Need a machine short-term?</span>
+              <strong>Availability and price within one business day.</strong>
+              <span class="re-link">Request a rental quote <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </a>
           </div>
         </li>
         <li class="re-nav__item has-mega">
@@ -529,14 +547,16 @@
           <div class="re-mega re-mega--narrow" id="mega-svc">
             <div class="re-mega__col">
               <p class="re-mega__label">Fleet support</p>
-              <a href="index.html#services?s=svc-depot"><strong>Depot management</strong></a>
-              <a href="index.html#services?s=svc-maint"><strong>Maintenance plans</strong></a>
-              <a href="index.html#services?s=svc-field"><strong>Field service and repair</strong></a>
+              <a href="index.html#services?s=svc-depot"><strong>Depot management</strong><span>We run the yard, you run the job</span></a>
+              <a href="index.html#services?s=svc-maint"><strong>Maintenance plans</strong><span>Scheduled servicing and inspections</span></a>
+              <a href="index.html#services?s=svc-field"><strong>Field service and repair</strong><span>Technicians to your site</span></a>
+              <a href="index.html#services?s=svc-parts"><strong>Genuine parts</strong><span>Parts and warranty support</span></a>
             </div>
             <div class="re-mega__col">
               <p class="re-mega__label">Training</p>
-              <a href="index.html#services?s=trn-operator"><strong>MEWP operator training</strong></a>
-              <a href="index.html#services?s=trn-demo"><strong>Demonstration training</strong></a>
+              <a href="index.html#services?s=trn-operator"><strong>MEWP operator training</strong><span>Safe operation, theory and practical</span></a>
+              <a href="index.html#services?s=trn-demo"><strong>Demonstration training</strong><span>Familiarisation on a specific model</span></a>
+              <a href="index.html#services?s=trn-harness"><strong>Harness training</strong><span>Fall protection in the basket</span></a>
             </div>
           </div>
         </li>
