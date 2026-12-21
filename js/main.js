@@ -791,5 +791,24 @@
     start(document);
     window.addEventListener("hashchange", route);
     route();
+
+    // Statistics animation on scroll
+    const statsSection = document.querySelector(".re-stats");
+    if (statsSection) {
+      const statItems = document.querySelectorAll(".re-stat-item");
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            statItems.forEach(function (item, index) {
+              setTimeout(function () {
+                item.classList.add("is-visible");
+              }, index * 100);
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      observer.observe(statsSection);
+    }
   });
 })();
