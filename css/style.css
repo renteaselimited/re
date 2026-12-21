@@ -122,6 +122,8 @@ main:focus{outline:none}
 .re-nav__trigger[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-1px)}
 .re-nav__item>a:hover,.re-nav__trigger:hover,.re-nav__item.is-active>a,.re-nav__item.is-active>.re-nav__trigger{border-bottom-color:var(--re-accent)}
 .re-header__cta{display:flex;align-items:center;gap:.6rem;margin-left:auto}
+/* Desktop: centre the menu on the page itself, not in the gap between logo and buttons */
+@media(min-width:1200px){.re-header__row{position:relative}.re-nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none}}
 
 .re-mega{position:absolute;left:0;right:0;top:100%;background:var(--re-white);border-top:1px solid var(--re-line);border-bottom:1px solid var(--re-line);box-shadow:0 24px 40px -24px rgba(58,57,57,.35);padding:2rem max(1.25rem,calc((100vw - 1320px)/2 + 1.25rem));display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5rem;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s,transform .15s,visibility .15s}
 .re-mega--narrow{grid-template-columns:1fr 1fr 1fr}
