@@ -162,6 +162,11 @@ main:focus{outline:none}
   .has-mega.is-open .re-mega{display:grid}
   body.re-nav-open{overflow:hidden}
 }
+/* Tablets and small laptops: keep the sub menu in its three-column landscape layout */
+@media(min-width:768px) and (max-width:1099px){
+  .re-mega,.re-mega--narrow{grid-template-columns:1fr 1fr 1fr;gap:2rem;padding:0 0 1.5rem}
+  .re-mega__promo{min-height:260px}
+}
 @media(max-width:575px){.re-header__cta .re-btn--amber{padding:.6rem .8rem;font-size:.85rem}.re-logo__word small{display:none}}
 
 /* ---------- pages (preview router) ---------- */
