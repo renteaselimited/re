@@ -795,7 +795,7 @@
     // Statistics animation on scroll
     const statsSection = document.querySelector(".re-stats");
     if (statsSection) {
-      const statItems = document.querySelectorAll(".re-stat-item");
+      const statItems = document.querySelectorAll(".re-ledger--animate .re-ledger__item");
       const observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
