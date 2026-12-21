@@ -791,5 +791,26 @@
     start(document);
     window.addEventListener("hashchange", route);
     route();
+
+    // Statistics animation on scroll
+    const statsSection = document.querySelector(".re-stats");
+    if (statsSection) {
+      const statItems = document.querySelectorAll(".re-ledger--animate .re-ledger__item");
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            statItems.forEach(function (item, index) {
+              setTimeout(function () {
+                // Reveal only. The number count-up is handled by js/fx.js, which
+                // skips years and keeps the final text (e.g. "1,500+") intact.
+                item.classList.add("is-visible");
+              }, index * 100);
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      observer.observe(statsSection);
+    }
   });
 })();
