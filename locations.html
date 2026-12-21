@@ -18,6 +18,16 @@
 <link rel="stylesheet" href="css/grid-preview.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  .re-map{height:460px;width:100%;border-top:2px solid var(--re-ink);border-bottom:1px solid var(--re-line);background:#e9e7e2}
+  .re-map-section{padding-top:clamp(3rem,6vw,4.5rem);padding-bottom:0}
+  .re-map-section .re-section__head{margin-bottom:1.5rem}
+  .re-map .leaflet-popup-content{font-family:var(--re-f-body);font-size:.92rem;line-height:1.4;margin:.7rem .9rem}
+  .re-map .leaflet-popup-content b{font-family:var(--re-f-display);font-size:1.05rem;display:block;margin-bottom:.2rem}
+  .re-map .leaflet-popup-content span{color:var(--re-steel)}
+  .re-map .leaflet-popup-content em{display:block;margin-top:.35rem;font-style:normal;font-size:.8rem;color:var(--re-steel)}
+</style>
 <link rel="stylesheet" href="css/rent.css">
 <style>
 @keyframes fadeInUp {
@@ -293,6 +303,16 @@
     <h1 class="re-h1">Our Locations</h1>
     <p class="re-lead">Find the nearest RE depot for sales, rental, service or training. We operate across India and have international presence in the Middle East, USA, Sri Lanka and Bangladesh.</p>
   </div>
+</section>
+
+<!-- MAP OF ALL LOCATIONS -->
+<section class="re-section re-map-section">
+  <div class="container">
+    <div class="re-section__head">
+      <div><p class="re-eyebrow">Find us</p><h2 class="re-h2">All our locations on the map</h2></div>
+    </div>
+  </div>
+  <div id="re-map" class="re-map" role="region" aria-label="Map of RE locations"></div>
 </section>
 
 <!-- INDIA LOCATIONS -->
@@ -592,5 +612,35 @@
 
 <script src="js/fx.js"></script>
 <script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+  /* Map of RE locations. Coordinates are checked against the addresses on this page.
+     Sites marked approx sit on a nearby landmark, so the pin may be a few hundred metres off. */
+  (function () {
+    var el = document.getElementById("re-map");
+    if (!el || !window.L) return;
+    var sites = [
+      { name: "Navi Mumbai (Head office)", addr: "Plan S Business Park, Nerul MIDC, Navi Mumbai 400705", lat: 19.0451, lng: 73.0285 },
+      { name: "Khalapur, Raigad", addr: "Old Mumbai-Pune Highway NH-4, Khalapur 410202", lat: 18.8011, lng: 73.2854, approx: true },
+      { name: "Sanand, Ahmedabad", addr: "Sanand-Viramgam Highway, Vasna Iyava, Sanand 382170", lat: 23.0162, lng: 72.3335, approx: true },
+      { name: "Singur, Hooghly", addr: "Mouza China More, Singur, Hooghly 712124", lat: 22.8316, lng: 88.3288, approx: true },
+      { name: "Greater Noida", addr: "Devla, near Tilpata Chowk, Greater Noida 201306", lat: 28.5250, lng: 77.5170, approx: true },
+      { name: "Indore", addr: "Rau-Pithampur Road, Sonway, Indore 453332", lat: 22.6212, lng: 75.7632, approx: true },
+      { name: "Dubai", addr: "Dubai, United Arab Emirates", lat: 25.2048, lng: 55.2708, approx: true }
+    ];
+    var map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+    var bounds = [];
+    sites.forEach(function (s) {
+      var marker = L.marker([s.lat, s.lng]).addTo(map);
+      marker.bindPopup("<b>" + s.name + "</b><span>" + s.addr + "</span>" + (s.approx ? "<em>Pin placed near this site</em>" : ""));
+      bounds.push([s.lat, s.lng]);
+    });
+    map.fitBounds(bounds, { padding: [40, 40] });
+  })();
+</script>
 </body>
 </html>
