@@ -802,6 +802,34 @@
             statItems.forEach(function (item, index) {
               setTimeout(function () {
                 item.classList.add("is-visible");
+                // Counting animation for numbers
+                const dd = item.querySelector("dd");
+                if (dd) {
+                  const text = dd.textContent.trim();
+                  const match = text.match(/([0-9,]+)/);
+                  if (match) {
+                    const target = parseInt(match[1].replace(/,/g, "")) || 0;
+                    const suffix = text.replace(match[1], "");
+                    let current = 0;
+                    const duration = 1500;
+                    const steps = 60;
+                    const increment = target / steps;
+                    const stepTime = duration / steps;
+                    const counter = setInterval(function () {
+                      current += increment;
+                      if (current >= target) {
+                        current = target;
+                        clearInterval(counter);
+                      }
+                      // Format with commas for numbers >= 1000
+                      let formatted = Math.floor(current).toString();
+                      if (current >= 1000) {
+                        formatted = Math.floor(current).toLocaleString();
+                      }
+                      dd.textContent = formatted + suffix;
+                    }, stepTime);
+                  }
+                }
               }, index * 100);
             });
             observer.unobserve(entry.target);
