@@ -116,7 +116,7 @@ main:focus{outline:none}
 .re-logo--light .re-logo__word small{color:rgba(255,255,255,.6)}
 
 .re-nav{flex:1}
-.re-nav__list{display:flex;gap:.25rem;list-style:none;align-items:center}
+.re-nav__list{display:flex;gap:.25rem;list-style:none;align-items:center;justify-content:center}
 .re-nav__item>a,.re-nav__trigger{display:inline-flex;align-items:center;gap:.35rem;font:500 .95rem/1 var(--re-f-body);color:var(--re-ink);text-decoration:none;background:none;border:0;padding:.75rem .8rem;cursor:pointer;border-bottom:2px solid transparent}
 .re-nav__trigger::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .re-nav__trigger[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-1px)}
