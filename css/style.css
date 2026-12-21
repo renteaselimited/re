@@ -166,7 +166,11 @@ main:focus{outline:none}
 .re-page[hidden]{display:none!important}
 
 /* ---------- intro ---------- */
-.re-intro{padding:clamp(4rem,8vw,6rem) 0;border-bottom:1px solid var(--re-line)}
+.re-intro{padding:clamp(4rem,8vw,6rem) 0;border-bottom:1px solid var(--re-line);text-align:center}
+.re-intro .re-eyebrow{justify-content:center}
+.re-intro .re-display{margin-left:auto;margin-right:auto}
+.re-intro .re-lead{margin-left:auto;margin-right:auto}
+.re-intro .re-actions{justify-content:center}
 .re-intro .re-ledger{margin-top:2rem}
 @media(max-width:991px){.re-intro .re-ledger{margin-top:2.5rem}}
 
