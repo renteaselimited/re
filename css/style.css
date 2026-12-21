@@ -129,17 +129,18 @@ main:focus{outline:none}
 .re-mega--narrow{grid-template-columns:1fr 1fr 1fr}
 .has-mega.is-open .re-mega{opacity:1;visibility:visible;transform:none}
 .re-mega__label{font-family:var(--re-f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--re-steel);margin:0 0 .5rem}
+.re-mega__label.mt{margin-top:1.25rem}
 .re-mega__col>a{display:block;text-decoration:none;padding:.6rem 0;border-bottom:1px solid var(--re-line)}
 .re-mega__col>a strong{display:block;font-weight:600}
 .re-mega__col>a span{font-size:.85rem;color:var(--re-steel)}
 .re-mega__col>a:hover strong{text-decoration:underline;text-decoration-color:var(--re-accent);text-decoration-thickness:2px}
-.re-mega__chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.re-mega__chips a{font-size:.85rem;text-decoration:none;border:1px solid var(--re-line);padding:.3rem .6rem}
-.re-mega__chips a:hover{border-color:var(--re-ink)}
-.re-mega__promo{display:flex;flex-direction:column;gap:.75rem;background:var(--re-ink);color:var(--re-paper);padding:1.5rem;text-decoration:none}
-.re-mega__promo strong{font-family:var(--re-f-display);font-size:1.5rem;line-height:1.1}
-.re-mega__promo .re-eyebrow{color:rgba(255,255,255,.7)}
-.re-mega__promo .re-link{color:var(--re-accent-soft);align-self:flex-start;margin-top:auto}
+.re-mega__chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.re-mega__chips a{font-size:.85rem;text-decoration:none;border:1px solid var(--re-line);padding:.35rem .7rem;border-radius:4px;background:var(--re-white);transition:all .2s ease}
+.re-mega__chips a:hover{border-color:var(--re-ink);background:var(--re-paper-2)}
+.re-mega__promo{display:flex;flex-direction:column;gap:.75rem;background:var(--re-ink);color:var(--re-paper);padding:1.75rem;text-decoration:none;border-radius:8px;height:100%;justify-content:center}
+.re-mega__promo strong{font-family:var(--re-f-display);font-size:1.4rem;line-height:1.2}
+.re-mega__promo .re-eyebrow{color:rgba(255,255,255,.7);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase}
+.re-mega__promo .re-link{color:var(--re-accent-soft);align-self:flex-start;margin-top:auto;font-weight:600;display:inline-flex;align-items:center;gap:.25rem}
 
 .re-burger{display:none;width:44px;height:44px;border:1.5px solid var(--re-line-strong);background:none;border-radius:var(--re-radius);position:relative;cursor:pointer}
 .re-burger span,.re-burger span::before,.re-burger span::after{position:absolute;left:11px;right:11px;height:2px;background:var(--re-ink);content:"";transition:transform .2s,opacity .2s}
