@@ -128,7 +128,7 @@ main:focus{outline:none}
 .re-mega{position:absolute;left:0;right:0;top:100%;background:var(--re-white);border-top:1px solid var(--re-line);border-bottom:1px solid var(--re-line);box-shadow:0 24px 40px -24px rgba(58,57,57,.35);padding:2.5rem max(1.5rem,calc((100vw - 1320px)/2 + 1.5rem));display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s,transform .15s,visibility .15s}
 .re-mega--narrow{grid-template-columns:1fr 1fr 1fr}
 .has-mega.is-open .re-mega{opacity:1;visibility:visible;transform:none}
-.re-mega__label{font-family:var(--re-f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--re-steel);margin:0 0 .75rem;font-weight:600}
+.re-mega__label{font-family:var(--re-f-mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--re-steel);margin:0 0 .75rem;font-weight:600}
 .re-mega__label.mt{margin-top:1.5rem}
 .re-mega__col>a{display:block;text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--re-line);transition:border-color .2s ease}
 .re-mega__col>a:hover{border-bottom-color:var(--re-accent)}
