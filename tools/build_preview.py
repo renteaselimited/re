@@ -14,13 +14,16 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+MIME = {".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+
+
 def inline_images(data_js):
-    """Replace "images/parts/x.png" paths in the parts data with data: URIs."""
+    """Replace "images/..." paths in the data files with data: URIs (parts, products, rentals)."""
     def to_uri(match):
         path = ROOT / match.group(1)
-        mime = "image/png" if path.suffix == ".png" else "image/jpeg"
+        mime = MIME[path.suffix.lower()]
         return '"data:%s;base64,%s"' % (mime, base64.b64encode(path.read_bytes()).decode())
-    return re.sub(r'"(images/parts/[^"]+)"', to_uri, data_js)
+    return re.sub(r'"(images/[^"]+\.(?:png|webp|jpe?g))"', to_uri, data_js)
 
 
 def build(page, output):
@@ -30,15 +33,15 @@ def build(page, output):
         html = html.replace(f'<link rel="stylesheet" href="{href}">', f"<style>\n{css}\n</style>")
     for src in re.findall(r'<script src="(js/[^"]+)"></script>', html):
         js = (ROOT / src).read_text(encoding="utf-8")
-        if src.endswith("re-parts-data.js"):
+        if src.endswith(("re-parts-data.js", "products-data.js", "rentals-data.js")):
             js = inline_images(js)
         html = html.replace(f'<script src="{src}"></script>', "<script>\n" + js.replace("</script", "<\\/script") + "\n</script>")
     # Logo and other site images referenced from the HTML.
     def img_uri(match):
         path = ROOT / match.group(2)
-        mime = "image/png" if path.suffix == ".png" else "image/jpeg"
+        mime = MIME[path.suffix.lower()]
         return '%s="data:%s;base64,%s"' % (match.group(1), mime, base64.b64encode(path.read_bytes()).decode())
-    html = re.sub(r'(src|href)="(images/[^"]+\.(?:png|jpe?g))"', img_uri, html)
+    html = re.sub(r'(src|href)="(images/[^"]+\.(?:png|webp|jpe?g))"', img_uri, html)
     out = ROOT / output
     out.write_text(html, encoding="utf-8")
     print(out, f"{out.stat().st_size // 1024} KB")

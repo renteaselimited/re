@@ -123,7 +123,14 @@ main:focus{outline:none}
 .re-nav__item>a:hover,.re-nav__trigger:hover,.re-nav__item.is-active>a,.re-nav__item.is-active>.re-nav__trigger{border-bottom-color:var(--re-accent)}
 .re-header__cta{display:flex;align-items:center;gap:.6rem;margin-left:auto}
 /* Desktop: centre the menu on the page itself, not in the gap between logo and buttons */
-@media(min-width:1200px){.re-header__row{position:relative}.re-nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none}}
+/* Desktop: a 3-part grid keeps the menu centred on the page without making the nav a positioned box.
+   The sub menus then sit under the whole header row and run edge to edge, as in the approved design. */
+@media(min-width:1200px){
+  .re-header__row{position:relative;display:grid;grid-template-columns:1fr auto 1fr}
+  .re-nav{flex:none}
+  .re-header__cta{justify-self:end}
+  .re-header .re-mega,.re-header .re-mega--narrow{left:min(0px,calc(660px - 50vw));right:auto;width:100vw;gap:2.5rem;padding-top:2rem;padding-bottom:2rem}
+}
 
 .re-mega{position:absolute;left:0;right:0;top:100%;background:var(--re-white);border-top:1px solid var(--re-line);border-bottom:1px solid var(--re-line);box-shadow:0 24px 40px -24px rgba(58,57,57,.35);padding:2.5rem max(1.5rem,calc((100vw - 1320px)/2 + 1.5rem));display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s,transform .15s,visibility .15s}
 .re-mega--narrow{grid-template-columns:1fr 1fr 1fr}
@@ -169,6 +176,15 @@ main:focus{outline:none}
 @media(min-width:768px) and (max-width:1099px){
   .re-mega,.re-mega--narrow{grid-template-columns:1fr 1fr 1fr;gap:2rem;padding:0 0 1.5rem}
   .re-mega__promo{min-height:260px}
+}
+/* Phones turned sideways (short, wide screens): the three columns were too cramped and too tall.
+   Use two columns, tighter gaps, and a compact promo so the sub menu fits the short screen. */
+@media(max-width:1099px) and (orientation:landscape) and (max-height:600px){
+  .re-mega,.re-mega--narrow{grid-template-columns:1fr 1fr;gap:1rem 1.5rem;padding:0 0 1rem}
+  .re-mega__col>a{padding:.5rem 0}
+  .re-mega__promo{min-height:0;padding:1.25rem;gap:.5rem}
+  .re-mega__promo strong{font-size:1.2rem}
+  .re-mega__label.mt{margin-top:1rem}
 }
 @media(max-width:575px){.re-header__cta .re-btn--amber{padding:.6rem .8rem;font-size:.85rem}.re-logo__word small{display:none}}
 
