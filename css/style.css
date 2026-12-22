@@ -115,9 +115,10 @@ main:focus{outline:none}
 .re-logo--light .re-logo__mark{background:var(--re-accent);color:var(--re-on-accent)}
 .re-logo--light .re-logo__word small{color:rgba(255,255,255,.6)}
 
-.re-nav{flex:1;display:flex;justify-content:center}
+.re-nav{flex:1;display:flex;justify-content:center;position:relative}
 .re-nav__list{display:flex;gap:.25rem;list-style:none;align-items:center}
 .re-nav__item>a,.re-nav__trigger{display:inline-flex;align-items:center;gap:.35rem;font:500 .95rem/1 var(--re-f-body);color:var(--re-ink);text-decoration:none;background:none;border:0;padding:.75rem .8rem;cursor:pointer;border-bottom:2px solid transparent}
+.re-nav__item.has-mega{position:relative}
 .re-nav__trigger::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .re-nav__trigger[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-1px)}
 .re-nav__item>a:hover,.re-nav__trigger:hover,.re-nav__item.is-active>a,.re-nav__item.is-active>.re-nav__trigger{border-bottom-color:var(--re-accent)}
@@ -125,8 +126,8 @@ main:focus{outline:none}
 /* Desktop: centre the menu on the page itself, not in the gap between logo and buttons */
 @media(min-width:1200px){.re-header__row{position:relative}.re-nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none}}
 
-.re-mega{position:absolute;left:0;right:0;top:100%;background:var(--re-white);border-top:1px solid var(--re-line);border-bottom:1px solid var(--re-line);box-shadow:0 24px 40px -24px rgba(58,57,57,.35);padding:2.5rem max(1.5rem,calc((100vw - 1320px)/2 + 1.5rem));display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s,transform .15s,visibility .15s}
-.re-mega--narrow{grid-template-columns:1fr 1fr 1fr}
+.re-mega{position:absolute;left:0;top:100%;background:var(--re-white);border-top:1px solid var(--re-line);border-bottom:1px solid var(--re-line);box-shadow:0 24px 40px -24px rgba(58,57,57,.35);padding:2.5rem;min-width:900px;max-width:1100px;display:grid;grid-template-columns:1fr 1fr 280px;gap:2.5rem;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s,transform .15s,visibility .15s;z-index:100}
+.re-mega--narrow{grid-template-columns:1fr 1fr 280px}
 .has-mega.is-open .re-mega{opacity:1;visibility:visible;transform:none}
 .re-mega__label{font-family:var(--re-f-mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--re-steel);margin:0 0 .75rem;font-weight:600}
 .re-mega__label.mt{margin-top:1.5rem}
@@ -167,7 +168,7 @@ main:focus{outline:none}
 }
 /* Tablets and small laptops: keep the sub menu in its three-column landscape layout */
 @media(min-width:768px) and (max-width:1099px){
-  .re-mega,.re-mega--narrow{grid-template-columns:1fr 1fr 1fr;gap:2rem;padding:0 0 1.5rem}
+  .re-mega,.re-mega--narrow{grid-template-columns:1fr 1fr 280px;gap:2rem;padding:2rem;left:0;right:auto;min-width:0;max-width:none}
   .re-mega__promo{min-height:260px}
 }
 @media(max-width:575px){.re-header__cta .re-btn--amber{padding:.6rem .8rem;font-size:.85rem}.re-logo__word small{display:none}}
