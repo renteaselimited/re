@@ -172,6 +172,7 @@
 .re-depotmap__detail{padding:0 .25rem 1.1rem 3rem}
 .re-depotmap__detail p{margin-bottom:.6rem;color:var(--re-steel)}
 .re-depotmap.is-ready .re-depotmap__item:not(.is-active) .re-depotmap__detail{display:none}
+.re-depotmap--world{margin-bottom:2.5rem}
 @media (min-width:992px){.re-depotmap{grid-template-columns:7fr 5fr;gap:3rem}}
 @media (max-width:767px){
   .re-depotmap__marker{transform:scale(1.65)}
@@ -619,6 +620,81 @@
 <section class="re-section re-section--tint">
   <div class="container">
     <h2 class="re-location-section__title">International</h2>
+    <!-- INTERNATIONAL MAP: works like the depot map above -->
+    <div class="re-depotmap re-depotmap--world" id="international-map" data-depotmap>
+      <div class="re-depotmap__canvas">
+        <svg viewBox="0 0 800 364" role="group" aria-label="World map with RE international offices pinned">
+            <image href="images/world-map.svg" width="800" height="364"/>
+            <g class="re-depotmap__pin is-active" data-depot="dubai" transform="translate(527.5 180.7)" role="button" tabindex="0" aria-pressed="true" aria-label="Dubai">
+              <g class="re-depotmap__marker">
+                <g transform="rotate(0)">
+                  <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                  <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(0 0 -34)">1</text>
+                </g>
+                <text class="re-depotmap__label" x="-27" y="-26" text-anchor="end">Dubai</text>
+              </g>
+            </g>
+            <g class="re-depotmap__pin" data-depot="usa" transform="translate(84.9 134.8)" role="button" tabindex="0" aria-pressed="false" aria-label="USA">
+              <g class="re-depotmap__marker">
+                <g transform="rotate(0)">
+                  <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                  <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(0 0 -34)">2</text>
+                </g>
+                <text class="re-depotmap__label" x="27" y="-26" text-anchor="start">USA</text>
+              </g>
+            </g>
+            <g class="re-depotmap__pin" data-depot="sri-lanka" transform="translate(600.6 232.8)" role="button" tabindex="0" aria-pressed="false" aria-label="Sri Lanka">
+              <g class="re-depotmap__marker">
+                <g transform="rotate(0)">
+                  <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                  <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(0 0 -34)">3</text>
+                </g>
+                <text class="re-depotmap__label" x="27" y="-22" text-anchor="start">Sri Lanka</text>
+              </g>
+            </g>
+            <g class="re-depotmap__pin" data-depot="bangladesh" transform="translate(628.5 185.0)" role="button" tabindex="0" aria-pressed="false" aria-label="Bangladesh">
+              <g class="re-depotmap__marker">
+                <g transform="rotate(35)">
+                  <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                  <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(-35 0 -34)">4</text>
+                </g>
+                <text class="re-depotmap__label" x="48" y="-28" text-anchor="start">Bangladesh</text>
+              </g>
+            </g>
+        </svg>
+        <p class="re-depotmap__credit">Pins show approximate positions. Boundaries: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified</p>
+      </div>
+      <ol class="re-depotmap__list">
+        <li class="re-depotmap__item is-active" data-depot="dubai">
+          <button class="re-depotmap__btn" type="button" aria-expanded="true" aria-controls="depot-dubai"><span class="re-depotmap__n" aria-hidden="true">1</span><span class="re-depotmap__name">Dubai</span><span class="re-depotmap__kind">Regional office</span></button>
+          <div class="re-depotmap__detail" id="depot-dubai">
+            <p>United Arab Emirates. Sales and rental</p>
+            <a class="re-link" href="index.html#contact" aria-label="Contact us about Dubai">Contact us <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="re-depotmap__item" data-depot="usa">
+          <button class="re-depotmap__btn" type="button" aria-expanded="false" aria-controls="depot-usa"><span class="re-depotmap__n" aria-hidden="true">2</span><span class="re-depotmap__name">USA</span><span class="re-depotmap__kind">Regional office</span></button>
+          <div class="re-depotmap__detail" id="depot-usa">
+            <p>Sales</p>
+            <a class="re-link" href="index.html#contact" aria-label="Contact us about USA">Contact us <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="re-depotmap__item" data-depot="sri-lanka">
+          <button class="re-depotmap__btn" type="button" aria-expanded="false" aria-controls="depot-sri-lanka"><span class="re-depotmap__n" aria-hidden="true">3</span><span class="re-depotmap__name">Sri Lanka</span><span class="re-depotmap__kind">Regional office</span></button>
+          <div class="re-depotmap__detail" id="depot-sri-lanka">
+            <p>Sri Lanka. Sales and rental.</p>
+            <a class="re-link" href="index.html#contact" aria-label="Contact us about Sri Lanka">Contact us <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="re-depotmap__item" data-depot="bangladesh">
+          <button class="re-depotmap__btn" type="button" aria-expanded="false" aria-controls="depot-bangladesh"><span class="re-depotmap__n" aria-hidden="true">4</span><span class="re-depotmap__name">Bangladesh</span><span class="re-depotmap__kind">Regional office</span></button>
+          <div class="re-depotmap__detail" id="depot-bangladesh">
+            <p>Bangladesh. Sales and rental.</p>
+            <a class="re-link" href="index.html#contact" aria-label="Contact us about Bangladesh">Contact us <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+      </ol>
+    </div>
     <div class="row g-4">
       <div class="col-lg-3 re-animate-fade-up">
         <div class="re-location-card">
@@ -772,10 +848,8 @@
 <script src="js/fx.js"></script>
 <script src="js/main.js"></script>
 <script>
-/* Depot map: a pin and its list entry select each other */
-(function () {
-  var root = document.querySelector("[data-depotmap]");
-  if (!root) return;
+/* Depot maps: a pin and its list entry select each other */
+document.querySelectorAll("[data-depotmap]").forEach(function (root) {
   var pins = root.querySelectorAll(".re-depotmap__pin");
   var items = root.querySelectorAll(".re-depotmap__item");
   function select(id) {
@@ -800,7 +874,7 @@
     li.querySelector("button").addEventListener("click", function () { select(li.dataset.depot); });
   });
   root.classList.add("is-ready");
-})();
+});
 </script>
 </body>
 </html>
