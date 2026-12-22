@@ -152,6 +152,31 @@
   border-bottom: 2px solid var(--re-accent);
 }
 
+/* Depot map */
+.re-depotmap{display:grid;gap:2rem;align-items:start}
+.re-depotmap__canvas svg{display:block;width:100%;height:auto;max-width:720px;margin:0 auto;overflow:visible}
+.re-depotmap__pin{cursor:pointer;outline:none}
+.re-depotmap__marker path{fill:var(--re-ink);stroke:var(--re-white);stroke-width:2;transition:fill .2s ease}
+.re-depotmap__pin:hover .re-depotmap__marker path,.re-depotmap__pin.is-active .re-depotmap__marker path{fill:var(--re-accent)}
+.re-depotmap__pin:focus-visible .re-depotmap__marker path{stroke:var(--re-ink-deep);stroke-width:4}
+.re-depotmap__num{fill:#fff;font-family:var(--re-f-display);font-weight:700;font-size:20px;text-anchor:middle}
+.re-depotmap__label{fill:var(--re-ink);font-family:var(--re-f-body);font-weight:600;font-size:19px;paint-order:stroke;stroke:var(--re-white);stroke-width:5px;stroke-linejoin:round}
+.re-depotmap__credit{margin:.75rem 0 0;font-size:.78rem;color:var(--re-steel);text-align:center}
+.re-depotmap__list{list-style:none;border-top:1px solid var(--re-line)}
+.re-depotmap__item{border-bottom:1px solid var(--re-line)}
+.re-depotmap__btn{display:flex;align-items:center;gap:.85rem;width:100%;padding:.85rem .25rem;border:0;background:none;color:var(--re-ink);font:inherit;text-align:left;cursor:pointer}
+.re-depotmap__n{display:grid;place-items:center;flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--re-ink);color:#fff;font-family:var(--re-f-display);font-weight:700;transition:background .2s ease}
+.re-depotmap__btn:hover .re-depotmap__n,.is-active .re-depotmap__n{background:var(--re-accent)}
+.re-depotmap__name{font-family:var(--re-f-display);font-weight:700;font-size:1.25rem;line-height:1.2}
+.re-depotmap__kind{margin-left:auto;text-align:right;font-size:.85rem;color:var(--re-steel)}
+.re-depotmap__detail{padding:0 .25rem 1.1rem 3rem}
+.re-depotmap__detail p{margin-bottom:.6rem;color:var(--re-steel)}
+.re-depotmap.is-ready .re-depotmap__item:not(.is-active) .re-depotmap__detail{display:none}
+@media (min-width:992px){.re-depotmap{grid-template-columns:7fr 5fr;gap:3rem}}
+@media (max-width:767px){
+  .re-depotmap__marker{transform:scale(1.65)}
+  .re-depotmap__label{display:none}
+}
 @media (prefers-reduced-motion: reduce) {
   .re-animate-fade-up {
     animation: none;
@@ -312,6 +337,140 @@
     <nav class="re-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Locations</span></nav>
     <h1 class="re-h1">Our Locations</h1>
     <p class="re-lead">Find the nearest RE depot for sales, rental, service or training. We operate across India and have international presence in the Middle East, USA, Sri Lanka and Bangladesh.</p>
+  </div>
+</section>
+
+<!-- DEPOT MAP: to add or move a pin, edit the matching data-depot entry in both the map and the list -->
+<section class="re-section re-section--tint" id="depot-map">
+  <div class="container">
+    <div class="re-section__head">
+      <div>
+        <p class="re-eyebrow">Depot map</p>
+        <h2 class="re-h2">Find your nearest depot</h2>
+      </div>
+    </div>
+    <div class="re-depotmap" data-depotmap>
+      <div class="re-depotmap__canvas">
+        <svg viewBox="0 0 800 902" role="group" aria-label="Map of India with RE depots pinned">
+          <image href="images/india-map.svg" width="800" height="902"/>
+          <g class="re-depotmap__pin is-active" data-depot="navi-mumbai" transform="translate(145.3 554.7)" role="button" tabindex="0" aria-pressed="true" aria-label="Navi Mumbai">
+            <g class="re-depotmap__marker">
+              <g transform="rotate(-52)">
+                <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(52 0 -34)">1</text>
+              </g>
+              <text class="re-depotmap__label" x="-60" y="-26" text-anchor="end">Navi Mumbai</text>
+            </g>
+          </g>
+          <g class="re-depotmap__pin" data-depot="mumbai" transform="translate(151.9 560.6)" role="button" tabindex="0" aria-pressed="false" aria-label="Mumbai Depot">
+            <g class="re-depotmap__marker">
+              <g transform="rotate(38)">
+                <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(-38 0 -34)">2</text>
+              </g>
+              <text class="re-depotmap__label" x="58" y="-28" text-anchor="start">Mumbai</text>
+            </g>
+          </g>
+          <g class="re-depotmap__pin" data-depot="bangalore" transform="translate(261.1 718.1)" role="button" tabindex="0" aria-pressed="false" aria-label="Bangalore Depot">
+            <g class="re-depotmap__marker">
+              <g transform="rotate(0)">
+                <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(0 0 -34)">3</text>
+              </g>
+              <text class="re-depotmap__label" x="27" y="-26" text-anchor="start">Bangalore</text>
+            </g>
+          </g>
+          <g class="re-depotmap__pin" data-depot="gujarat" transform="translate(127.3 443.1)" role="button" tabindex="0" aria-pressed="false" aria-label="Gujarat Depot">
+            <g class="re-depotmap__marker">
+              <g transform="rotate(0)">
+                <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(0 0 -34)">4</text>
+              </g>
+              <text class="re-depotmap__label" x="-27" y="-26" text-anchor="end">Gujarat</text>
+            </g>
+          </g>
+          <g class="re-depotmap__pin" data-depot="kolkata" transform="translate(544.4 449.4)" role="button" tabindex="0" aria-pressed="false" aria-label="Kolkata Depot">
+            <g class="re-depotmap__marker">
+              <g transform="rotate(0)">
+                <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(0 0 -34)">5</text>
+              </g>
+              <text class="re-depotmap__label" x="27" y="-26" text-anchor="start">Kolkata</text>
+            </g>
+          </g>
+          <g class="re-depotmap__pin" data-depot="noida" transform="translate(261.6 283.7)" role="button" tabindex="0" aria-pressed="false" aria-label="Noida Depot">
+            <g class="re-depotmap__marker">
+              <g transform="rotate(0)">
+                <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(0 0 -34)">6</text>
+              </g>
+              <text class="re-depotmap__label" x="27" y="-26" text-anchor="start">Noida</text>
+            </g>
+          </g>
+          <g class="re-depotmap__pin" data-depot="indore" transform="translate(217.1 454.2)" role="button" tabindex="0" aria-pressed="false" aria-label="Indore Depot">
+            <g class="re-depotmap__marker">
+              <g transform="rotate(0)">
+                <path d="M0 0C-5-12-17-19-17-34a17 17 0 0 1 34 0C17-19 5-12 0 0z"/>
+                <text class="re-depotmap__num" y="-34" dy=".35em" transform="rotate(0 0 -34)">7</text>
+              </g>
+              <text class="re-depotmap__label" x="27" y="-26" text-anchor="start">Indore</text>
+            </g>
+          </g>
+        </svg>
+        <p class="re-depotmap__credit">Pins show approximate positions. Boundaries: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, simplified</p>
+      </div>
+      <ol class="re-depotmap__list">
+        <li class="re-depotmap__item is-active" data-depot="navi-mumbai">
+          <button class="re-depotmap__btn" type="button" aria-expanded="true" aria-controls="depot-navi-mumbai"><span class="re-depotmap__n" aria-hidden="true">1</span><span class="re-depotmap__name">Navi Mumbai</span><span class="re-depotmap__kind">Headquarters</span></button>
+          <div class="re-depotmap__detail" id="depot-navi-mumbai">
+            <p>Office No. 103, 104 Plan S Business Park, Plot no D 108/1, opp. D.Y. Patil Stadium, MIDC Industrial Area, Nerul, Navi Mumbai, Maharashtra 400705</p>
+            <a class="re-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Plan%20S%20Business%20Park%2C%20MIDC%20Industrial%20Area%2C%20Nerul%2C%20Navi%20Mumbai%2C%20Maharashtra%20400705" target="_blank" rel="noopener" aria-label="Get directions to Navi Mumbai">Get directions <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="re-depotmap__item" data-depot="mumbai">
+          <button class="re-depotmap__btn" type="button" aria-expanded="false" aria-controls="depot-mumbai"><span class="re-depotmap__n" aria-hidden="true">2</span><span class="re-depotmap__name">Mumbai Depot</span><span class="re-depotmap__kind">Khalapur, Raigad</span></button>
+          <div class="re-depotmap__detail" id="depot-mumbai">
+            <p>Gut No 22/2, Old Mumbai Pune Highway NH-4, Khalapur, Raigad, Maharashtra 410202</p>
+            <a class="re-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Old%20Mumbai%20Pune%20Highway%2C%20Khalapur%2C%20Raigad%2C%20Maharashtra%20410202" target="_blank" rel="noopener" aria-label="Get directions to Mumbai Depot">Get directions <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="re-depotmap__item" data-depot="bangalore">
+          <button class="re-depotmap__btn" type="button" aria-expanded="false" aria-controls="depot-bangalore"><span class="re-depotmap__n" aria-hidden="true">3</span><span class="re-depotmap__name">Bangalore Depot</span><span class="re-depotmap__kind">Rautanahalli</span></button>
+          <div class="re-depotmap__detail" id="depot-bangalore">
+            <p>Survey No. 71, Dasanapura Hobli, Rautanahalli Main Road, Bangalore, Karnataka 562162</p>
+            <a class="re-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rautanahalli%20Main%20Road%2C%20Dasanapura%20Hobli%2C%20Bangalore%2C%20Karnataka%20562162" target="_blank" rel="noopener" aria-label="Get directions to Bangalore Depot">Get directions <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="re-depotmap__item" data-depot="gujarat">
+          <button class="re-depotmap__btn" type="button" aria-expanded="false" aria-controls="depot-gujarat"><span class="re-depotmap__n" aria-hidden="true">4</span><span class="re-depotmap__name">Gujarat Depot</span><span class="re-depotmap__kind">Sanand, Ahmedabad</span></button>
+          <div class="re-depotmap__detail" id="depot-gujarat">
+            <p>Opp Vasna Bus Stand, Vasna Iyava, Sanand Viramgam Highway, Sanand, Ahmedabad, Gujarat 382170</p>
+            <a class="re-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vasna%20Iyava%2C%20Sanand%20Viramgam%20Highway%2C%20Sanand%2C%20Ahmedabad%2C%20Gujarat%20382170" target="_blank" rel="noopener" aria-label="Get directions to Gujarat Depot">Get directions <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="re-depotmap__item" data-depot="kolkata">
+          <button class="re-depotmap__btn" type="button" aria-expanded="false" aria-controls="depot-kolkata"><span class="re-depotmap__n" aria-hidden="true">5</span><span class="re-depotmap__name">Kolkata Depot</span><span class="re-depotmap__kind">Singur, Hooghly</span></button>
+          <div class="re-depotmap__detail" id="depot-kolkata">
+            <p>Baidyabati, Mouza China More, P.S. Singur, Hooghly, West Bengal 712124</p>
+            <a class="re-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=China%20More%2C%20Baidyabati%2C%20Singur%2C%20Hooghly%2C%20West%20Bengal%20712124" target="_blank" rel="noopener" aria-label="Get directions to Kolkata Depot">Get directions <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="re-depotmap__item" data-depot="noida">
+          <button class="re-depotmap__btn" type="button" aria-expanded="false" aria-controls="depot-noida"><span class="re-depotmap__n" aria-hidden="true">6</span><span class="re-depotmap__name">Noida Depot</span><span class="re-depotmap__kind">Greater Noida</span></button>
+          <div class="re-depotmap__detail" id="depot-noida">
+            <p>Khasra No 57, Devla, near Tilpata Chowk, opp Ansal Housing, Greater Noida, Uttar Pradesh 201306</p>
+            <a class="re-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Devla%2C%20Tilpata%20Chowk%2C%20Greater%20Noida%2C%20Uttar%20Pradesh%20201306" target="_blank" rel="noopener" aria-label="Get directions to Noida Depot">Get directions <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="re-depotmap__item" data-depot="indore">
+          <button class="re-depotmap__btn" type="button" aria-expanded="false" aria-controls="depot-indore"><span class="re-depotmap__n" aria-hidden="true">7</span><span class="re-depotmap__name">Indore Depot</span><span class="re-depotmap__kind">Sonway, Rau</span></button>
+          <div class="re-depotmap__detail" id="depot-indore">
+            <p>Rau Pithampur Road, Gram Sonway, Indore, Madhya Pradesh 453332</p>
+            <a class="re-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rau%20Pithampur%20Road%2C%20Sonway%2C%20Indore%2C%20Madhya%20Pradesh%20453332" target="_blank" rel="noopener" aria-label="Get directions to Indore Depot">Get directions <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -612,5 +771,36 @@
 
 <script src="js/fx.js"></script>
 <script src="js/main.js"></script>
+<script>
+/* Depot map: a pin and its list entry select each other */
+(function () {
+  var root = document.querySelector("[data-depotmap]");
+  if (!root) return;
+  var pins = root.querySelectorAll(".re-depotmap__pin");
+  var items = root.querySelectorAll(".re-depotmap__item");
+  function select(id) {
+    pins.forEach(function (p) {
+      var on = p.dataset.depot === id;
+      p.classList.toggle("is-active", on);
+      p.setAttribute("aria-pressed", on);
+    });
+    items.forEach(function (li) {
+      var on = li.dataset.depot === id;
+      li.classList.toggle("is-active", on);
+      li.querySelector("button").setAttribute("aria-expanded", on);
+    });
+  }
+  pins.forEach(function (p) {
+    p.addEventListener("click", function () { select(p.dataset.depot); });
+    p.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(p.dataset.depot); }
+    });
+  });
+  items.forEach(function (li) {
+    li.querySelector("button").addEventListener("click", function () { select(li.dataset.depot); });
+  });
+  root.classList.add("is-ready");
+})();
+</script>
 </body>
 </html>
