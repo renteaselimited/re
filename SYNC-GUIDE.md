@@ -22,6 +22,7 @@ Quote form ──email──► Odoo CRM sales alias ──► new lead in CRM
 | Photos | Loaded straight from Odoo's image links |
 | Height scale and lift finder | The same product data |
 | Home page news | The blog's public feed (`/blog/resources-32/feed`), newest 3 posts |
+| Careers: open positions, openings, Apply links | Jobs published in Odoo Recruitment (`/jobs`). Apply opens Odoo's own application form, which takes the resume. |
 
 These stay in the website files, because Odoo has no public page for them: contact numbers (in `js/main.js`, `CONFIG`), depots, the RE Parts catalogue and the static page text.
 

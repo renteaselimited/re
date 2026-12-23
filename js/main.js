@@ -533,7 +533,7 @@
   const QUOTE_LABELS = { request_type: "Request type", equipment: "Equipment", model: "Model", quantity: "Quantity", height: "Working height (m)",
     start_date: "Start date", duration: "Duration", service: "Service", machine: "Machine", course: "Course", people: "Participants",
     region: "Region", business: "Business", name: "Name", company: "Company", phone: "Mobile", email: "Email", site: "Site / city",
-    message: "Message", whatsapp_ok: "Reply on WhatsApp", resume: "Resume", role: "Role" };
+    message: "Message", whatsapp_ok: "Reply on WhatsApp" };
 
   function quoteFields(form) {
     const fields = [];
@@ -546,18 +546,8 @@
     return fields;
   }
 
-  function getFileFields(form) {
-    const files = [];
-    $$("input[type='file']", form).forEach(function (el) {
-      if (el.disabled || !el.name || !el.files.length) return;
-      files.push([QUOTE_LABELS[el.name] || el.name, el.files[0]]);
-    });
-    return files;
-  }
-
   function sendQuote(form) {
     const fields = quoteFields(form);
-    const fileFields = getFileFields(form);
     const get = function (label) { const f = fields.find(function (x) { return x[0] === label; }); return f ? f[1] : ""; };
     const subject = "Website request: " + (get("Request type") || "quote") + (get("Model") || get("Equipment") ? " – " + (get("Model") || get("Equipment")) : "") + " – " + (get("Company") || get("Name"));
     const body = fields.map(function (f) { return f[0] + ": " + f[1]; }).join("\n");
@@ -566,12 +556,8 @@
       data.append("_subject", subject);
       data.append("email_to", CONFIG.crmEmail);
       fields.forEach(function (f) { data.append(f[0], f[1]); });
-      fileFields.forEach(function (f) { data.append(f[0], f[1]); });
       return fetch(CONFIG.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
         .then(function (r) { if (!r.ok) throw new Error("form endpoint " + r.status); });
-    }
-    if (fileFields.length > 0) {
-      alert("Please note: Attachments cannot be sent via email. Please configure a form endpoint in the site settings or send your resume separately.");
     }
     window.location.href = "mailto:" + CONFIG.crmEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     return Promise.resolve();
@@ -629,18 +615,6 @@
           first = first || el;
         }
       });
-      // Custom validation: resume required for careers
-      const type = $('input[name="request_type"]:checked', form).value;
-      if (type === "careers") {
-        const resume = $("#f-resume", form);
-        if (resume && !resume.files.length) {
-          resume.classList.add("is-invalid");
-          const m = document.createElement("span"); m.className = "re-error";
-          m.textContent = "Please upload your resume.";
-          resume.parentNode.appendChild(m);
-          first = first || resume;
-        }
-      }
       if (first) { first.focus(); return; }
       sendQuote(form).then(function () {
         $$(".row, fieldset", form).forEach(function (n) { n.hidden = true; });
@@ -667,10 +641,7 @@
       if (p.svc) $("#f-svc", form).value = p.svc;
       if (p.course) $("#f-course", form).value = p.course;
       const msg = $("#f-msg", form);
-      // A job card on the careers page passes its id, so the application says which role it is for.
-      const job = p.job && (window.RE_CAREERS || []).find(function (j) { return j.id === p.job; });
-      msg.value = p.msg || (job ? "Application for: " + job.title + " (" + job.location + ")" :
-        type === "rent" && p.model ? "Rental enquiry for " + p.model : "");
+      msg.value = p.msg || (type === "rent" && p.model ? "Rental enquiry for " + p.model : "");
     });
     setType("buy");
   });
@@ -740,22 +711,22 @@
       const filtered = dept ? CAREERS.filter(function (j) { return j.department === dept; }) : CAREERS;
       jobCount.textContent = filtered.length + " position" + (filtered.length !== 1 ? "s" : "");
       document.getElementById("career-count").textContent = CAREERS.length;
-      jobsGrid.innerHTML = filtered.map(function (job) {
+      jobsGrid.innerHTML = filtered.length ? filtered.map(function (job) {
         return '<article class="re-job-card">' +
           '<div class="re-job-card__main">' +
-            '<h3><a href="#contact?type=careers&job=' + esc(job.id) + '">' + esc(job.title) + '</a></h3>' +
+            '<h3><a href="' + esc(job.applyUrl) + '" target="_blank" rel="noopener">' + esc(job.title) + '</a></h3>' +
             '<div class="re-job-card__meta">' +
               '<span>' + esc(job.department) + '</span>' +
               '<span>' + esc(job.type) + '</span>' +
               '<span>' + esc(job.location) + '</span>' +
             '</div>' +
             '<p class="re-job-card__desc">' + esc(job.description) + '</p>' +
-            '<div class="re-job-card__req"><strong>Requirements:</strong>' + esc(job.requirements) + '</div>' +
-            '<div class="re-job-card__apply"><a class="re-link" href="#contact?type=careers&job=' + esc(job.id) + '">Apply for this role <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>' +
+            (job.requirements ? '<div class="re-job-card__req"><strong>Requirements:</strong>' + esc(job.requirements) + '</div>' : '') +
+            '<div class="re-job-card__apply"><a class="re-link" href="' + esc(job.applyUrl) + '" target="_blank" rel="noopener">Apply for this role <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>' +
           '</div>' +
           '<div class="re-job-card__openings">' + job.openings + ' opening' + (job.openings !== 1 ? 's' : '') + '</div>' +
         '</article>';
-      }).join("");
+      }).join("") : '<p>' + (dept ? "No open positions in this department right now." : "No open positions right now. Please check back soon.") + '</p>';
       jobsGrid.classList.remove("is-refresh"); void jobsGrid.offsetWidth; jobsGrid.classList.add("is-refresh");
       if (window.REFX) window.REFX.scan(jobsGrid);
     }
