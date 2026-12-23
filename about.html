@@ -223,7 +223,7 @@
   }
 }
 
-/* Team grid (below Leadership): 2 rows of 4 still photos, staggered up and down; two columns on phones */
+/* Leadership grid: 2 rows of 4 still photos, staggered up and down; two columns on phones */
 .re-crew { --drop: 72px; background: var(--re-white); }
 .re-crew__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.75rem 1.5rem; margin: 0; padding: 0 0 var(--drop); list-style: none; }
 .re-crew__person { text-align: center; }
@@ -536,94 +536,14 @@
   </div>
 </section>
 
-<!-- LEADERSHIP SECTION -->
-<section class="re-section re-section--tint">
+<!-- LEADERSHIP SECTION: grey silhouettes stand in for photos still to come.
+     For a photo, swap the <svg> for <img src="images/team/..." alt="Name, Role"> -->
+<section class="re-section re-crew" id="leadership" aria-label="Leadership">
   <div class="container">
     <div class="re-section__head">
       <div class="re-animate-fade-up">
         <p class="re-eyebrow">Leadership</p>
         <h2 class="re-h2">The people behind RE</h2>
-      </div>
-    </div>
-    <div class="row g-4">
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-1">
-        <div class="re-team-card re-panel">
-          <img src="images/team/meghraj-singh.jpg" alt="Meghraj Singh" width="740" height="500" loading="lazy" style="display:block;width:100%;height:180px;object-fit:cover;object-position:center 20%;margin-bottom:1rem;">
-          <h3 class="re-h3">Meghraj Singh</h3>
-          <p class="re-muted">Chairman</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-2">
-        <div class="re-team-card re-panel">
-          <img src="images/team/seema-singh.jpg" alt="Seema Singh" width="740" height="500" loading="lazy" style="display:block;width:100%;height:180px;object-fit:cover;object-position:center 20%;margin-bottom:1rem;">
-          <h3 class="re-h3">Seema Singh</h3>
-          <p class="re-muted">Managing Director</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-3">
-        <div class="re-team-card re-panel">
-          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
-            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
-          </div>
-          <h3 class="re-h3">Samuel Gozlan</h3>
-          <p class="re-muted">CEO</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-4">
-        <div class="re-team-card re-panel">
-          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
-            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
-          </div>
-          <h3 class="re-h3">Vipul Tulsian</h3>
-          <p class="re-muted">Managing Director</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-1">
-        <div class="re-team-card re-panel">
-          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
-            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
-          </div>
-          <h3 class="re-h3">Amaranth Vavilathota</h3>
-          <p class="re-muted">CTO</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-2">
-        <div class="re-team-card re-panel">
-          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
-            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
-          </div>
-          <h3 class="re-h3">Shailesh Jha</h3>
-          <p class="re-muted">CFO</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-3">
-        <div class="re-team-card re-panel">
-          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
-            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
-          </div>
-          <h3 class="re-h3">Ashwini Singh</h3>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-4">
-        <div class="re-team-card re-panel">
-          <div style="width:100%;height:180px;background:var(--re-ink);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;color:var(--re-paper);">
-            <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
-          </div>
-          <h3 class="re-h3">Krishna Tiwari</h3>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TEAM GRID: placeholder silhouettes, names and roles, replace before publishing. Add or remove <li> items freely.
-     For a photo, swap the <svg> for <img src="images/team/..." alt="Name, Role"> -->
-<section class="re-section re-crew" id="our-team" aria-label="Our team">
-  <div class="container">
-    <div class="re-section__head">
-      <div class="re-animate-fade-up">
-        <p class="re-eyebrow">Our Team</p>
-        <h2 class="re-h2">Meet the team</h2>
       </div>
     </div>
     <ul class="re-crew__grid">
@@ -639,33 +559,31 @@
       </li>
       <li class="re-crew__person">
         <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <h3 class="re-h3">Name here</h3>
-        <p class="re-muted">Role here</p>
+        <h3 class="re-h3">Samuel Gozlan</h3>
+        <p class="re-muted">CEO</p>
       </li>
       <li class="re-crew__person">
         <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <h3 class="re-h3">Name here</h3>
-        <p class="re-muted">Role here</p>
+        <h3 class="re-h3">Vipul Tulsian</h3>
+        <p class="re-muted">Managing Director</p>
       </li>
       <li class="re-crew__person">
         <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <h3 class="re-h3">Name here</h3>
-        <p class="re-muted">Role here</p>
+        <h3 class="re-h3">Amaranth Vavilathota</h3>
+        <p class="re-muted">CTO</p>
       </li>
       <li class="re-crew__person">
         <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <h3 class="re-h3">Name here</h3>
-        <p class="re-muted">Role here</p>
+        <h3 class="re-h3">Shailesh Jha</h3>
+        <p class="re-muted">CFO</p>
       </li>
       <li class="re-crew__person">
         <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <h3 class="re-h3">Name here</h3>
-        <p class="re-muted">Role here</p>
+        <h3 class="re-h3">Ashwini Singh</h3>
       </li>
       <li class="re-crew__person">
         <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <h3 class="re-h3">Name here</h3>
-        <p class="re-muted">Role here</p>
+        <h3 class="re-h3">Krishna Tiwari</h3>
       </li>
     </ul>
   </div>
