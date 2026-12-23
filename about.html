@@ -223,30 +223,21 @@
   }
 }
 
-/* Team slideshow (below Leadership): one person at a time, loops by itself */
-.re-crew__stage { position: relative; height: 520px; overflow: hidden; background: var(--re-white); border: 1px solid var(--re-line); }
-.re-crew__slide { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr 1fr; margin: 0; visibility: hidden; }
-.re-crew__slide.is-on { visibility: visible; }
-.re-crew__photo { min-height: 0; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background: #D9D7D2; color: var(--re-ink); }
-.re-crew__slide:nth-child(even) .re-crew__photo { background: #C9C6C1; }
-.re-crew__photo svg { width: 430px; height: auto; aspect-ratio: 1; opacity: .3; }
-.re-crew__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.re-crew__text { display: flex; flex-direction: column; justify-content: center; padding: 2rem 2rem 5.5rem 3.5rem; border-left: 5px solid var(--re-accent); }
-.re-crew__name { font-family: var(--re-f-display); font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.75rem); line-height: 1.02; margin: 0 0 .6rem; }
-.re-crew__role { font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: var(--re-steel); margin: 0; }
-.re-crew__nav { position: absolute; right: 1.75rem; bottom: 1.75rem; z-index: 2; display: flex; gap: .5rem; }
-.re-crew__nav button { width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 1.5px solid var(--re-ink); border-radius: var(--re-radius); background: var(--re-white); color: var(--re-ink); cursor: pointer; transition: background .15s, color .15s; }
-.re-crew__nav button:hover { background: var(--re-ink); color: var(--re-white); }
-.re-crew__nav svg { width: 20px; height: 20px; }
-.re-crew__nav [data-prev] svg { transform: scaleX(-1); }
-.re-crew__nav .is-play, .re-crew.is-paused .re-crew__nav .is-pause { display: none; }
-.re-crew.is-paused .re-crew__nav .is-play { display: block; }
-@media (max-width: 767px) {
-  .re-crew__slide { grid-template-columns: 1fr; grid-template-rows: 310px 1fr; }
-  .re-crew__photo svg { width: 260px; }
-  .re-crew__text { justify-content: flex-start; padding: 1.4rem 1.25rem; border-left: 0; border-top: 4px solid var(--re-accent); }
-  .re-crew__nav { right: 1.25rem; bottom: 1.25rem; }
-}
+/* Team strip (below Leadership): staggered pill photos that drift sideways in an endless loop */
+.re-crew { --w: clamp(104px, 9.4vw, 180px); --gap: clamp(20px, 2.7vw, 52px); position: relative; overflow: hidden; background: #0B0E18; padding: clamp(2.25rem, 3.4vw, 4rem) 0; }
+.re-crew__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: re-crew-drift var(--time, 40s) linear infinite; }
+.re-crew__pill { flex: none; width: var(--w); height: calc(var(--w) * 2.38); margin-right: var(--gap); margin-bottom: calc(var(--w) * .53); border-radius: 999px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; background: #8F8D8A; color: #0B0E18; }
+.re-crew__pill:nth-child(even) { transform: translateY(calc(var(--w) * .53)); background: #B7B4AF; }
+.re-crew__pill svg { flex: none; max-width: none; width: calc(var(--w) * 1.85); height: auto; aspect-ratio: 1; opacity: .4; }
+.re-crew__pill img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.re-crew:hover .re-crew__track, .re-crew.is-paused .re-crew__track { animation-play-state: paused; }
+.re-crew__pause { position: absolute; right: 1rem; bottom: 1rem; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(11,14,24,.85); color: #fff; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.re-crew:hover .re-crew__pause, .re-crew__pause:focus-visible, .re-crew.is-paused .re-crew__pause { opacity: 1; }
+.re-crew__pause svg { width: 18px; height: 18px; }
+.re-crew__pause .is-play, .re-crew.is-paused .is-pause { display: none; }
+.re-crew.is-paused .is-play { display: block; }
+@keyframes re-crew-drift { to { transform: translateX(calc(var(--loop, 0px) * -1)); } }
+@media (prefers-reduced-motion: reduce) { .re-crew { overflow-x: auto; } .re-crew__track { margin: 0 auto; } .re-crew__pause { display: none; } }
 </style>
 </head>
 <body>
@@ -628,59 +619,20 @@
   </div>
 </section>
 
-<!-- TEAM SLIDESHOW: placeholder names and roles, replace before publishing. Add or remove <figure> blocks freely.
-     For a photo, swap the <svg> in .re-crew__photo for <img src="images/team/..." alt="Name"> -->
-<section class="re-section re-crew" id="our-team" aria-roledescription="carousel" aria-label="Our team">
-  <div class="container">
-    <div class="re-section__head">
-      <div class="re-animate-fade-up">
-        <p class="re-eyebrow">Our Team</p>
-        <h2 class="re-h2">Meet the team</h2>
-      </div>
-    </div>
-    <div class="re-crew__stage">
-      <figure class="re-crew__slide is-on">
-        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <figcaption class="re-crew__text">
-          <h3 class="re-crew__name">Name 1</h3>
-          <p class="re-crew__role">Role here</p>
-        </figcaption>
-      </figure>
-      <figure class="re-crew__slide">
-        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <figcaption class="re-crew__text">
-          <h3 class="re-crew__name">Name 2</h3>
-          <p class="re-crew__role">Role here</p>
-        </figcaption>
-      </figure>
-      <figure class="re-crew__slide">
-        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <figcaption class="re-crew__text">
-          <h3 class="re-crew__name">Name 3</h3>
-          <p class="re-crew__role">Role here</p>
-        </figcaption>
-      </figure>
-      <figure class="re-crew__slide">
-        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <figcaption class="re-crew__text">
-          <h3 class="re-crew__name">Name 4</h3>
-          <p class="re-crew__role">Role here</p>
-        </figcaption>
-      </figure>
-      <figure class="re-crew__slide">
-        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-        <figcaption class="re-crew__text">
-          <h3 class="re-crew__name">Name 5</h3>
-          <p class="re-crew__role">Role here</p>
-        </figcaption>
-      </figure>
-      <div class="re-crew__nav">
-        <button type="button" data-prev aria-label="Previous person"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <button type="button" data-toggle aria-label="Pause slideshow"><svg class="is-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="is-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg></button>
-        <button type="button" data-next aria-label="Next person"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      </div>
-    </div>
-  </div>
+<!-- TEAM STRIP: placeholder silhouettes, replace before publishing. Add or remove <li> items freely.
+     For a photo, swap the <svg> for <img src="images/team/..." alt="Name, Role"> -->
+<section class="re-crew" id="our-team" aria-label="Our team">
+  <ul class="re-crew__track">
+    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
+    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
+    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
+    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
+    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
+    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
+    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
+    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
+  </ul>
+  <button class="re-crew__pause" type="button" aria-label="Pause moving photos"><svg class="is-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="is-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg></button>
 </section>
 
 <!-- LOCATIONS SECTION -->
@@ -766,49 +718,36 @@
 <a class="re-wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="re-ico" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
 
 <script>
-/* Team slideshow: moves to the next person every 3.5 seconds and loops forever */
+/* Team strip: repeats the photos so the row always fills the screen and loops without a jump */
 (function () {
   "use strict";
   const root = document.getElementById("our-team");
-  if (!root) return;
-  const HOLD_MS = 3500, SLIDE_MS = 700;
-  const slides = Array.from(root.querySelectorAll(".re-crew__slide"));
-  const toggle = root.querySelector("[data-toggle]");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let current = 0, timer = 0, paused = reduced, running = [];
-
-  function schedule() {
-    clearTimeout(timer);
-    if (!paused && slides.length > 1) timer = setTimeout(function () { go(1); }, HOLD_MS);
-  }
-  function go(step) {
-    if (slides.length < 2) return;
-    running.forEach(function (a) { a.cancel(); });
-    const from = slides[current];
-    current = (current + step + slides.length) % slides.length;
-    const to = slides[current];
-    from.classList.remove("is-on");
-    to.classList.add("is-on");
-    if (!reduced) {
-      const opts = { duration: SLIDE_MS, easing: "cubic-bezier(.6,0,.2,1)" };
-      running = [
-        from.animate([{ transform: "none", visibility: "visible" }, { transform: "translateX(" + -100 * step + "%)", visibility: "visible" }], opts),
-        to.animate([{ transform: "translateX(" + 100 * step + "%)" }, { transform: "none" }], opts)
-      ];
+  if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const SECONDS_PER_PHOTO = 5;
+  const track = root.querySelector(".re-crew__track");
+  const people = Array.from(track.children);
+  if (!people.length) return;
+  function build() {
+    while (track.children.length > people.length) track.lastElementChild.remove();
+    // The up/down pattern needs an even number of photos in each loop
+    const count = people.length * (people.length % 2 ? 2 : 1);
+    const loop = count * (people[0].getBoundingClientRect().width + parseFloat(getComputedStyle(people[0]).marginRight));
+    const total = count * (Math.ceil(root.clientWidth / loop) + 1);
+    for (let i = people.length; i < total; i++) {
+      const copy = people[i % people.length].cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      track.appendChild(copy);
     }
-    schedule();
+    track.style.setProperty("--loop", loop + "px");
+    track.style.setProperty("--time", count * SECONDS_PER_PHOTO + "s");
   }
-  function setPaused(value) {
-    paused = value;
-    root.classList.toggle("is-paused", paused);
-    toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-    schedule();
-  }
-  root.querySelector("[data-prev]").addEventListener("click", function () { go(-1); });
-  root.querySelector("[data-next]").addEventListener("click", function () { go(1); });
-  toggle.addEventListener("click", function () { setPaused(!paused); });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else schedule(); });
-  setPaused(paused);
+  const button = root.querySelector(".re-crew__pause");
+  button.addEventListener("click", function () {
+    const paused = root.classList.toggle("is-paused");
+    button.setAttribute("aria-label", paused ? "Play moving photos" : "Pause moving photos");
+  });
+  build();
+  window.addEventListener("resize", build);
 })();
 </script>
 <script src="js/fx.js"></script>
