@@ -183,18 +183,55 @@
   <div class="container">
     <div class="re-account">
       <div class="re-panel re-account__form">
-        <form class="re-form" action="https://rentease-international-llp1.odoo.com/web/signup" method="get">
+        <form class="re-form" id="register-form" action="https://rentease-international-llp1.odoo.com/web/signup" method="get">
           <input type="hidden" name="redirect" value="/my">
-          <div>
-            <label class="re-label" for="reg-name">Full name</label>
-            <input class="re-input" id="reg-name" name="name" type="text" autocomplete="name" required>
+          <fieldset class="re-field">
+            <legend>What is the account for?</legend>
+            <div class="re-seg re-seg--wrap">
+              <input type="radio" id="for-product" name="account_for" data-for value="Product" checked><label for="for-product">Ordering a product</label>
+              <input type="radio" id="for-parts" name="account_for" data-for value="Parts"><label for="for-parts">Ordering parts</label>
+              <input type="radio" id="for-account" name="account_for" data-for value=""><label for="for-account">Just an account</label>
+            </div>
+          </fieldset>
+          <div class="row g-3">
+              <div class="col-md-6"><label class="re-label" for="reg-name">Full name</label><input class="re-input" id="reg-name" name="name" type="text" autocomplete="name" required></div>
+              <div class="col-md-6"><label class="re-label" for="reg-email">Email</label><input class="re-input" id="reg-email" name="login" type="email" autocomplete="email" required></div>
           </div>
-          <div>
-            <label class="re-label" for="reg-email">Email</label>
-            <input class="re-input" id="reg-email" name="login" type="email" autocomplete="email" required>
-          </div>
+          <!-- Only name and email may have a name attribute: named fields end up in the page address. -->
+          <fieldset class="re-field" data-order>
+            <legend>Your business</legend>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="re-label" for="reg-mobile">Mobile number</label><input class="re-input" id="reg-mobile" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9 ()\-]{8,}" title="Enter a phone number with at least 8 digits" required></div>
+              <div class="col-md-6"><label class="re-label" for="reg-company">Company name</label><input class="re-input" id="reg-company" type="text" autocomplete="organization" required></div>
+              <div class="col-md-6"><label class="re-label" for="reg-job">Job title</label><input class="re-input" id="reg-job" type="text" autocomplete="organization-title" required></div>
+              <div class="col-md-6"><label class="re-label" for="reg-gst">GST number <span class="re-req">optional</span></label><input class="re-input" id="reg-gst" type="text" maxlength="15" autocapitalize="characters" spellcheck="false" pattern="[0-9]{2}[A-Za-z]{5}[0-9]{4}[A-Za-z][0-9A-Za-z]{3}" title="A GST number has 15 characters, for example 27ABCDE1234F1Z5" aria-describedby="reg-gst-hint"><span class="re-small" id="reg-gst-hint">15 characters. Leave empty if you are not registered.</span></div>
+              <div class="col-12"><label class="re-label" for="reg-specs">Product or part details</label><textarea class="re-input" id="reg-specs" rows="3" aria-describedby="reg-specs-hint" required></textarea><span class="re-small" id="reg-specs-hint">Model, working height, part number or quantity, as far as you know it.</span></div>
+            </div>
+          </fieldset>
+          <fieldset class="re-field" data-order>
+            <legend>Permanent address</legend>
+            <div class="row g-3">
+              <div class="col-12"><label class="re-label" for="perm-street">Building, street and area</label><input class="re-input" id="perm-street" type="text" autocomplete="billing street-address" required></div>
+              <div class="col-md-6"><label class="re-label" for="perm-city">City</label><input class="re-input" id="perm-city" type="text" autocomplete="billing address-level2" required></div>
+              <div class="col-md-6"><label class="re-label" for="perm-state">State</label><input class="re-input" id="perm-state" type="text" autocomplete="billing address-level1" required></div>
+              <div class="col-md-6"><label class="re-label" for="perm-pin">PIN code</label><input class="re-input" id="perm-pin" type="text" autocomplete="billing postal-code" required></div>
+              <div class="col-md-6"><label class="re-label" for="perm-country">Country</label><input class="re-input" id="perm-country" type="text" value="India" autocomplete="billing country-name" required></div>
+            </div>
+          </fieldset>
+          <fieldset class="re-field" data-order>
+            <legend>Delivery address</legend>
+            <label class="re-check re-check--block"><input type="checkbox" id="same-address" checked> Same as permanent address</label>
+            <div class="row g-3" id="delivery-fields">
+              <div class="col-12"><label class="re-label" for="del-street">Building, street and area</label><input class="re-input" id="del-street" type="text" autocomplete="shipping street-address" required></div>
+              <div class="col-md-6"><label class="re-label" for="del-city">City</label><input class="re-input" id="del-city" type="text" autocomplete="shipping address-level2" required></div>
+              <div class="col-md-6"><label class="re-label" for="del-state">State</label><input class="re-input" id="del-state" type="text" autocomplete="shipping address-level1" required></div>
+              <div class="col-md-6"><label class="re-label" for="del-pin">PIN code</label><input class="re-input" id="del-pin" type="text" autocomplete="shipping postal-code" required></div>
+              <div class="col-md-6"><label class="re-label" for="del-country">Country</label><input class="re-input" id="del-country" type="text" value="India" autocomplete="shipping country-name" required></div>
+            </div>
+          </fieldset>
           <button class="re-btn re-btn--amber re-btn--lg" type="submit">Continue to choose a password <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <p class="re-small re-account__note">You'll choose your password on our secure customer portal, hosted by Odoo. See our <a href="privacy.html">privacy policy</a>.</p>
+          <p class="re-error" id="register-error" role="alert" hidden></p>
+          <p class="re-small re-account__note">You'll choose your password on our secure customer portal, hosted by Odoo. <span data-order>Our sales team receives the order details you enter here.</span> See our <a href="privacy.html">privacy policy</a>.</p>
         </form>
         <p class="re-account__alt"><span>Already have an account? <a href="login.html">Log in</a></span></p>
       </div>
@@ -250,5 +287,6 @@
 
 <script src="js/fx.js"></script>
 <script src="js/main.js"></script>
+<script src="js/register.js"></script>
 </body>
 </html>
