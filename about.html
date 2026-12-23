@@ -223,66 +223,29 @@
   }
 }
 
-/* Team section (below Leadership): same card size as the Leadership cards */
-.re-crew {
-  position: relative;
-  overflow: hidden;
-  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-.re-crew .re-section__head .re-lead { margin: 0; max-width: 44ch; color: rgba(255,255,255,.8); }
-.re-crew .row > * { display: flex; }
-.re-crew__card {
-  position: relative;
-  width: 100%;
-  min-height: 337px;
-  color: var(--re-ink);
-  transition: transform .3s ease, box-shadow .3s ease;
-}
-.re-crew__card::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 4px;
-  background: var(--re-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .4s ease;
-}
-.re-crew__card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(0,0,0,.28); }
-.re-crew__card:hover::after { transform: scaleX(1); }
-.re-dark .re-crew__card .re-h3 { color: var(--re-ink); }
-.re-dark .re-crew__card .re-muted { color: var(--re-steel); margin: 0; }
-.re-crew__photo {
-  position: relative;
-  height: 180px;
-  margin-bottom: 1rem;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  background: var(--re-paper-2);
-  color: var(--re-ink);
-}
-.re-crew__photo::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 36px;
-  height: 36px;
-  background: var(--re-accent);
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-  z-index: 1;
-}
-.re-crew__photo svg { width: 150px; height: auto; aspect-ratio: 1; opacity: .3; }
-.re-crew__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform .5s ease; }
-.re-crew__card:hover .re-crew__photo img { transform: scale(1.04); }
-@media (prefers-reduced-motion: reduce) {
-  .re-crew__card, .re-crew__card::after, .re-crew__photo img { transition: none; }
-  .re-crew__card:hover, .re-crew__card:hover .re-crew__photo img { transform: none; }
+/* Team slideshow (below Leadership): one person at a time, loops by itself */
+.re-crew__stage { position: relative; height: 520px; overflow: hidden; background: var(--re-white); border: 1px solid var(--re-line); }
+.re-crew__slide { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr 1fr; margin: 0; visibility: hidden; }
+.re-crew__slide.is-on { visibility: visible; }
+.re-crew__photo { min-height: 0; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background: #D9D7D2; color: var(--re-ink); }
+.re-crew__slide:nth-child(even) .re-crew__photo { background: #C9C6C1; }
+.re-crew__photo svg { width: 430px; height: auto; aspect-ratio: 1; opacity: .3; }
+.re-crew__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.re-crew__text { display: flex; flex-direction: column; justify-content: center; padding: 2rem 2rem 5.5rem 3.5rem; border-left: 5px solid var(--re-accent); }
+.re-crew__name { font-family: var(--re-f-display); font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.75rem); line-height: 1.02; margin: 0 0 .6rem; }
+.re-crew__role { font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: var(--re-steel); margin: 0; }
+.re-crew__nav { position: absolute; right: 1.75rem; bottom: 1.75rem; z-index: 2; display: flex; gap: .5rem; }
+.re-crew__nav button { width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 1.5px solid var(--re-ink); border-radius: var(--re-radius); background: var(--re-white); color: var(--re-ink); cursor: pointer; transition: background .15s, color .15s; }
+.re-crew__nav button:hover { background: var(--re-ink); color: var(--re-white); }
+.re-crew__nav svg { width: 20px; height: 20px; }
+.re-crew__nav [data-prev] svg { transform: scaleX(-1); }
+.re-crew__nav .is-play, .re-crew.is-paused .re-crew__nav .is-pause { display: none; }
+.re-crew.is-paused .re-crew__nav .is-play { display: block; }
+@media (max-width: 767px) {
+  .re-crew__slide { grid-template-columns: 1fr; grid-template-rows: 310px 1fr; }
+  .re-crew__photo svg { width: 260px; }
+  .re-crew__text { justify-content: flex-start; padding: 1.4rem 1.25rem; border-left: 0; border-top: 4px solid var(--re-accent); }
+  .re-crew__nav { right: 1.25rem; bottom: 1.25rem; }
 }
 </style>
 </head>
@@ -665,73 +628,56 @@
   </div>
 </section>
 
-<!-- TEAM SECTION: placeholder names and roles, replace before publishing.
+<!-- TEAM SLIDESHOW: placeholder names and roles, replace before publishing. Add or remove <figure> blocks freely.
      For a photo, swap the <svg> in .re-crew__photo for <img src="images/team/..." alt="Name"> -->
-<section class="re-section re-dark re-crew" id="our-team">
+<section class="re-section re-crew" id="our-team" aria-roledescription="carousel" aria-label="Our team">
   <div class="container">
     <div class="re-section__head">
       <div class="re-animate-fade-up">
         <p class="re-eyebrow">Our Team</p>
         <h2 class="re-h2">Meet the team</h2>
       </div>
-      <p class="re-lead re-animate-fade-up re-animate-delay-1">Add a short line about the team here.</p>
     </div>
-    <div class="row g-4">
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-1">
-        <div class="re-crew__card re-panel">
-          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-          <h3 class="re-h3">Name here</h3>
-          <p class="re-muted">Role here</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-2">
-        <div class="re-crew__card re-panel">
-          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-          <h3 class="re-h3">Name here</h3>
-          <p class="re-muted">Role here</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-3">
-        <div class="re-crew__card re-panel">
-          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-          <h3 class="re-h3">Name here</h3>
-          <p class="re-muted">Role here</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-4">
-        <div class="re-crew__card re-panel">
-          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-          <h3 class="re-h3">Name here</h3>
-          <p class="re-muted">Role here</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-1">
-        <div class="re-crew__card re-panel">
-          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-          <h3 class="re-h3">Name here</h3>
-          <p class="re-muted">Role here</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-2">
-        <div class="re-crew__card re-panel">
-          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-          <h3 class="re-h3">Name here</h3>
-          <p class="re-muted">Role here</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-3">
-        <div class="re-crew__card re-panel">
-          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-          <h3 class="re-h3">Name here</h3>
-          <p class="re-muted">Role here</p>
-        </div>
-      </div>
-      <div class="col-md-3 re-animate-fade-up re-animate-delay-4">
-        <div class="re-crew__card re-panel">
-          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
-          <h3 class="re-h3">Name here</h3>
-          <p class="re-muted">Role here</p>
-        </div>
+    <div class="re-crew__stage">
+      <figure class="re-crew__slide is-on">
+        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <figcaption class="re-crew__text">
+          <h3 class="re-crew__name">Name 1</h3>
+          <p class="re-crew__role">Role here</p>
+        </figcaption>
+      </figure>
+      <figure class="re-crew__slide">
+        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <figcaption class="re-crew__text">
+          <h3 class="re-crew__name">Name 2</h3>
+          <p class="re-crew__role">Role here</p>
+        </figcaption>
+      </figure>
+      <figure class="re-crew__slide">
+        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <figcaption class="re-crew__text">
+          <h3 class="re-crew__name">Name 3</h3>
+          <p class="re-crew__role">Role here</p>
+        </figcaption>
+      </figure>
+      <figure class="re-crew__slide">
+        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <figcaption class="re-crew__text">
+          <h3 class="re-crew__name">Name 4</h3>
+          <p class="re-crew__role">Role here</p>
+        </figcaption>
+      </figure>
+      <figure class="re-crew__slide">
+        <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <figcaption class="re-crew__text">
+          <h3 class="re-crew__name">Name 5</h3>
+          <p class="re-crew__role">Role here</p>
+        </figcaption>
+      </figure>
+      <div class="re-crew__nav">
+        <button type="button" data-prev aria-label="Previous person"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button type="button" data-toggle aria-label="Pause slideshow"><svg class="is-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="is-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg></button>
+        <button type="button" data-next aria-label="Next person"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
   </div>
@@ -819,6 +765,52 @@
 
 <a class="re-wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="re-ico" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
 
+<script>
+/* Team slideshow: moves to the next person every 3.5 seconds and loops forever */
+(function () {
+  "use strict";
+  const root = document.getElementById("our-team");
+  if (!root) return;
+  const HOLD_MS = 3500, SLIDE_MS = 700;
+  const slides = Array.from(root.querySelectorAll(".re-crew__slide"));
+  const toggle = root.querySelector("[data-toggle]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0, timer = 0, paused = reduced, running = [];
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && slides.length > 1) timer = setTimeout(function () { go(1); }, HOLD_MS);
+  }
+  function go(step) {
+    if (slides.length < 2) return;
+    running.forEach(function (a) { a.cancel(); });
+    const from = slides[current];
+    current = (current + step + slides.length) % slides.length;
+    const to = slides[current];
+    from.classList.remove("is-on");
+    to.classList.add("is-on");
+    if (!reduced) {
+      const opts = { duration: SLIDE_MS, easing: "cubic-bezier(.6,0,.2,1)" };
+      running = [
+        from.animate([{ transform: "none", visibility: "visible" }, { transform: "translateX(" + -100 * step + "%)", visibility: "visible" }], opts),
+        to.animate([{ transform: "translateX(" + 100 * step + "%)" }, { transform: "none" }], opts)
+      ];
+    }
+    schedule();
+  }
+  function setPaused(value) {
+    paused = value;
+    root.classList.toggle("is-paused", paused);
+    toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    schedule();
+  }
+  root.querySelector("[data-prev]").addEventListener("click", function () { go(-1); });
+  root.querySelector("[data-next]").addEventListener("click", function () { go(1); });
+  toggle.addEventListener("click", function () { setPaused(!paused); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else schedule(); });
+  setPaused(paused);
+})();
+</script>
 <script src="js/fx.js"></script>
 <script src="js/main.js"></script>
 </body>
