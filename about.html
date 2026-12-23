@@ -222,6 +222,68 @@
     opacity: 1;
   }
 }
+
+/* Team section (below Leadership): same card size as the Leadership cards */
+.re-crew {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.re-crew .re-section__head .re-lead { margin: 0; max-width: 44ch; color: rgba(255,255,255,.8); }
+.re-crew .row > * { display: flex; }
+.re-crew__card {
+  position: relative;
+  width: 100%;
+  min-height: 337px;
+  color: var(--re-ink);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.re-crew__card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--re-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s ease;
+}
+.re-crew__card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(0,0,0,.28); }
+.re-crew__card:hover::after { transform: scaleX(1); }
+.re-dark .re-crew__card .re-h3 { color: var(--re-ink); }
+.re-dark .re-crew__card .re-muted { color: var(--re-steel); margin: 0; }
+.re-crew__photo {
+  position: relative;
+  height: 180px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--re-paper-2);
+  color: var(--re-ink);
+}
+.re-crew__photo::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  background: var(--re-accent);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  z-index: 1;
+}
+.re-crew__photo svg { width: 150px; height: auto; aspect-ratio: 1; opacity: .3; }
+.re-crew__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform .5s ease; }
+.re-crew__card:hover .re-crew__photo img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .re-crew__card, .re-crew__card::after, .re-crew__photo img { transition: none; }
+  .re-crew__card:hover, .re-crew__card:hover .re-crew__photo img { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -247,6 +309,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 100 100"><path fill="currentColor" d="M50 14a21 21 0 0 1 21 21v4a21 21 0 0 1-42 0v-4a21 21 0 0 1 21-21zM10 100c0-22 16-33 40-33s40 11 40 33z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
   </defs>
 </svg>
@@ -596,6 +659,78 @@
             <svg class="re-ico" style="width:64px;height:64px;opacity:0.5;"><use href="#i-check"/></svg>
           </div>
           <h3 class="re-h3">Krishna Tiwari</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM SECTION: placeholder names and roles, replace before publishing.
+     For a photo, swap the <svg> in .re-crew__photo for <img src="images/team/..." alt="Name"> -->
+<section class="re-section re-dark re-crew" id="our-team">
+  <div class="container">
+    <div class="re-section__head">
+      <div class="re-animate-fade-up">
+        <p class="re-eyebrow">Our Team</p>
+        <h2 class="re-h2">Meet the team</h2>
+      </div>
+      <p class="re-lead re-animate-fade-up re-animate-delay-1">Add a short line about the team here.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-1">
+        <div class="re-crew__card re-panel">
+          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+          <h3 class="re-h3">Name here</h3>
+          <p class="re-muted">Role here</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-2">
+        <div class="re-crew__card re-panel">
+          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+          <h3 class="re-h3">Name here</h3>
+          <p class="re-muted">Role here</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-3">
+        <div class="re-crew__card re-panel">
+          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+          <h3 class="re-h3">Name here</h3>
+          <p class="re-muted">Role here</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-4">
+        <div class="re-crew__card re-panel">
+          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+          <h3 class="re-h3">Name here</h3>
+          <p class="re-muted">Role here</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-1">
+        <div class="re-crew__card re-panel">
+          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+          <h3 class="re-h3">Name here</h3>
+          <p class="re-muted">Role here</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-2">
+        <div class="re-crew__card re-panel">
+          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+          <h3 class="re-h3">Name here</h3>
+          <p class="re-muted">Role here</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-3">
+        <div class="re-crew__card re-panel">
+          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+          <h3 class="re-h3">Name here</h3>
+          <p class="re-muted">Role here</p>
+        </div>
+      </div>
+      <div class="col-md-3 re-animate-fade-up re-animate-delay-4">
+        <div class="re-crew__card re-panel">
+          <div class="re-crew__photo"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+          <h3 class="re-h3">Name here</h3>
+          <p class="re-muted">Role here</p>
         </div>
       </div>
     </div>
