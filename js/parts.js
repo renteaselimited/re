@@ -313,22 +313,13 @@
     ].join("\n");
   }
 
-  /** Same delivery as the quote form: Odoo CRM by email (or a form service), no API key. */
+  /** Same delivery as the quote form: a lead in Odoo CRM. */
   function sendRequest(fields) {
-    const site = window.REWorldSite || {};
-    const subject = `Parts request: ${request.items.length} line${request.items.length === 1 ? "" : "s"} – ${fields.company || fields.name}`;
-    const body = requestText(fields);
-    if (site.formEndpoint) {
-      const data = new FormData();
-      data.append("_subject", subject);
-      data.append("email_to", site.crmEmail || "");
-      data.append("request", body);
-      Object.entries(fields).forEach(([key, value]) => value && data.append(key, value));
-      return fetch(site.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then((response) => { if (!response.ok) throw new Error(`form endpoint ${response.status}`); });
-    }
-    window.location.href = `mailto:${site.crmEmail || ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    return Promise.resolve();
+    return window.REWorldSite.sendToOdoo({
+      name: `Parts request: ${request.items.length} line${request.items.length === 1 ? "" : "s"} – ${fields.company || fields.name}`,
+      contact_name: fields.name, partner_name: fields.company, phone: fields.phone, email_from: fields.email,
+      description: requestText(fields),
+    });
   }
 
   function bindDialog() {
@@ -367,6 +358,8 @@
       });
       if (first) { first.focus(); return; }
       const fields = Object.fromEntries(new FormData(form));
+      const sendButton = $('button[type="submit"]', form);
+      sendButton.disabled = true; // one press, one lead
       sendRequest(fields).then(() => {
         request.items = [];
         request.save();
@@ -376,7 +369,7 @@
       }).catch(() => {
         const site = window.REWorldSite || {};
         message.textContent = `We couldn't send it. Please call ${site.phoneDisplay || "us"} or WhatsApp us.`;
-      });
+      }).finally(() => { sendButton.disabled = false; });
     });
   }
 
