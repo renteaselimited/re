@@ -224,14 +224,14 @@
 }
 
 /* Team strip (below Leadership): staggered pill photos that drift sideways in an endless loop */
-.re-crew { --w: clamp(104px, 9.4vw, 180px); --gap: clamp(20px, 2.7vw, 52px); position: relative; overflow: hidden; background: #0B0E18; padding: clamp(2.25rem, 3.4vw, 4rem) 0; }
+.re-crew { --w: clamp(104px, 9.4vw, 180px); --gap: clamp(20px, 2.7vw, 52px); position: relative; overflow: hidden; background: var(--re-white); }
 .re-crew__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: re-crew-drift var(--time, 40s) linear infinite; }
-.re-crew__pill { flex: none; width: var(--w); height: calc(var(--w) * 2.38); margin-right: var(--gap); margin-bottom: calc(var(--w) * .53); border-radius: 999px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; background: #8F8D8A; color: #0B0E18; }
-.re-crew__pill:nth-child(even) { transform: translateY(calc(var(--w) * .53)); background: #B7B4AF; }
-.re-crew__pill svg { flex: none; max-width: none; width: calc(var(--w) * 1.85); height: auto; aspect-ratio: 1; opacity: .4; }
+.re-crew__pill { flex: none; width: var(--w); height: calc(var(--w) * 2.38); margin-right: var(--gap); margin-bottom: calc(var(--w) * .53); border-radius: 999px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; background: var(--re-paper-2); color: var(--re-ink); border: 4px solid var(--re-ink); }
+.re-crew__pill:nth-child(even) { transform: translateY(calc(var(--w) * .53)); border-color: var(--re-accent); }
+.re-crew__pill svg { flex: none; max-width: none; width: calc(var(--w) * 1.85); height: auto; aspect-ratio: 1; opacity: .35; }
 .re-crew__pill img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .re-crew:hover .re-crew__track, .re-crew.is-paused .re-crew__track { animation-play-state: paused; }
-.re-crew__pause { position: absolute; right: 1rem; bottom: 1rem; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(11,14,24,.85); color: #fff; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.re-crew__pause { position: absolute; right: 1rem; bottom: 1rem; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--re-radius); background: var(--re-ink); color: var(--re-white); cursor: pointer; opacity: 0; transition: opacity .2s; }
 .re-crew:hover .re-crew__pause, .re-crew__pause:focus-visible, .re-crew.is-paused .re-crew__pause { opacity: 1; }
 .re-crew__pause svg { width: 18px; height: 18px; }
 .re-crew__pause .is-play, .re-crew.is-paused .is-pause { display: none; }
@@ -621,7 +621,15 @@
 
 <!-- TEAM STRIP: placeholder silhouettes, replace before publishing. Add or remove <li> items freely.
      For a photo, swap the <svg> for <img src="images/team/..." alt="Name, Role"> -->
-<section class="re-crew" id="our-team" aria-label="Our team">
+<section class="re-section re-crew" id="our-team" aria-label="Our team">
+  <div class="container">
+    <div class="re-section__head">
+      <div class="re-animate-fade-up">
+        <p class="re-eyebrow">Our Team</p>
+        <h2 class="re-h2">Meet the team</h2>
+      </div>
+    </div>
+  </div>
   <ul class="re-crew__track">
     <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
     <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
