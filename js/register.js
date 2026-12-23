@@ -16,6 +16,10 @@
   const value = function (id) { return document.getElementById(id).value.trim(); };
   const ordering = function () { return form.querySelector("[data-for]:checked").value; };
 
+  // register.html?for=parts comes from the parts page: preselect parts, and return there after sign-up.
+  const fromParts = new URLSearchParams(window.location.search).get("for") === "parts";
+  if (fromParts) document.getElementById("for-parts").checked = true;
+
   // Hidden fields are disabled, so the browser neither checks nor sends them.
   function update() {
     orderParts.forEach(function (part) { part.hidden = !ordering(); part.disabled = !ordering(); });
@@ -53,7 +57,7 @@
   }
 
   function goToSignup() {
-    signupUrl.search = new URLSearchParams({ redirect: "/my", name: value("reg-name"), login: value("reg-email") });
+    signupUrl.search = new URLSearchParams({ redirect: fromParts ? "/re-parts" : "/my", name: value("reg-name"), login: value("reg-email") });
     window.location.href = signupUrl.href;
   }
 

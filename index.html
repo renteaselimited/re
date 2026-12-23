@@ -1085,68 +1085,41 @@
 </div>
 
 <!-- =====================================================================
-     PAGE: RE PARTS   (spare parts catalogue: js/parts.js, css/parts.css, data in js/re-parts-data.js)
+     PAGE: RE PARTS   (log in prompt; the catalogue is Odoo's /re-parts page)
      ===================================================================== -->
 <div class="re-page" data-page="parts" data-title="RE Parts: genuine spare parts | RE World" hidden>
   <section class="re-pagehead">
     <div class="container">
       <nav class="re-crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#buy">Buy</a><span>/</span><span aria-current="page">RE Parts</span></nav>
-      <div class="row g-5 align-items-end">
-        <div class="col-lg-7">
-          <h1 class="re-h1">RE Parts</h1>
-          <p class="re-lead">Genuine spare parts for RE scissor lifts, straight from the parts manuals. Choose your machine, open an exploded diagram and add parts to a request. We reply with price and availability.</p>
+      <h1 class="re-h1">RE Parts</h1>
+      <p class="re-lead">Genuine spare parts for RE scissor lifts, with exploded diagrams from the parts manuals.</p>
+    </div>
+  </section>
+
+  <!-- The catalogue itself is a page in Odoo with visibility "Signed In", so Odoo decides who sees it.
+       This site can't tell who is logged in: Odoo's login link opens the catalogue at once for customers
+       who already are, and asks everyone else for their password first. -->
+  <section class="re-section">
+    <div class="container">
+      <div class="re-account">
+        <div class="re-panel re-account__form">
+          <h2 class="re-h2">Log in to buy parts</h2>
+          <p>The parts catalogue is for registered customers. If you're already logged in, it opens straight away.</p>
+          <a class="re-btn re-btn--amber re-btn--lg" href="https://rentease-international-llp1.odoo.com/web/login?redirect=/re-parts">Log in and open parts <svg class="re-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="re-btn re-btn--line re-btn--lg mt" href="register.html?for=parts">Create an account</a>
         </div>
-        <div class="col-lg-5">
-          <form class="re-pt-search" role="search" data-pt-search>
-            <label class="re-label" for="pt-search">Search every manual</label>
-            <div class="re-pt-search__row">
-              <input class="re-input" id="pt-search" type="search" placeholder="Part number or name, e.g. REA10200205 or tyre" autocomplete="off">
-              <button class="re-btn re-btn--ink" type="submit">Search</button>
-            </div>
-          </form>
-        </div>
+        <aside class="re-panel re-dark re-account__side">
+          <p class="re-eyebrow">Inside the catalogue</p>
+          <ul class="re-account__list">
+            <li><svg class="re-ico" aria-hidden="true"><use href="#i-check"/></svg><span>Parts for the RE08ES, RE12ES, RE14ES and RE16ES</span></li>
+            <li><svg class="re-ico" aria-hidden="true"><use href="#i-check"/></svg><span>Exploded diagrams with numbered parts</span></li>
+            <li><svg class="re-ico" aria-hidden="true"><use href="#i-check"/></svg><span>Search by part number or name</span></li>
+          </ul>
+          <p class="re-muted re-account__help">Machine down? <a data-cfg="phone" href="#">Call the 24/7 breakdown line</a></p>
+        </aside>
       </div>
-      <ol class="re-pt-steps" aria-label="Steps" data-pt-steps>
-        <li data-step="1"><span>01</span>Machine</li>
-        <li data-step="2"><span>02</span>Diagram</li>
-        <li data-step="3"><span>03</span>Parts</li>
-        <li data-step="4"><span>04</span>Request</li>
-      </ol>
     </div>
   </section>
-
-  <section class="re-section re-section--tight">
-    <div class="container re-pt" data-re-parts aria-live="polite"></div>
-  </section>
-
-  <!-- Parts request: tray + review dialog -->
-  <div class="re-pt-tray" data-pt-tray aria-live="polite">
-    <div class="container re-pt-tray__row">
-      <p class="re-pt-tray__label">Parts request</p>
-      <p class="re-pt-tray__count" data-pt-count></p>
-      <button class="re-btn re-btn--amber re-btn--sm" type="button" data-pt-open>Review and send</button>
-    </div>
-  </div>
-  <dialog class="re-dialog re-pt-dialog" data-pt-dialog aria-labelledby="pt-dialog-title">
-    <div class="re-dialog__head"><h2 class="re-h3" id="pt-dialog-title">Your parts request</h2><button type="button" class="re-dialog__x" data-pt-close aria-label="Close">×</button></div>
-    <div class="re-pt-dialog__body">
-      <div class="re-table-wrap"><table class="re-pt-req"><thead><tr><th scope="col">Part</th><th scope="col">From</th><th scope="col">Qty</th><th scope="col"><span class="re-pt-sr">Remove</span></th></tr></thead><tbody data-pt-items></tbody></table></div>
-      <form class="re-pt-send" data-pt-form novalidate>
-        <div class="row g-3">
-          <div class="col-md-6"><label class="re-label" for="pt-name">Your name <span class="re-req">required</span></label><input class="re-input" id="pt-name" name="name" autocomplete="name" required></div>
-          <div class="col-md-6"><label class="re-label" for="pt-company">Company</label><input class="re-input" id="pt-company" name="company" autocomplete="organization"></div>
-          <div class="col-md-6"><label class="re-label" for="pt-phone">Mobile <span class="re-req">required</span></label><input class="re-input" id="pt-phone" name="phone" type="tel" autocomplete="tel" pattern="[\+0-9 \(\)\-]{8,20}" required></div>
-          <div class="col-md-6"><label class="re-label" for="pt-email">Email</label><input class="re-input" id="pt-email" name="email" type="email" autocomplete="email"></div>
-          <div class="col-12"><label class="re-label" for="pt-serial">Machine serial number</label><input class="re-input" id="pt-serial" name="serial" placeholder="Helps us confirm the right part"></div>
-        </div>
-        <div class="re-pt-send__actions">
-          <button class="re-btn re-btn--line re-btn--sm" type="button" data-pt-clear>Clear list</button>
-          <button class="re-btn re-btn--amber" type="submit">Send request</button>
-        </div>
-        <p class="re-pt-send__msg" data-pt-msg role="status"></p>
-      </form>
-    </div>
-  </dialog>
 </div>
 
 <!-- =====================================================================
@@ -1298,8 +1271,6 @@
 <script src="js/careers-data.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/main.js"></script>
-<script src="js/re-parts-data.js"></script>
-<script src="js/parts.js"></script>
 <script src="js/rentals-data.js"></script>
 <script src="js/rent.js"></script>
 <script src="js/sync-watch.js"></script>
