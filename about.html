@@ -223,21 +223,22 @@
   }
 }
 
-/* Team strip (below Leadership): staggered pill photos that drift sideways in an endless loop */
-.re-crew { --w: clamp(104px, 9.4vw, 180px); --gap: clamp(20px, 2.7vw, 52px); position: relative; overflow: hidden; background: var(--re-white); }
-.re-crew__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: re-crew-drift var(--time, 40s) linear infinite; }
-.re-crew__pill { flex: none; width: var(--w); height: calc(var(--w) * 2.38); margin-right: var(--gap); margin-bottom: calc(var(--w) * .53); border-radius: 999px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; background: var(--re-paper-2); color: var(--re-ink); border: 4px solid var(--re-ink); }
-.re-crew__pill:nth-child(even) { transform: translateY(calc(var(--w) * .53)); border-color: var(--re-accent); }
-.re-crew__pill svg { flex: none; max-width: none; width: calc(var(--w) * 1.85); height: auto; aspect-ratio: 1; opacity: .35; }
+/* Team grid (below Leadership): 4 x 4 still photos; two columns on phones */
+.re-crew { background: var(--re-white); }
+.re-crew__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.re-crew__person { text-align: center; }
+.re-crew__pill { width: min(100%, 200px); aspect-ratio: 200 / 270; margin: 0 auto 1rem; border: 4px solid var(--re-ink); border-radius: 999px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; background: var(--re-paper-2); color: var(--re-ink); }
+.re-crew__person:nth-child(8n+2) .re-crew__pill, .re-crew__person:nth-child(8n+4) .re-crew__pill, .re-crew__person:nth-child(8n+5) .re-crew__pill, .re-crew__person:nth-child(8n+7) .re-crew__pill { border-color: var(--re-accent); }
+.re-crew__pill svg { flex: none; max-width: none; width: 112%; height: auto; aspect-ratio: 1; opacity: .35; }
 .re-crew__pill img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.re-crew:hover .re-crew__track, .re-crew.is-paused .re-crew__track { animation-play-state: paused; }
-.re-crew__pause { position: absolute; right: 1rem; bottom: 1rem; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--re-radius); background: var(--re-ink); color: var(--re-white); cursor: pointer; opacity: 0; transition: opacity .2s; }
-.re-crew:hover .re-crew__pause, .re-crew__pause:focus-visible, .re-crew.is-paused .re-crew__pause { opacity: 1; }
-.re-crew__pause svg { width: 18px; height: 18px; }
-.re-crew__pause .is-play, .re-crew.is-paused .is-pause { display: none; }
-.re-crew.is-paused .is-play { display: block; }
-@keyframes re-crew-drift { to { transform: translateX(calc(var(--loop, 0px) * -1)); } }
-@media (prefers-reduced-motion: reduce) { .re-crew { overflow-x: auto; } .re-crew__track { margin: 0 auto; } .re-crew__pause { display: none; } }
+.re-crew__person .re-h3 { margin: 0 0 .25rem; }
+.re-crew__person .re-muted { margin: 0; }
+@media (max-width: 767px) {
+  .re-crew__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+  .re-crew__pill { width: min(100%, 150px); }
+  .re-crew__person:nth-child(n) .re-crew__pill { border-color: var(--re-ink); }
+  .re-crew__person:nth-child(4n+2) .re-crew__pill, .re-crew__person:nth-child(4n+3) .re-crew__pill { border-color: var(--re-accent); }
+}
 </style>
 </head>
 <body>
@@ -619,7 +620,7 @@
   </div>
 </section>
 
-<!-- TEAM STRIP: placeholder silhouettes, replace before publishing. Add or remove <li> items freely.
+<!-- TEAM GRID: placeholder silhouettes, names and roles, replace before publishing. Add or remove <li> items freely.
      For a photo, swap the <svg> for <img src="images/team/..." alt="Name, Role"> -->
 <section class="re-section re-crew" id="our-team" aria-label="Our team">
   <div class="container">
@@ -629,18 +630,89 @@
         <h2 class="re-h2">Meet the team</h2>
       </div>
     </div>
+    <ul class="re-crew__grid">
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+      <li class="re-crew__person">
+        <div class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3 class="re-h3">Name here</h3>
+        <p class="re-muted">Role here</p>
+      </li>
+    </ul>
   </div>
-  <ul class="re-crew__track">
-    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
-    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
-    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
-    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
-    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
-    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
-    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
-    <li class="re-crew__pill"><svg aria-hidden="true"><use href="#i-person"/></svg></li>
-  </ul>
-  <button class="re-crew__pause" type="button" aria-label="Pause moving photos"><svg class="is-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="is-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg></button>
 </section>
 
 <!-- LOCATIONS SECTION -->
@@ -725,39 +797,6 @@
 
 <a class="re-wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="re-ico" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
 
-<script>
-/* Team strip: repeats the photos so the row always fills the screen and loops without a jump */
-(function () {
-  "use strict";
-  const root = document.getElementById("our-team");
-  if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const SECONDS_PER_PHOTO = 5;
-  const track = root.querySelector(".re-crew__track");
-  const people = Array.from(track.children);
-  if (!people.length) return;
-  function build() {
-    while (track.children.length > people.length) track.lastElementChild.remove();
-    // The up/down pattern needs an even number of photos in each loop
-    const count = people.length * (people.length % 2 ? 2 : 1);
-    const loop = count * (people[0].getBoundingClientRect().width + parseFloat(getComputedStyle(people[0]).marginRight));
-    const total = count * (Math.ceil(root.clientWidth / loop) + 1);
-    for (let i = people.length; i < total; i++) {
-      const copy = people[i % people.length].cloneNode(true);
-      copy.setAttribute("aria-hidden", "true");
-      track.appendChild(copy);
-    }
-    track.style.setProperty("--loop", loop + "px");
-    track.style.setProperty("--time", count * SECONDS_PER_PHOTO + "s");
-  }
-  const button = root.querySelector(".re-crew__pause");
-  button.addEventListener("click", function () {
-    const paused = root.classList.toggle("is-paused");
-    button.setAttribute("aria-label", paused ? "Play moving photos" : "Pause moving photos");
-  });
-  build();
-  window.addEventListener("resize", build);
-})();
-</script>
 <script src="js/fx.js"></script>
 <script src="js/main.js"></script>
 </body>
