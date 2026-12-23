@@ -739,3 +739,23 @@ html,body{overflow-x:clip}
 
 /* ---------- quote form success: pop when it appears ---------- */
 .re-form__done:not([hidden]){animation:re-pop .45s cubic-bezier(.2,.7,.2,1) both}
+
+/* ---------- log in and register pages ---------- */
+.re-account{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr)}
+.re-account .re-panel{margin:0}
+.re-account__form .re-btn{width:100%}
+.re-account__note{margin:-.75rem 0 0}
+.re-account__alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;margin:1.5rem 0 0;padding-top:1.25rem;border-top:1px solid var(--re-line);font-size:.95rem}
+.re-account__alt a{font-weight:600}
+.re-account__list{list-style:none;display:grid;gap:.8rem;margin:1.25rem 0 1.5rem}
+.re-account__list li{display:flex;gap:.7rem;align-items:flex-start}
+.re-account__list .re-ico{margin-top:.25em;color:var(--re-accent-soft)}
+.re-account__help{font-size:.92rem;margin:0;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.2)}
+.re-account__help a{color:#fff}
+@media(min-width:992px){.re-account{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem}.re-account .re-panel{padding:2.25rem}}
+/* the top bar shows the log in link from 768px up; the phone menu shows it below that */
+@media(min-width:768px){.re-nav__item--account{display:none}}
+.re-account__form fieldset[hidden],.re-account__form .row[hidden],.re-account__form [data-order][hidden],.re-account__form .re-error[hidden]{display:none}
+.re-account__form fieldset .re-check{margin-bottom:.75rem}
+.re-account__form .re-input+.re-small{display:block;margin-top:.3rem}
+@media(min-width:992px){.re-account{align-items:start}}
