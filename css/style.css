@@ -211,6 +211,13 @@ main:focus{outline:none}
 .re-hero__copy{display:flex;flex-direction:column}
 .re-ledger{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--re-ink);margin:auto 0 0;padding-top:0}
 .re-hero .re-ledger{margin-top:3rem}
+/* home only: centred copy (careers and about share .re-hero) */
+.re-page[data-page="home"] .re-hero__copy{text-align:center}
+.re-page[data-page="home"] .re-hero__copy .re-eyebrow{display:block}
+.re-page[data-page="home"] .re-hero__copy .re-eyebrow::before{display:inline-block;margin-right:.6rem;vertical-align:middle}
+.re-page[data-page="home"] .re-hero__copy .re-actions{justify-content:center}
+.re-page[data-page="home"] .re-hero__copy .re-lead{margin-left:auto;margin-right:auto}
+.re-page[data-page="home"] .re-hero__copy .re-ledger>div{padding-left:.5rem;padding-right:.5rem}
 .re-ledger>div{display:flex;flex-direction:column;padding:1rem 1rem 0 0;border-right:1px solid var(--re-line)}
 .re-ledger>div+div{padding-left:1rem}
 .re-ledger>div:last-child{border-right:0}
