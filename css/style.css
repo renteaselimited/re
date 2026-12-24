@@ -598,7 +598,7 @@ html,body{overflow-x:clip}
 @keyframes re-grid-in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ---------- Careers page ---------- */
-.re-dept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2rem}
+.re-dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2rem}
 .re-dept-card{background:var(--re-white);border:1px solid var(--re-line);border-radius:var(--re-radius);padding:1.5rem;text-align:center;transition:background .15s,transform .2s ease,box-shadow .2s ease}
 .re-dept-card:hover{background:var(--re-paper-2);transform:translateY(-2px);box-shadow:0 8px 24px -12px rgba(58,57,57,.35)}
 .re-dept-card__icon{width:48px;height:48px;margin:0 auto 1rem;color:var(--re-accent)}
