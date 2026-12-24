@@ -1,0 +1,309 @@
+{
+  "_help": "All search engine (SEO) text for the website. Edit this file, then run: python3 tools/build_seo.py. The Odoo sync also runs it, so new machines get their page automatically. In title, h1 and description, {range} becomes the height range of the machines currently listed.",
+  "base_url": "https://renteaselimited.github.io/re/",
+  "google_site_verification": "",
+  "site_name": "RE World",
+  "organization": {
+    "name": "Rentease Limited",
+    "alternateName": ["RE World", "RE", "Rentease"],
+    "foundingDate": "2017",
+    "address": {
+      "streetAddress": "Office No. 103, 104 Plan S Business Park, Plot no D 108/1, opp. D.Y. Patil Stadium, MIDC Industrial Area, Nerul",
+      "addressLocality": "Navi Mumbai",
+      "addressRegion": "Maharashtra",
+      "postalCode": "400705",
+      "addressCountry": "IN"
+    }
+  },
+  "pages": {
+    "index.html": {
+      "title": "Boom lifts, scissor lifts, spider lifts for sale and rent | RE World",
+      "description": "Buy, rent and service boom lifts, scissor lifts, spider lifts, vertical mast lifts and truck-mounted lifts from 8 to 60 metres. 24/7 breakdown support."
+    },
+    "about.html": {
+      "title": "About Rentease Limited: work-at-height equipment in India | RE World",
+      "description": "Rentease has put aerial work platforms on Indian job sites since 2017. Meet the team behind RE boom lifts, scissor lifts and material handling equipment."
+    },
+    "locations.html": {
+      "title": "Boom lift and scissor lift depots across India | RE World",
+      "description": "Lift sales, rental, service and training in Navi Mumbai, Mumbai, Bangalore, Gujarat, Kolkata, Noida and Indore, plus Dubai, USA, Sri Lanka and Bangladesh."
+    },
+    "news.html": {
+      "title": "Aerial work platform news and guides | RE World",
+      "description": "News and guides from RE and Rentease on boom lifts, scissor lifts, work-at-height safety and choosing the right aerial work platform."
+    },
+    "terms.html": {
+      "title": "Terms and Conditions | RE World by Rentease Limited",
+      "description": "Terms and Conditions for Rentease Limited, governing the use of our website, equipment rental services and related policies."
+    },
+    "privacy.html": {
+      "title": "Privacy Policy | RE World by Rentease Limited",
+      "description": "Privacy Policy for Rentease Limited: how we collect, use, store and protect your personal information."
+    },
+    "login.html": {
+      "title": "Log in | RE World by Rentease Limited",
+      "description": "Log in to your RE World account to see your quotations, orders and invoices.",
+      "noindex": true
+    },
+    "register.html": {
+      "title": "Create an account | RE World by Rentease Limited",
+      "description": "Create an RE World account to see your quotations, orders and invoices.",
+      "noindex": true
+    }
+  },
+  "sections": {
+    "rent.html": {
+      "section": "rent",
+      "nav": "Rent",
+      "title": "Boom lift, scissor lift and spider lift rental in India | Rentease",
+      "h1": "Boom lift, scissor lift and spider lift rental",
+      "description": "Rent boom lifts, scissor lifts, spider lifts, vertical mast lifts and mast climbers by the day, week or month. Availability and price within one business day."
+    },
+    "services.html": {
+      "section": "services",
+      "nav": "Services",
+      "title": "Boom and scissor lift repair, service and training | RE World",
+      "h1": "Lift service, parts and training",
+      "description": "Maintenance plans, field repair, genuine parts and MEWP operator training for boom lifts, scissor lifts and other access equipment. 24/7 breakdown line."
+    },
+    "safety-hub.html": {
+      "section": "safety",
+      "nav": "Safety hub",
+      "title": "Working at height safety guide for boom and scissor lifts | RE World",
+      "description": "Pre-use inspection, harnesses, wind, ground conditions and power lines: practical guidance for working safely on boom lifts, scissor lifts and other MEWPs."
+    },
+    "careers.html": {
+      "section": "careers",
+      "nav": "Careers",
+      "title": "Careers at RE World and Rentease: open positions | RE World",
+      "description": "See open positions at RE and Rentease in India and apply online."
+    }
+  },
+  "hub": {
+    "file": "machines.html",
+    "title": "Lifts and equipment for sale and rent: all machines | RE World",
+    "h1": "All machines for sale and rent",
+    "description": "Every RE machine by type: boom lifts, scissor lifts, spider lifts, vertical mast lifts, truck-mounted lifts, pallet trucks, forklifts, stackers and welding machines.",
+    "lead": "Pick a machine type to see every model, its height class and power, and which ones you can rent."
+  },
+  "types": [
+    {
+      "key": "boom",
+      "file": "boom-lift.html",
+      "name": "Boom lift",
+      "plural": "Boom lifts",
+      "icon": "i-artic",
+      "title": "Boom lift for sale and rent in India, {range} | RE World",
+      "description": "Boom lifts for sale and on rent in India: articulated and telescopic, {range}, diesel, battery and lithium. New RE models, used machines and a rental fleet.",
+      "lead": "Buy a new or used boom lift, or rent one for your project. Choose an articulated boom to reach up and over obstacles, or a telescopic boom for the most height and outreach.",
+      "about": [
+        "A boom lift, also called a man lift, carries people and tools to work at height in a basket on the end of a boom.",
+        "Articulated booms reach up and over obstacles such as pipe racks, ducting and machinery. Telescopic booms are straight, and give the most height and outreach where there's a clear line to the work.",
+        "Battery and lithium models suit indoor work such as manufacturing plants. Diesel booms are the usual choice for outdoor jobs such as oil and gas shutdowns and tank work."
+      ],
+      "uses": ["Façades, cladding and steel connections", "MEP and ceiling work in tall buildings", "Pipe racks, shutdowns and tank work", "Terminal ceilings and signage at airports and metro stations"],
+      "related": ["articulated", "telescopic", "truck", "spider"]
+    },
+    {
+      "key": "articulated",
+      "file": "articulated-boom-lift.html",
+      "name": "Articulated boom lift",
+      "plural": "Articulated boom lifts",
+      "icon": "i-artic",
+      "title": "Articulated boom lift for sale and rent, {range} | RE World",
+      "description": "Articulated boom lifts for sale and on rent in India, {range}, in diesel, battery and lithium. Reach up and over pipe racks, ducting and machinery.",
+      "lead": "Articulated boom lifts reach up and over obstacles such as pipe racks, ducting and machinery. Buy new or used, or rent one for your project.",
+      "about": [
+        "The boom of an articulated lift bends, so the basket can go up, over and across to work that a straight boom can't get to.",
+        "Choose one when something stands between the machine and the job. If there's a clear line to the work and you need the most outreach, look at a telescopic boom."
+      ],
+      "uses": ["Work above pipe racks, ducts and machinery", "Steel connections and MEP", "Façades and cladding", "Line maintenance in plants"],
+      "related": ["telescopic", "boom", "spider"]
+    },
+    {
+      "key": "telescopic",
+      "file": "telescopic-boom-lift.html",
+      "name": "Telescopic boom lift",
+      "plural": "Telescopic boom lifts",
+      "icon": "i-tele",
+      "title": "Telescopic boom lift for sale and rent, {range} | RE World",
+      "description": "Telescopic (straight) boom lifts for sale and on rent in India, {range}, for the most height and outreach. New RE models, used machines and a rental fleet.",
+      "lead": "Telescopic boom lifts, also called straight boom lifts, give the most height and outreach where there's a clear line to the work.",
+      "about": [
+        "A telescopic boom extends in a straight line, so it reaches further than an articulated boom.",
+        "It suits steel erection, façades and other open sites. If you need to go up and over an obstacle, choose an articulated boom."
+      ],
+      "uses": ["Steel erection", "Façades and cladding", "Large outdoor sites with a clear line to the work", "Oil and gas work"],
+      "related": ["articulated", "boom", "truck"]
+    },
+    {
+      "key": "scissor",
+      "file": "scissor-lift.html",
+      "name": "Scissor lift",
+      "plural": "Scissor lifts",
+      "icon": "i-scissor",
+      "title": "Scissor lift for sale and rent in India, {range} | RE World",
+      "description": "Electric, lithium and diesel scissor lifts for sale and on rent in India, {range}. New RE models, used machines and a rental fleet.",
+      "lead": "Scissor lifts go straight up to work directly overhead. Buy new or used, or rent by the day, week or month.",
+      "about": [
+        "A scissor lift raises a guard-railed platform straight up. It suits work directly overhead on firm, level floors.",
+        "Electric scissor lifts are quiet and emission-free, so they're the usual choice indoors for fit-out, MEP and maintenance.",
+        "If you need to reach over something, choose an articulated boom lift instead."
+      ],
+      "uses": ["Racking, lighting and sprinklers in warehouses", "Fit-out and MEP", "Ceiling services and maintenance in plants", "Clean areas in manufacturing and pharma"],
+      "related": ["mast", "deck", "articulated"]
+    },
+    {
+      "key": "spider",
+      "file": "spider-lift.html",
+      "name": "Spider lift",
+      "plural": "Spider lifts",
+      "icon": "i-spider",
+      "title": "Spider lift for sale and rent in India, {range} | RE World",
+      "description": "Spider lifts for sale and on rent in India, {range}, including hybrid models. Tracked lifts for narrow access and delicate or uneven ground.",
+      "lead": "Spider lifts fit through narrow access and set up on outriggers on delicate or uneven ground.",
+      "about": [
+        "A spider lift is a tracked boom platform. It can pass through doorways, then stands on outriggers to work.",
+        "That makes it useful in atriums, courtyards and other places a larger machine can't reach."
+      ],
+      "uses": ["Atriums, glazing and lighting", "Cleaning and building maintenance", "Terminal ceilings", "Sites with narrow access or uneven ground"],
+      "related": ["articulated", "truck", "mast"]
+    },
+    {
+      "key": "mast",
+      "file": "vertical-mast-lift.html",
+      "name": "Vertical mast lift",
+      "plural": "Vertical mast lifts",
+      "icon": "i-mast",
+      "title": "Vertical mast lift for sale and rent, {range} | RE World",
+      "description": "Single mast, double mast and self-propelled vertical lifts for sale and on rent in India, {range}. Compact lifts for aisles, plant rooms and tight spaces.",
+      "lead": "Vertical mast lifts are compact machines for work directly overhead in aisles, plant rooms and other tight spaces.",
+      "about": [
+        "A vertical lift raises a small platform on a mast. It goes straight up and takes little floor space.",
+        "RE offers single mast, double mast, narrow and self-propelled models. Use them on firm, level floors."
+      ],
+      "uses": ["Warehouse aisles and racking", "Lighting and sprinklers", "Plant rooms", "One-person maintenance tasks"],
+      "related": ["scissor", "duct", "spider"]
+    },
+    {
+      "key": "truck",
+      "file": "truck-mounted-lift.html",
+      "name": "Truck-mounted lift",
+      "plural": "Truck-mounted lifts",
+      "icon": "i-truck",
+      "title": "Truck-mounted boom lift for sale and rent, {range} | RE World",
+      "description": "Truck-mounted boom lifts for sale and on rent in India, {range}. Drives between jobs and sets up quickly for street, façade and utility work.",
+      "lead": "A truck-mounted boom lift drives between jobs and sets up quickly for street, façade and utility work.",
+      "about": [
+        "A truck-mounted lift is a boom on a road-going truck chassis, so it doesn't need separate transport between locations.",
+        "Choose one when the machine has to travel between jobs. For a single site, a telescopic or articulated boom may fit better."
+      ],
+      "uses": ["Street and utility work", "Façades, glazing and cleaning", "Signage and lighting", "Jobs spread over several locations"],
+      "related": ["telescopic", "spider", "boom"]
+    },
+    {
+      "key": "deck",
+      "file": "deck-rider-lift.html",
+      "name": "Deck rider lift",
+      "plural": "Deck rider lifts",
+      "icon": "i-scissor",
+      "title": "Deck rider lift for rent in India | Rentease",
+      "description": "Rent a deck rider, a ride-on deck platform, from Rentease. Availability and price within one business day.",
+      "lead": "A deck rider is a ride-on deck platform, available from the Rentease rental fleet.",
+      "about": ["Tell us the height, the floor and the dates, and our team will confirm whether a deck rider or a scissor lift fits the job."],
+      "uses": [],
+      "related": ["scissor", "mast"]
+    },
+    {
+      "key": "climber",
+      "file": "mast-climber.html",
+      "name": "Mast climber",
+      "plural": "Mast climbers",
+      "icon": "i-mast",
+      "title": "Mast climber lift for rent in India | Rentease",
+      "description": "Rent mast climbing work platforms for façade work in India from Rentease. Availability and price within one business day.",
+      "lead": "Mast climbers are mast climbing work platforms for façade work, available from the Rentease rental fleet.",
+      "about": ["Tell us the building height, the façade length and the dates. We'll confirm availability and price within one business day."],
+      "uses": [],
+      "related": ["boom", "truck"]
+    },
+    {
+      "key": "pallet",
+      "file": "pallet-truck.html",
+      "name": "Electric pallet truck",
+      "plural": "Electric pallet trucks",
+      "icon": "i-pallet",
+      "title": "Electric pallet truck for sale in India | RE Move, RE World",
+      "description": "RE Move electric and lithium pallet trucks for sale in India, for moving loads in warehouses and plants. See all models and get a price.",
+      "lead": "RE Move battery pallet trucks move loads in warehouses and plants.",
+      "about": ["Electric pallet trucks are part of the RE Move material handling range, along with stackers, forklifts and duct lifts."],
+      "uses": ["Moving pallets in warehouses", "Loading and unloading", "Moving loads in plants"],
+      "related": ["stacker", "forklift", "duct"]
+    },
+    {
+      "key": "stacker",
+      "file": "electric-stacker.html",
+      "name": "Electric stacker",
+      "plural": "Electric stackers",
+      "icon": "i-mast",
+      "title": "Electric stacker for sale in India | RE Move, RE World",
+      "description": "RE Move electric stackers for sale in India. See all models and get a price from RE World.",
+      "lead": "Electric stackers from the RE Move material handling range.",
+      "about": ["Tell us your load and lift height, and our team will recommend the right model."],
+      "uses": [],
+      "related": ["pallet", "forklift"]
+    },
+    {
+      "key": "forklift",
+      "file": "electric-forklift.html",
+      "name": "Electric forklift",
+      "plural": "Electric forklifts",
+      "icon": "i-pallet",
+      "title": "Electric forklift for sale in India | RE Move, RE World",
+      "description": "RE Move electric forklifts for sale in India. See all models and get a price from RE World.",
+      "lead": "Electric forklifts from the RE Move material handling range.",
+      "about": ["Tell us your load and lift height, and our team will recommend the right model."],
+      "uses": [],
+      "related": ["pallet", "stacker"]
+    },
+    {
+      "key": "duct",
+      "file": "duct-lift.html",
+      "name": "Duct lift",
+      "plural": "Duct lifts",
+      "icon": "i-mast",
+      "title": "Duct lift for sale in India | RE Move, RE World",
+      "description": "Duct lifts for sale in India, for raising ducts, pipes and panels into place. Get a price from RE World.",
+      "lead": "Duct lifts raise ducts, pipes and panels into place.",
+      "about": ["Duct lifts are part of the RE Move material handling range."],
+      "uses": [],
+      "related": ["mast", "scissor", "pallet"]
+    },
+    {
+      "key": "weld",
+      "file": "welding-machine.html",
+      "name": "Welding machine",
+      "plural": "Welding machines",
+      "icon": "i-weld",
+      "title": "Welding machines for sale in India: ARC, MIG, TIG | RE Weld",
+      "description": "RE Weld ARC, MIG, TIG and cutting machines for sale in India. See all models and get a price from RE World.",
+      "lead": "ARC, MIG, TIG and cutting machines from the RE Weld range.",
+      "about": ["Tell us the material, the thickness and the site power you have, and our team will recommend the right model."],
+      "uses": [],
+      "related": ["power"]
+    },
+    {
+      "key": "power",
+      "file": "portable-power-station.html",
+      "name": "Portable power station",
+      "plural": "Portable power stations",
+      "icon": "i-power",
+      "title": "Portable power station for sale in India | RE Power",
+      "description": "RE Power portable power stations for sale in India. See the models and get a price from RE World.",
+      "lead": "Site power from the RE Power range.",
+      "about": ["Tell us what you need to run and for how long, and our team will recommend the right model."],
+      "uses": [],
+      "related": ["weld"]
+    }
+  ]
+}

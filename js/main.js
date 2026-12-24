@@ -380,8 +380,12 @@
       lab.lastChild.textContent = " Max 3"; setTimeout(function () { lab.lastChild.textContent = old; }, 1400);
     }
     bus.addEventListener("compare", function () { $$("[data-compare]", grid).forEach(function (c) { c.checked = compare.ids.indexOf(c.dataset.compare) !== -1; }); });
+    // Drawn only once the Buy page is opened, so the home page search engines read isn't
+    // filled with hundreds of hidden product cards and spare parts.
+    let opened = false;
     bus.addEventListener("route", function (e) {
       if (e.detail.page !== "buy") return;
+      opened = true;
       const p = e.detail.params;
       state.family = p.family || "all";
       state.types = p.type ? [p.type] : [];
@@ -393,8 +397,7 @@
       render();
     });
     // Newer product data from Odoo (js/live-data.js): rebuild filters and redraw.
-    window.addEventListener("re:odata", function () { buildFilters(); render(); });
-    render();
+    window.addEventListener("re:odata", function () { buildFilters(); if (opened) render(); });
   });
 
   /* ---------- 9. Compare tray ---------- */
