@@ -22,8 +22,10 @@ Publish/Unpublish behaviour:
 - Published products reappear if republished
 - Direct product URLs to unpublished products show "no longer listed" instead of a different product
 
-Safety: if Odoo is unreachable, or returns far fewer products than last time,
-nothing is overwritten and the script exits with an error (exit code 1).
+Safety: when a page can't be read, or far fewer products are listed than last time,
+each missing product's own page is checked. Odoo says "not found" -> it was unpublished
+and is removed; still public, or no clear answer -> it stays on the site.
+If Odoo is unreachable nothing is overwritten and the script exits with an error (exit code 1).
 Only the Python standard library is used.
 """
 from __future__ import annotations
@@ -36,6 +38,7 @@ import logging
 import pathlib
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -61,6 +64,9 @@ VERSION_FILE = ROOT / "js" / "sync-version.json"  # For cache busting
 USER_AGENT = "RE-World-site-sync/2.0 (+https://www.re-world.com)"
 PRODUCT_PATH = re.compile(r"^/shop/(?:[^/?#]+/)?([a-z0-9-]+-(\d+))/?$", re.I)
 CATEGORY_PATH = re.compile(r"^/shop/category/[a-z0-9-]+/?$")
+FETCH_ATTEMPTS = 3
+RETRY_SECONDS = 2
+GONE_CODES = {403, 404, 410}  # what Odoo answers visitors for an unpublished or deleted product
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -197,19 +203,41 @@ class Fetcher:
         self.base = base_url.rstrip("/")
         self.timeout = timeout
         self.failures = []
+        self.unread_lists = []  # category pages that could not be read: products on them may only look missing
 
     def absolute(self, path):
         return urllib.parse.urljoin(self.base + "/", path.lstrip("/")) if not path.startswith("http") else path
 
     def get(self, path):
         request = urllib.request.Request(self.absolute(path), headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xml"})
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                charset = response.headers.get_content_charset() or "utf-8"
-                return response.read().decode(charset, errors="replace")
-        except Exception as e:
-            self.failures.append((path, str(e)))
-            raise
+        for attempt in range(FETCH_ATTEMPTS):
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    charset = response.headers.get_content_charset() or "utf-8"
+                    return response.read().decode(charset, errors="replace")
+            except Exception as e:
+                final = isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429
+                if final or attempt == FETCH_ATTEMPTS - 1:
+                    self.failures.append((path, str(e)))
+                    raise
+                time.sleep(RETRY_SECONDS * (attempt + 1))
+
+    def is_public(self, url):
+        """Can a visitor open this product page? True, False (unpublished or deleted), or None when Odoo gave no clear answer."""
+        request = urllib.request.Request(self.absolute(url), headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
+        for attempt in range(FETCH_ATTEMPTS):
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    wanted, landed = product_ref(url), product_ref(response.geturl())
+                    return bool(wanted and landed and wanted["odoo_id"] == landed["odoo_id"])
+            except urllib.error.HTTPError as e:
+                if e.code in GONE_CODES:
+                    return False
+            except (urllib.error.URLError, TimeoutError, OSError):
+                pass
+            if attempt < FETCH_ATTEMPTS - 1:
+                time.sleep(RETRY_SECONDS * (attempt + 1))
+        return None
 
 
 def product_ref(href):
@@ -270,8 +298,12 @@ def read_family(fetcher, family, max_pages):
         try:
             docs.append(parse_html(fetcher.get(path)))
         except Exception as e:
+            fetcher.unread_lists.append(path)
             log.warning(f"Failed to load page {page} for {family['name']}: {e}")
-    items = [item for doc in docs for item in read_listing(doc)]
+    listings = [read_listing(doc) for doc in docs]
+    if not all(listings):  # empty category, or a page that loaded without its products
+        fetcher.unread_lists.append(family["url"])
+    items = [item for listing in listings for item in listing]
     log.info(f"  {family['name']}: {len(items)} products ({len(docs)} pages)")
     return [{**item, "family": family["name"]} for item in items]
 
@@ -537,8 +569,7 @@ def read_rentals(fetcher, config, base_url):
         try:
             listed = read_family(fetcher, category, config["max_pages_per_family"])
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            if not category.get("auto"):
-                failures.append(category["name"])
+            failures.append(category["name"])
             log.error(f"Rent: {category['name']:<17} FAILED: {exc}")
             continue
         for item in listed:
@@ -577,12 +608,14 @@ def discover_categories(fetcher, workers):
         try:
             seeds.update(url.rstrip("/") for url in re.findall(r"/shop/category/[a-z0-9-]+", fetcher.get(path)))
         except Exception as exc:
+            fetcher.unread_lists.append(path)
             log.warning(f"category discovery: {path} failed: {exc}")
 
     def visit(url):
         try:
             doc = parse_html(fetcher.get(url))
         except Exception as exc:
+            fetcher.unread_lists.append(url)
             log.warning(f"category discovery: {url} failed: {exc}")
             return None
         links = set()
@@ -650,12 +683,33 @@ def unique_ids(products):
     return products
 
 
-def previous_count(path):
+def previous_records(path):
+    """What the site shows now, from the data file of the last sync."""
     try:
         text = path.read_text(encoding="utf-8")
-        return text.count('"id":') or text.count("id:")
+        return json.loads(text[text.index("= ") + 2:].rstrip().rstrip(";"))
     except FileNotFoundError:
-        return 0
+        return []
+
+
+def odoo_id(record):
+    return record["odooUrl"].rsplit("-", 1)[-1]
+
+
+def keep_if_public(fetcher, current, previous, workers):
+    """Products shown now but missing from an incomplete or much shorter Odoo listing.
+
+    Each one's own Odoo page decides: unpublished ones are left out, the rest are returned to stay on the site.
+    """
+    listed = {odoo_id(r) for r in current}
+    missing = [r for r in previous if odoo_id(r) not in listed]
+    if not missing:
+        return []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        answers = list(pool.map(lambda r: fetcher.is_public(r["odooUrl"]), missing))
+    log.info(f"  Checked {len(missing)} missing: {answers.count(False)} unpublished, "
+             f"{answers.count(True)} still public, {answers.count(None)} no clear answer")
+    return [r for r, public in zip(missing, answers) if public is not False]
 
 
 def write_js(path, variable, data, comment):
@@ -770,26 +824,31 @@ def main():
             for item in listed:
                 items.setdefault(item["slug"], item)
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            if family.get("auto"):
-                log.warning(f"  {family['name']} ({family['url']}) skipped: {exc}")
-                continue
             failures.append(family["name"])
-            log.error(f"  {family['name']:<9} FAILED: {exc}")
+            log.error(f"  {family['name']} ({family['url']}) FAILED: {exc}")
+    products_unread = bool(failures or fetcher.unread_lists)
 
     # 2. Each product page (description, specs, photos)
     def load_page(item):
         try:
             return item["slug"], read_product_page(parse_html(fetcher.get(item["path"])))
+        except urllib.error.HTTPError as exc:
+            if exc.code in GONE_CODES:  # unpublished while this sync was running
+                log.info(f"  no longer public: {item['path']}")
+                return item["slug"], "gone"
+            log.warning(f"  product page failed ({item['path']}): {exc}")
+            return item["slug"], None
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             log.warning(f"  product page failed ({item['path']}): {exc}")
             return item["slug"], None
 
     with ThreadPoolExecutor(max_workers=config["parallel_requests"]) as pool:
         pages = dict(pool.map(load_page, items.values()))
-    products = unique_ids([to_site_product(item, pages.get(slug), base) for slug, item in items.items()])
+    products = unique_ids([to_site_product(item, pages.get(slug), base) for slug, item in items.items() if pages.get(slug) != "gone"])
 
     # 3. Rental fleet (the Rent menu)
     rentals, rent_failures = read_rentals(fetcher, {**config, "rent_categories": rent_categories}, base)
+    rentals_unread = bool(rent_failures or fetcher.unread_lists)
 
     # 4. Blog posts
     news = None
@@ -808,29 +867,29 @@ def main():
         log.error(f"  Careers FAILED: {exc} (keeping the current careers file)")
 
     # 5. Safety checks before overwriting anything
-    before = previous_count(PRODUCTS_FILE)
     if len(products) < config["min_products"]:
         log.error(f"Only {len(products)} products read from Odoo; keeping the current files. Is {base} reachable?")
         sys.exit(1)
-    if before and len(products) < before * (1 - config["max_drop_ratio"]) and not args.force:
-        log.error(f"Product count fell from {before} to {len(products)}; keeping the current files. Re-run with --force if this is intended.")
+    # A machine Odoo still lists must open: if not, "not found" answers prove nothing about the missing ones.
+    if not any(fetcher.is_public(p["odooUrl"]) for p in products[:3]):
+        log.error("Odoo lists products but their pages don't open; keeping the current files.")
         sys.exit(1)
 
-    if failures and not args.force:
-        log.error(f"Could not read: {', '.join(failures)}; keeping the current files so no products disappear.")
-        sys.exit(1)
+    def missing_records(current, previous, unread):
+        dropped = len(current) < len(previous) * (1 - config["max_drop_ratio"])
+        if args.force or not (unread or dropped):
+            return []
+        return keep_if_public(fetcher, current, previous, config["parallel_requests"])
 
-    rentals_ok = not rent_failures and len(rentals) >= config.get("min_rentals", 1)
-    before_rentals = previous_count(RENTALS_FILE)
-    if rentals_ok and before_rentals and len(rentals) < before_rentals * (1 - config["max_drop_ratio"]) and not args.force:
-        log.warning(f"Rental count fell from {before_rentals} to {len(rentals)}; keeping the current rental file.")
-        rentals_ok = False
-    elif not rentals_ok:
-        log.warning("Rental categories incomplete; keeping the current rental file.")
+    before, before_rentals = previous_records(PRODUCTS_FILE), previous_records(RENTALS_FILE)
+    kept_products = missing_records(products, before, products_unread)
+    kept_rentals = missing_records(rentals, before_rentals, rentals_unread)
+    products = unique_ids(products + kept_products)
+    rentals += kept_rentals
 
     if not args.dry_run:
         mirrored_p = mirror_images(products, "products", base, config["timeout"] if "timeout" in config else 30, config["parallel_requests"])
-        mirrored_r = mirror_images(rentals, "rentals", base, config["timeout"] if "timeout" in config else 30, config["parallel_requests"]) if rentals_ok else 0
+        mirrored_r = mirror_images(rentals, "rentals", base, config["timeout"] if "timeout" in config else 30, config["parallel_requests"])
         log.info(f"  Photos: {mirrored_p} products and {mirrored_r} rentals now served from GitHub")
 
     if args.dry_run:
@@ -839,8 +898,7 @@ def main():
         return
 
     # Write files
-    if rentals_ok:
-        write_js(RENTALS_FILE, "RE_RENTALS", rentals, "RE World: the Rentease rental fleet (Rent menu and rent page).")
+    write_js(RENTALS_FILE, "RE_RENTALS", rentals, "RE World: the Rentease rental fleet (Rent menu and rent page).")
     write_js(PRODUCTS_FILE, "RE_PRODUCTS", products, "RE World: products shown on the website (Buy, product pages, lift finder, compare).")
     if news is not None:
         write_js(NEWS_FILE, "RE_NEWS", news, "RE World: latest posts from the Odoo blog, shown on the home page.")
@@ -848,7 +906,7 @@ def main():
         write_js(CAREERS_FILE, "RE_CAREERS", careers, "RE World: open positions shown on the Careers page, from Odoo Recruitment.")
     write_version()
 
-    log.info(f"Wrote {len(products)} products" + (f", {len(rentals)} rental machines" if rentals_ok else "") +
+    log.info(f"Wrote {len(products)} products" + f", {len(rentals)} rental machines" +
               (f" and {len(news)} news posts." if news is not None else "."))
 
 

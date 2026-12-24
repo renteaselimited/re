@@ -68,8 +68,8 @@ Settings are in `tools/sync-config.json`: Odoo address, which categories count a
 
 ## Safety built in
 
-- **Odoo unreachable, or a category fails to load:** nothing is overwritten, so the site keeps the last good data. The GitHub run shows as failed, and GitHub emails you.
-- **Product count drops by more than half compared with last time:** nothing is overwritten unless you run with `--force`. This protects against a temporary Odoo problem emptying the website.
+- **Odoo unreachable:** nothing is overwritten, so the site keeps the last good data. The GitHub run shows as failed, and GitHub emails you.
+- **A category or page fails to load, or more than half the products are gone:** the sync opens the own Odoo page of each missing product. If Odoo says "not found", the product was unpublished and leaves the website. If the page is still public, or Odoo gives no clear answer, the product stays. This way you can unpublish a whole family at once, and a temporary Odoo problem can't empty the website. `--force` skips this check.
 - **Files are written in one step,** so visitors never see a half-written file.
 
 ## Keeping data clean in Odoo
@@ -95,7 +95,7 @@ The sync also reads the six Rentease categories that make up the Rent menu on th
 `js/rent.js` uses it for the Rent dropdown (machine counts and height ranges) and the
 "Machines for rent" list on the rent page. To show a new rental machine on the website,
 publish it in the right Rentease category in Odoo; the next hourly sync picks it up.
-If a rental category can't be read, the current rental file is kept unchanged.
+If a rental category can't be read, its machines stay on the site unless their own Odoo pages are gone.
 
 ### Categories are discovered automatically
 
@@ -113,8 +113,8 @@ sync without editing `sync-config.json`:
 - Only **published** categories with public pages can be discovered — the
   ~80 extra categories in the Odoo backend that aren't published never
   appear on the public site, so there's nothing to sync from them.
-- Discovered (non-configured) categories are non-fatal: if one fails to
-  load, the sync continues; a total product-count collapse still aborts.
+- If a discovered category fails to load, the sync continues and its products
+  are checked one by one, as described under "Safety built in".
 
 ## Near-real-time updates without an API key (js/sync-watch.js)
 

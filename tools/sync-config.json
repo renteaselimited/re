@@ -84,7 +84,7 @@
   ],
   "blog_feed": "/blog/resources-32/feed",
   "news_limit": 6,
-  "max_pages_per_family": 50,
+  "max_pages_per_family": 200,
   "request_timeout_seconds": 30,
   "parallel_requests": 8,
   "min_products": 5,
@@ -127,7 +127,6 @@
       "url": "/shop/category/rentease-truck-mounted-lift-89"
     }
   ],
-  "min_rentals": 5,
   "jobs_page": "/jobs",
   "job_type_default": "Permanent",
   "default_location": "Navi Mumbai, MH, India",
