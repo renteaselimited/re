@@ -175,3 +175,18 @@ How it stays safe and cheap:
   update and the previous catalog stays live.
 - If the worker is unreachable, `sync-watch.js` silently falls back to the
   GitHub file sync — the site never breaks.
+
+## Search engines (SEO)
+
+All search text lives in one file, `tools/seo-config.json`: page titles, descriptions, and the text on
+each machine type page. `tools/build_seo.py` turns it into pages, `sitemap.xml` and `robots.txt`.
+
+- **Machine pages are automatic.** The Odoo sync runs the script, so a machine you publish gets its own page
+  in `machines/`, and one you unpublish loses it. Don't edit those pages by hand.
+- **To change a title or text,** edit `tools/seo-config.json` and run `python3 tools/build_seo.py`.
+- **After changing the header or footer** in `about.html`, or the Rent, Services, Safety hub or Careers
+  section in `index.html`, run the script so the separate pages match (the next sync also does it).
+- **When the site moves to its own domain,** change `base_url` in `tools/seo-config.json` and run the script.
+- **Google Search Console:** put the code from its "HTML tag" option in `google_site_verification`, run the
+  script and publish. Then submit `sitemap.xml` in Search Console.
+- **Spare parts** are for logged-in customers, so they never get a page or a sitemap entry.

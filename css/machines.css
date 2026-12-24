@@ -1,0 +1,10 @@
+/* Machine type and model pages (built by tools/build_seo.py), plus the machine links in every footer. */
+.re-machine-photo{background:var(--re-white);border:1px solid var(--re-line);padding:1.5rem}
+.re-machine-photo img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}
+.re-machine-chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.re-machine-chips a{display:block;font-size:.92rem;text-decoration:none;border:1px solid var(--re-line-strong);padding:.45rem .8rem}
+.re-machine-chips a:hover{background:var(--re-ink);color:var(--re-paper)}
+.re-machine-grid .re-card__model{font-family:var(--re-f-body);font-weight:600;font-size:1.05rem;line-height:1.35;letter-spacing:0}
+.re-pagehead .re-ledger{margin-top:2.5rem}
+.re-footer__machines{border-top:1px solid rgba(255,255,255,.15);margin-top:2.5rem;padding-top:1.5rem}
+.re-footer__machines ul{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;margin:0;padding:0}
