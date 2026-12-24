@@ -421,6 +421,12 @@
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
+.re-newsletter__msg {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--re-white);
+}
+
 .re-newsletter__btn:hover {
   background: var(--re-accent-dark);
   border-color: var(--re-accent-dark);
@@ -672,9 +678,10 @@
           <p style="color:rgba(255,255,255,0.8);margin-top:1rem;">Subscribe to our newsletter for industry insights, product news, and exclusive content delivered to your inbox.</p>
         </div>
         <div class="col-lg-6">
-          <form class="re-newsletter__form" onsubmit="return false;">
-            <input type="email" class="re-newsletter__input" placeholder="Enter your email address" required>
+          <form class="re-newsletter__form" data-re="newsletter" onsubmit="return false;">
+            <input type="email" name="email" autocomplete="email" class="re-newsletter__input" placeholder="Enter your email address" aria-label="Email address" required>
             <button type="submit" class="re-newsletter__btn">Subscribe</button>
+            <p class="re-newsletter__msg" role="status"></p>
           </form>
         </div>
       </div>

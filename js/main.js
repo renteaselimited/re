@@ -561,6 +561,20 @@
     });
   }
 
+  /* Newsletter sign-ups (News page) arrive as CRM leads named "Newsletter sign-up". To use an Odoo mailing
+     list instead, post { email, name, list_ids } to /website/form/mailing.contact with the list's id. */
+  register("newsletter", function (form) {
+    const input = $('input[type="email"]', form), button = $('button[type="submit"]', form), msg = $(".re-newsletter__msg", form);
+    form.addEventListener("submit", function () {
+      const email = input.value.trim();
+      button.disabled = true;
+      sendToOdoo({ name: "Newsletter sign-up – " + email, email_from: email, description: "Signed up for the newsletter on the website's News page." })
+        .then(function () { form.reset(); msg.textContent = "Thanks, you're signed up."; })
+        .catch(function () { msg.textContent = "We couldn't sign you up just now. Please try again later."; })
+        .finally(function () { button.disabled = false; });
+    });
+  });
+
   /* ---------- 12c. Home news from the Odoo blog (js/news-data.js) ---------- */
   // Blog summaries open by repeating the post title, which the card already shows.
   function newsSummary(post) {
