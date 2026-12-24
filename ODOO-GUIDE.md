@@ -151,27 +151,13 @@ Check the exact `Interaction` API against your Odoo 19 source, in `addons/web/st
 
 ## RE Parts (spare parts catalogue)
 
-RE Parts is a new page under **Buy**: in the Buy mega menu, as a tab on the Buy page, and in the footer. It's your parts catalogue in the site's colours (red `#CA2026`, grey `#4A4949`). It opens on a list of machines: pick one to see its diagrams, then open a diagram for its parts. The files:
+The catalogue is for logged-in customers only, so it isn't in this repository's website any more. It is the **/re-parts** page in Odoo.
 
-| File | Contents |
-|---|---|
-| `css/re-parts.css` | Its styles, recoloured to the site brand. All scoped to `#re-parts`, so it can't affect other pages. |
-| `js/re-parts.js` | Its behaviour: diagrams, callouts, cart, login and checkout. The only change is the new machine list it opens on. It reads its data from the file below. |
-| `js/re-parts-data.js` | The parts lists: 3 machine series, 73 diagrams, 1,765 part rows. |
-| `images/parts/` | The 73 exploded diagrams as PNG files. Before, they were embedded in the code as text. |
+- `index.html#parts` asks visitors to log in or register. Its login link is `/web/login?redirect=/re-parts`, which opens the catalogue straight away for customers who are already logged in.
+- This website can't tell who is logged in. The lock is in Odoo: open the page there, then **Website > Site > Properties > Visibility: Signed In**. Without that setting, anyone with the address can open the catalogue.
+- `register.html?for=parts` sends new customers to the catalogue after they sign up.
 
-**Setting it up in Odoo**
-
-1. Create a page **/re-parts**. Paste the content of the page's `<div id="re-parts">` block from `index.html` into it.
-2. Add `css/re-parts.css` to your custom CSS.
-3. Upload the images in `images/parts/` to the website. Then update the paths in `js/re-parts-data.js` if Odoo gives them different URLs.
-4. Add `js/re-parts-data.js` and then `js/re-parts.js` to Code injection, each inside `<script> … </script>`.
-
-Prices and Odoo product links are set at the top of `js/re-parts.js` (`CONFIG.prices`, `CONFIG.odooProductIds`), exactly as before.
-
-**Single-file preview:** `python3 tools/build_preview.py` rebuilds `re-world-preview.html` with every file inlined, so it can be opened or shared on its own.
-
-
+The catalogue files that used to be here (`js/parts.js`, `js/re-parts-data.js`, `images/parts/`) are in the git history.
 
 ## Products and news from Odoo
 

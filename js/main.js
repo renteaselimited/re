@@ -15,19 +15,24 @@
     whatsapp: "917456025602",          // TODO: WhatsApp Business number, digits only
     whatsappText: "Hello RE team, I'd like a quote.",
     email: "info@rentease.co",       // TODO: confirm address
-    // Quote requests become Odoo CRM leads by email (no API key): set this to your CRM sales-team
-    // alias (CRM > Configuration > Sales Teams > Email alias), e.g. "sales@re-world.odoo.com".
-    crmEmail: "info@rentease.co",
-    // Optional: a form-to-email service URL (Netlify Forms, Formspree, your host's mailer).
-    // Leave empty to send through the visitor's email app instead.
-    formEndpoint: ""
+    // Requests from the website's forms become leads in this Odoo's CRM.
+    odooUrl: "https://rentease-international-llp1.odoo.com"
   };
 
-  // Read-only settings other scripts (js/parts.js) share, so contact details live in one place.
+  // Read-only settings other scripts share, so contact details live in one place.
   window.REWorldSite = Object.freeze({
-    crmEmail: CONFIG.crmEmail, formEndpoint: CONFIG.formEndpoint,
+    sendToOdoo: sendToOdoo,
     phoneDisplay: CONFIG.phoneDisplay, phone: CONFIG.phone, whatsapp: CONFIG.whatsapp,
   });
+
+  /* Creates a CRM lead through Odoo's public website form (the one its own /get-a-quote page uses),
+     so no key or password is involved. lead: { name, contact_name, partner_name, phone, email_from, description }.
+     Odoo doesn't let other sites read its answer (no CORS), so this rejects only when Odoo can't be reached. */
+  function sendToOdoo(lead) {
+    const data = new FormData();
+    Object.keys(lead).forEach(function (key) { if (lead[key]) data.append(key, lead[key]); });
+    return fetch(CONFIG.odooUrl + "/website/form/crm.lead", { method: "POST", mode: "no-cors", credentials: "omit", body: data });
+  }
 
   /* ---------- 2. Product data (in Odoo this comes from Sales > Products) ---------- */
   const TYPES = {
@@ -528,8 +533,7 @@
     render();
   });
 
-  /* ---------- 12b. Quote delivery: Odoo CRM by email, no API key ----------
-     Odoo turns every email sent to a sales team's alias into a CRM lead. */
+  /* ---------- 12b. Quote delivery: a lead in Odoo CRM ---------- */
   const QUOTE_LABELS = { request_type: "Request type", equipment: "Equipment", model: "Model", quantity: "Quantity", height: "Working height (m)",
     start_date: "Start date", duration: "Duration", service: "Service", machine: "Machine", course: "Course", people: "Participants",
     region: "Region", business: "Business", name: "Name", company: "Company", phone: "Mobile", email: "Email", site: "Site / city",
@@ -551,16 +555,10 @@
     const get = function (label) { const f = fields.find(function (x) { return x[0] === label; }); return f ? f[1] : ""; };
     const subject = "Website request: " + (get("Request type") || "quote") + (get("Model") || get("Equipment") ? " – " + (get("Model") || get("Equipment")) : "") + " – " + (get("Company") || get("Name"));
     const body = fields.map(function (f) { return f[0] + ": " + f[1]; }).join("\n");
-    if (CONFIG.formEndpoint) {
-      const data = new FormData();
-      data.append("_subject", subject);
-      data.append("email_to", CONFIG.crmEmail);
-      fields.forEach(function (f) { data.append(f[0], f[1]); });
-      return fetch(CONFIG.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw new Error("form endpoint " + r.status); });
-    }
-    window.location.href = "mailto:" + CONFIG.crmEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    return Promise.resolve();
+    return sendToOdoo({
+      name: subject, contact_name: get("Name"), partner_name: get("Company"),
+      phone: get("Mobile"), email_from: get("Email"), description: body,
+    });
   }
 
   /* ---------- 12c. Home news from the Odoo blog (js/news-data.js) ---------- */
@@ -616,14 +614,16 @@
         }
       });
       if (first) { first.focus(); return; }
+      const sendBtn = form.querySelector('button[type="submit"]');
+      sendBtn.disabled = true; // one press, one lead
       sendQuote(form).then(function () {
         $$(".row, fieldset", form).forEach(function (n) { n.hidden = true; });
         done.hidden = false; done.focus();
       }).catch(function () {
         const m = document.createElement("span"); m.className = "re-error";
         m.textContent = "We couldn't send your request. Please WhatsApp or call us.";
-        form.querySelector('button[type="submit"]').parentNode.appendChild(m);
-      });
+        sendBtn.parentNode.appendChild(m);
+      }).finally(function () { sendBtn.disabled = false; });
     });
     bus.addEventListener("route", function (ev) {
       if (ev.detail.page !== "contact") return;

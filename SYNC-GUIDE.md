@@ -5,7 +5,7 @@ Odoo Online (products, blog)  ──public pages──►  tools/sync_odoo.py  �
         e.g. re-world.odoo.com                    (every hour, free)        js/news-data.js
                                                                                  │
 Visitors  ◄──────────────────────────  www.re-world.com (this HTML site)  ◄─────┘
-Quote form ──email──► Odoo CRM sales alias ──► new lead in CRM
+Quote and parts forms ──► Odoo website form ──► new lead in CRM
 ```
 
 - **No API key, login or paid Odoo feature.** The sync reads the same public pages any visitor sees: shop categories, product pages and the blog feed.
@@ -47,11 +47,11 @@ From then on the sync runs **every hour**. It changes the site only when somethi
 **If you host somewhere else** (cPanel, your own server), run `python3 tools/sync_odoo.py` on a schedule, for example with cron every hour, then upload the two data files. The script needs Python 3.9+ and nothing else.
 
 ### 3. Quote requests into Odoo CRM
-Odoo turns every email sent to a sales team's email alias into a CRM lead. In Odoo, go to **CRM → Configuration → Sales Teams → your team → Email alias** and note the address, e.g. `sales@re-world.odoo.com`.
+The quote and parts forms post to Odoo's public website form (`/website/form/crm.lead`), the same one Odoo's own `/get-a-quote` page uses. Each request becomes a lead in CRM. No API key is needed; the Odoo address is `CONFIG.odooUrl` in `js/main.js`.
 
-In `js/main.js`, `CONFIG`:
-- `crmEmail`: that alias.
-- `formEndpoint`: optional. If it's empty, the form opens the visitor's email app with the request ready to send. For one-click sending without an email app, use a form-to-email service and put its URL here. Netlify Forms, Formspree, or your host's mailer all work; have it forward to the CRM alias.
+- **Which sales team gets the leads** is set in Odoo's website settings (default sales team and salesperson).
+- **The website can't read Odoo's answer.** It shows an error only when Odoo is unreachable, so after changing CRM or website form settings in Odoo, send a test request and check it arrives.
+- **Don't turn on reCAPTCHA or Turnstile** for Odoo's website forms without changing this site too: Odoo would then refuse these requests.
 
 ### 4. Contact details
 Replace the test numbers in `js/main.js` → `CONFIG`: phone, WhatsApp, email.
