@@ -58,28 +58,38 @@
     if (el.matches(".re-ledger dd")) countUp(el);
   }
 
+  // The About page statistics (.re-hero-number) and any ledger marked data-count-up always count
+  // up, years included. The attribute's value is how long its fade-in takes to show, in ms.
+  const ALWAYS = ".re-hero-number, [data-count-up] dd";
+
+  // Split off the first number only: "1,500" in "1,500+", "24" in "24/7". The rest stays put.
+  function parts(raw) {
+    const number = (raw.match(/\d[\d,]*/) || [""])[0];
+    const start = raw.indexOf(number);
+    return { number: number, prefix: raw.slice(0, start), suffix: raw.slice(start + number.length) };
+  }
+
   // Animate big ledger numbers ("1,500+", "387") once, keeping suffixes like "+".
   function countUp(el) {
     if (counters.has(el)) return;
     counters.add(el);
-    const raw = el.textContent.trim();
+    const raw = el.__fxRaw || el.textContent.trim();
     const digits = raw.replace(/[^\d]/g, "");
-    const target = parseInt(digits, 10);
-    const about = el.matches(".re-hero-number");
-    // The About page statistics (.re-hero-number) always count up, the founding year included.
+    const { number, prefix, suffix } = parts(raw);
+    const target = parseInt(number.replace(/,/g, ""), 10);
+    const always = el.matches(ALWAYS);
     // Elsewhere, skip years and small counts; only animate figures with a comma or 5+ digits.
-    if (!target || !(about || raw.includes(",") || digits.length >= 5)) return;
-    // Keep whatever sits before the first digit and after the last one ("+", "%"). The comma inside
-    // "1,500" must not be counted as a digit, or the suffix picks up a stray "0".
-    const prefix = raw.slice(0, raw.search(/\d/));
-    const suffix = raw.slice(raw.search(/\d\D*$/) + 1);
-    // The About statistics fade in as they start, so hold them at 0 until they can be seen.
-    const dur = about ? 1600 : 1100;
-    const t0 = performance.now() + (about ? 500 : 0);
+    if (!target || !(always || raw.includes(",") || digits.length >= 5)) return;
+    // Hold at 0 until the fade-in can be seen; start sooner if it already finished off screen.
+    const marked = el.closest("[data-count-up]");
+    const fading = !marked || marked.getAnimations().some((a) => a.playState === "running");
+    const hold = !always ? 0 : !fading ? 150 : (marked && Number(marked.dataset.countUp)) || 500;
+    const dur = always ? 1600 : 1100;
+    const t0 = performance.now() + hold;
     // Group digits only if the original did, so the year ends as "2017" and not "2,017".
     const fmt = (n) => (raw.includes(",") || digits.length >= 5 ? n.toLocaleString("en-IN") : String(n));
     // Hold the final width while counting, so the columns don't shift as digits are added.
-    el.style.minWidth = getComputedStyle(el).width;
+    if (!el.__fxRaw) el.style.minWidth = getComputedStyle(el).width;
     const tick = (t) => {
       const p = Math.max(0, Math.min(1, (t - t0) / dur));
       const eased = 1 - Math.pow(1 - p, 3);
@@ -95,6 +105,14 @@
     els.forEach((el) => {
       if (el.__fxCounter) return;
       el.__fxCounter = true;
+      const raw = el.textContent.trim();
+      if (el.matches(ALWAYS) && /[1-9]/.test(raw)) {
+        // Show 0 from the start, so scrolling to it never flashes the final number first.
+        const p = parts(raw);
+        el.__fxRaw = raw;
+        el.style.minWidth = getComputedStyle(el).width;
+        el.textContent = p.prefix + "0" + p.suffix;
+      }
       observer.observe(el);
     });
   }
