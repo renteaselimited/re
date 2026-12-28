@@ -65,20 +65,27 @@
     const raw = el.textContent.trim();
     const digits = raw.replace(/[^\d]/g, "");
     const target = parseInt(digits, 10);
-    // Skip years and small counts; only animate figures with a comma or 5+ digits.
-    if (!target || !(raw.includes(",") || digits.length >= 5)) return;
+    const about = el.matches(".re-hero-number");
+    // The About page statistics (.re-hero-number) always count up, the founding year included.
+    // Elsewhere, skip years and small counts; only animate figures with a comma or 5+ digits.
+    if (!target || !(about || raw.includes(",") || digits.length >= 5)) return;
     // Keep whatever sits before the first digit and after the last one ("+", "%"). The comma inside
     // "1,500" must not be counted as a digit, or the suffix picks up a stray "0".
     const prefix = raw.slice(0, raw.search(/\d/));
     const suffix = raw.slice(raw.search(/\d\D*$/) + 1);
-    const dur = 1100;
-    const t0 = performance.now();
-    const fmt = (n) => n.toLocaleString("en-IN");
+    // The About statistics fade in as they start, so hold them at 0 until they can be seen.
+    const dur = about ? 1600 : 1100;
+    const t0 = performance.now() + (about ? 500 : 0);
+    // Group digits only if the original did, so the year ends as "2017" and not "2,017".
+    const fmt = (n) => (raw.includes(",") || digits.length >= 5 ? n.toLocaleString("en-IN") : String(n));
+    // Hold the final width while counting, so the columns don't shift as digits are added.
+    el.style.minWidth = getComputedStyle(el).width;
     const tick = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
+      const p = Math.max(0, Math.min(1, (t - t0) / dur));
       const eased = 1 - Math.pow(1 - p, 3);
       el.textContent = prefix + fmt(Math.round(target * eased)) + suffix;
       if (p < 1) requestAnimationFrame(tick);
+      else el.style.minWidth = "";
     };
     requestAnimationFrame(tick);
   }
