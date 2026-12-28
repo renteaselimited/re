@@ -49,6 +49,7 @@ From then on the sync runs **every hour**. It changes the site only when somethi
 ### 3. Quote requests into Odoo CRM
 The quote and parts forms post to Odoo's public website form (`/website/form/crm.lead`), the same one Odoo's own `/get-a-quote` page uses. Each request becomes a lead in CRM. No API key is needed; the Odoo address is `CONFIG.odooUrl` in `js/main.js`.
 
+- **Careers requests** (contact form, Careers option) don't become leads. Odoo emails them to `CONFIG.careersEmail`, with the resume PDF attached. Odoo refuses to email an address it hasn't signed, so to change the address: in Odoo, make a page with a form whose action is "Send an E-mail" to the new address (no Cc or Bcc), publish it, and copy the value of its hidden `website_form_signature` field to `CONFIG.careersSignature` in `js/main.js`.
 - **Newsletter sign-ups** (News page) arrive as leads named "Newsletter sign-up – <email>".
 - **Which sales team gets the leads** is set in Odoo's website settings (default sales team and salesperson).
 - **The website can't read Odoo's answer.** It shows an error only when Odoo is unreachable, so after changing CRM or website form settings in Odoo, send a test request and check it arrives.

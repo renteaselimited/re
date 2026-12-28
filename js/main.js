@@ -16,7 +16,11 @@
     whatsappText: "Hello RE team, I'd like a quote.",
     email: "info@rentease.co",       // TODO: confirm address
     // Requests from the website's forms become leads in this Odoo's CRM.
-    odooUrl: "https://rentease-international-llp1.odoo.com"
+    odooUrl: "https://rentease-international-llp1.odoo.com",
+    // Careers requests are emailed here instead. Odoo only emails an address it has signed: the signature is the
+    // hidden website_form_signature field of an Odoo form whose recipient is exactly this address (see SYNC-GUIDE.md).
+    careersEmail: "hr@rentease.co",
+    careersSignature: ""
   };
 
   // Read-only settings other scripts share, so contact details live in one place.
@@ -28,10 +32,12 @@
   /* Creates a CRM lead through Odoo's public website form (the one its own /get-a-quote page uses),
      so no key or password is involved. lead: { name, contact_name, partner_name, phone, email_from, description }.
      Odoo doesn't let other sites read its answer (no CORS), so this rejects only when Odoo can't be reached. */
-  function sendToOdoo(lead) {
+  function sendToOdoo(lead) { return postOdooForm("crm.lead", lead); }
+
+  function postOdooForm(model, values) {
     const data = new FormData();
-    Object.keys(lead).forEach(function (key) { if (lead[key]) data.append(key, lead[key]); });
-    return fetch(CONFIG.odooUrl + "/website/form/crm.lead", { method: "POST", mode: "no-cors", credentials: "omit", body: data });
+    Object.keys(values).forEach(function (key) { if (values[key]) data.append(key, values[key]); });
+    return fetch(CONFIG.odooUrl + "/website/form/" + model, { method: "POST", mode: "no-cors", credentials: "omit", body: data });
   }
 
   /* ---------- 2. Product data (in Odoo this comes from Sales > Products) ---------- */
@@ -542,10 +548,22 @@
     region: "Region", business: "Business", name: "Name", company: "Company", phone: "Mobile", email: "Email", site: "Site / city",
     message: "Message", whatsapp_ok: "Reply on WhatsApp" };
 
+  /* Careers requests: Odoo emails them, with the resume attached, to CONFIG.careersEmail. No CRM lead is made. */
+  function sendCareers(subject, email, fields, resume) {
+    if (!CONFIG.careersSignature) return Promise.reject(new Error("careersSignature is not set"));
+    const mail = {
+      email_to: CONFIG.careersEmail, website_form_signature: CONFIG.careersSignature,
+      subject: subject, email_from: email, Resume: resume,
+    };
+    // Odoo lists every other field in the email body as "label : value", and adds email_from itself.
+    fields.forEach(function (f) { if (f[0] !== QUOTE_LABELS.email) mail[f[0]] = f[1]; });
+    return postOdooForm("mail.mail", mail);
+  }
+
   function quoteFields(form) {
     const fields = [];
     $$("input,select,textarea", form).forEach(function (el) {
-      if (el.disabled || !el.name || (el.type === "radio" && !el.checked)) return;
+      if (el.disabled || !el.name || el.type === "file" || (el.type === "radio" && !el.checked)) return;
       const label = el.type === "radio" && el.id ? form.querySelector('label[for="' + el.id + '"]') : null;
       const value = el.type === "checkbox" ? (el.checked ? "Yes" : "No") : label ? label.textContent.trim() : el.value.trim();
       if (value) fields.push([QUOTE_LABELS[el.name] || el.name, value]);
@@ -558,6 +576,9 @@
     const get = function (label) { const f = fields.find(function (x) { return x[0] === label; }); return f ? f[1] : ""; };
     const subject = "Website request: " + (get("Request type") || "quote") + (get("Model") || get("Equipment") ? " – " + (get("Model") || get("Equipment")) : "") + " – " + (get("Company") || get("Name"));
     const body = fields.map(function (f) { return f[0] + ": " + f[1]; }).join("\n");
+    if ($('input[name="request_type"]:checked', form).value === "careers") {
+      return sendCareers(subject, get("Email"), fields, $("#f-resume", form).files[0]);
+    }
     return sendToOdoo({
       name: subject, contact_name: get("Name"), partner_name: get("Company"),
       phone: get("Mobile"), email_from: get("Email"), description: body,
@@ -616,6 +637,19 @@
     form.addEventListener("change", function (e) { if (e.target.name === "request_type") setType(e.target.value); });
     const clearErr = function (el) { el.classList.remove("is-invalid"); const m = el.parentNode.querySelector(".re-error"); if (m) m.remove(); };
     form.addEventListener("input", function (e) { if (e.target.classList.contains("is-invalid")) clearErr(e.target); });
+    const showErr = function (el, text) {
+      el.classList.add("is-invalid");
+      const m = document.createElement("span"); m.className = "re-error"; m.textContent = text;
+      el.parentNode.appendChild(m);
+    };
+    const resume = $("#f-resume", form);
+    resume.addEventListener("change", function () {
+      const file = resume.files[0];
+      resume.setCustomValidity(!file ? "" : !/\.pdf$/i.test(file.name) ? "Please choose a PDF file." :
+        file.size > 5 * 1024 * 1024 ? "This file is over 5 MB. Please choose a smaller PDF." : "");
+      clearErr(resume);
+      if (resume.validationMessage) showErr(resume, resume.validationMessage);
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       let first = null;
@@ -623,10 +657,7 @@
         if (el.disabled) return;
         clearErr(el);
         if (!el.checkValidity()) {
-          el.classList.add("is-invalid");
-          const m = document.createElement("span"); m.className = "re-error";
-          m.textContent = el.validity.valueMissing ? "Please fill this in." : "Please check this.";
-          el.parentNode.appendChild(m);
+          showErr(el, el.validity.valueMissing ? "Please fill this in." : el.validity.customError ? el.validationMessage : "Please check this.");
           first = first || el;
         }
       });
@@ -635,6 +666,7 @@
       sendBtn.disabled = true; // one press, one lead
       sendQuote(form).then(function () {
         $$(".row, fieldset", form).forEach(function (n) { n.hidden = true; });
+        resume.value = ""; // don't attach it again to a second request
         done.hidden = false; done.focus();
       }).catch(function () {
         const m = document.createElement("span"); m.className = "re-error";

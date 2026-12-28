@@ -502,6 +502,9 @@ main:focus{outline:none}
 .re-input:focus{outline:none;border-color:var(--re-ink);box-shadow:0 0 0 3px rgba(202,32,38,.55)}
 select.re-input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--re-ink) 50%),linear-gradient(135deg,var(--re-ink) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:2.2rem}
 textarea.re-input{resize:vertical;min-height:110px}
+.re-input--file{padding:.5rem;cursor:pointer}
+.re-input--file::file-selector-button{font:inherit;font-weight:600;font-size:.92rem;color:var(--re-white);background:var(--re-ink);border:0;border-radius:var(--re-radius);padding:.5rem 1rem;margin-right:.85rem;cursor:pointer}
+.re-hint{display:block;color:var(--re-steel);font-size:.85rem;margin-top:.35rem}
 .re-input.is-invalid{border-color:var(--re-danger);box-shadow:0 0 0 3px rgba(168,50,30,.18)}
 .re-error{display:block;color:var(--re-danger);font-size:.82rem;margin-top:.3rem}
 .re-form .re-seg label{border-color:rgba(58,57,57,.45)}
