@@ -1,65 +1,141 @@
 /* =========================================================================
-   RE World: the man climbing the Journey staircase (about.html)
+   RE World: the Journey staircase (about.html)
+   A man climbs the job site from the first landing to the last. Machines
+   start up as he passes, and a scissor lift takes him up the final stretch.
    Every footfall is planned from the real step positions, so the feet land
-   on the stairs at any screen size. Without JavaScript, or with reduced
-   motion, the staircase simply shows finished.
+   on the stairs at any screen size. The whole scene is a function of one
+   clock: render(ms). Without JavaScript the text shows in full; with
+   reduced motion the finished scene is shown still.
    ========================================================================= */
 (function () {
   "use strict";
   const root = document.getElementById("journey");
   if (!root) return;
   const stage = root.querySelector(".re-climb__stage");
-  const items = [...stage.querySelectorAll("li")];
+  const items = [...stage.querySelectorAll(".re-climb__steps > li")];
   const blocks = items.map((li) => li.querySelector(".re-climb__block"));
+  const years = items.map((li) => parseInt(li.querySelector("time").textContent, 10));
   const button = root.querySelector(".re-climb__btn");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const NS = "http://www.w3.org/2000/svg";
-  const PACE = 270; // milliseconds per footstep
+  const PACE = 215, RIDE = 1900, WAIT = 250, FINISH = 1100, START = 700; // milliseconds
+  const RED = "#CA2026";
 
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("class", "re-climb__man");
-  svg.setAttribute("aria-hidden", "true");
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (t) => t * t * (3 - 2 * t);
+  const num = (v) => v.toFixed(1);
+  const line = (...p) => "M" + p.map((q) => num(q[0]) + " " + num(q[1])).join("L");
+  const at = (x, y, s) => "translate(" + num(x) + " " + num(y) + ") scale(" + s.toFixed(3) + ")";
+
+  function layer(html, before) {
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "re-climb__art");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = html;
+    stage.insertBefore(svg, before);
+    return svg;
+  }
+
+  // Behind the stairs: a tower crane and a building frame in faint blueprint lines.
+  const back = layer('<g fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.5"><path data-p="site"/><path data-p="hook" stroke-opacity=".4"/></g>', stage.firstChild);
+  const plank = (y, label, dir) => {
+    const x = dir > 0 ? -6 : 6;
+    return '<g data-sign><path d="M' + x + " " + y + "h" + (label.length > 9 ? 68 : 58) * dir + "l" + 8 * dir + " 8l" + -8 * dir + " 8H" + x + 'z" fill="#3A3939"/><text x="' + (dir > 0 ? -1 : 1) + '" y="' + (y + 11.8) + '" text-anchor="' + (dir > 0 ? "start" : "end") + '" fill="#fff" stroke="none" font-family="Archivo Narrow,Arial Narrow,sans-serif" font-weight="600" font-size="11">' + label + "</text></g>";
+  };
   // Units: the figure is about 112 tall, feet at y = 0, facing right.
-  svg.innerHTML =
-    '<g data-p="flag"><path d="M0 0V-96" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M1-95h44l-9 13 9 13H1z" fill="#CA2026"/><text x="7" y="-76" fill="#fff" font-family="Archivo Narrow,Arial Narrow,sans-serif" font-weight="700" font-size="18">RE</text></g>' +
+  const front = layer(
+    '<g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">' +
+      // 2017 Mumbai: the Gateway of India
+      '<g data-p="m0"><path data-p="gate" pathLength="1" stroke-dasharray="1" d="M-48 0V-46H-26V-58H26V-46H48V0M-48-38H-26M26-38H48M-26 0V-58M26 0V-58M-15 0V-26A15 17 0 0 1 15-26V0M-42 0V-18A5 6 0 0 1-32-18V0M32 0V-18A5 6 0 0 1 42-18V0M-26-50H26M-26-58V-74M-18-58V-74M18-58V-74M26-58V-74M-29-74H-15M15-74H29M-26-74Q-22-84-18-74M18-74Q22-84 26-74M-14-58Q0-78 14-58"/></g>' +
+      // 2018 fleet growth: scissor lifts, 2020 Niftylift: a boom
+      '<g data-p="m1"><g><path data-p="s1"/><path data-p="t1" stroke="' + RED + '" stroke-width="3"/></g><g transform="translate(48 0) scale(.8)"><path data-p="s2"/><path data-p="t2" stroke="' + RED + '" stroke-width="3"/></g></g>' +
+      '<g data-p="m2"><path data-p="base"/><path data-p="boom" stroke-width="4"/><path data-p="cage" stroke="' + RED + '" stroke-width="3"/></g>' +
+      // 2022: a signpost to the four countries
+      '<g data-p="m3"><path d="M0 0V-104M-9 0H9" stroke-width="3"/>' + plank(-100, "DUBAI", 1) + plank(-80, "USA", -1) + plank(-60, "SRI LANKA", 1) + plank(-40, "BANGLADESH", -1) + "</g>" +
+      '<g data-p="lift"><path data-p="stack" stroke="#DAD7D2"/><path data-p="deck" stroke="' + RED + '" stroke-width="4"/><path data-p="rail" stroke="' + RED + '" stroke-width="2.4"/></g>' +
+    "</g>" +
+    '<g data-p="flag"><path d="M0 0V-100" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g data-p="cloth"><path d="M1-99h44l-9 13 9 13H1z" fill="' + RED + '"/><text x="7" y="-80" fill="#fff" font-family="Archivo Narrow,Arial Narrow,sans-serif" font-weight="700" font-size="18">RE</text></g></g>' +
     '<g data-p="man" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path data-p="armB" stroke="#B9B6B1" stroke-width="7"/>' +
-    '<path data-p="legB" stroke="#A3A09B" stroke-width="10"/><path data-p="shoeB" stroke="#1E1D1D" stroke-width="7"/>' +
-    '<path data-p="legF" stroke="#DAD7D2" stroke-width="10"/><path data-p="shoeF" stroke="#1E1D1D" stroke-width="7"/>' +
-    '<g data-p="body"><path d="M0-4 3-32" stroke="#CA2026" stroke-width="19"/><path d="M-9-13 10-11" stroke="#fff" stroke-width="3.5" stroke-linecap="butt"/>' +
-    '<path d="M4-40v-5" stroke="#B87A55" stroke-width="7"/><circle cx="6" cy="-52" r="9" fill="#C98B64"/>' +
-    '<path d="M-5-54a11 11 0 0 1 22 0z" fill="#fff"/><path d="M-5-54h27" stroke="#fff" stroke-width="3"/></g>' +
-    '<path data-p="armF" stroke="#F5F4F1" stroke-width="7"/><circle data-p="hand" r="4" fill="#C98B64"/></g>';
-  stage.appendChild(svg);
+      '<path data-p="armB" stroke="#B9B6B1" stroke-width="7"/>' +
+      '<path data-p="legB" stroke="#A3A09B" stroke-width="10"/><path data-p="shoeB" stroke="#1E1D1D" stroke-width="7"/>' +
+      '<path data-p="legF" stroke="#DAD7D2" stroke-width="10"/><path data-p="shoeF" stroke="#1E1D1D" stroke-width="7"/>' +
+      '<g data-p="body"><path d="M0-4 3-32" stroke="' + RED + '" stroke-width="19"/><path d="M-9-13 10-11" stroke="#fff" stroke-width="3.5" stroke-linecap="butt"/>' +
+      '<path d="M4-40v-5" stroke="#B87A55" stroke-width="7"/><circle cx="6" cy="-52" r="9" fill="#C98B64"/>' +
+      '<path d="M-5-54a11 11 0 0 1 22 0z" fill="#fff"/><path d="M-5-54h27" stroke="#fff" stroke-width="3"/></g>' +
+      '<path data-p="armF" stroke="#F5F4F1" stroke-width="7"/><circle data-p="hand" r="4" fill="#C98B64"/></g>' +
+    // The year tag above him, like the height tags on the home page
+    '<g data-p="tag"><path d="M-23-24H23V-3H5L0 3-5-3H-23z" fill="' + RED + '"/><text data-p="year" y="-8.5" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono,monospace" font-weight="500" font-size="14"></text></g>', null);
   const part = {};
-  svg.querySelectorAll("[data-p]").forEach((el) => { part[el.dataset.p] = el; });
+  stage.querySelectorAll("[data-p]").forEach((el) => { part[el.dataset.p] = el; });
+  const signs = [...front.querySelectorAll("[data-sign]")];
+  const set = (name, d) => part[name].setAttribute("d", d);
+  const move = (name, x, y, s) => part[name].setAttribute("transform", at(x, y, s));
 
-  const THIGH = 25, SHIN = 25, UPPER = 15, FORE = 14;
-  let scale, plants, reached;
+  const THIGH = 25, SHIN = 25, UPPER = 15, FORE = 14, DECK = 17;
+  let scale, walk, exit, times, total, lift, jib, signWidth;
 
-  // Turn the staircase as laid out now into a list of footfalls.
+  // Turn the staircase as laid out now into footfalls and a timetable.
   function measure() {
     const css = getComputedStyle(stage);
     const px = (name) => parseFloat(css.getPropertyValue(name));
     const box = stage.getBoundingClientRect();
-    const tread = px("--tread"), rise = px("--rise"), man = px("--man");
-    scale = Math.min(1.05, (man - 8) / 116);
-    const stride = 27 * scale;
-    plants = []; reached = [];
-    blocks.forEach((block, i) => {
-      const r = block.getBoundingClientRect();
-      const left = r.left - box.left, y = r.top - box.top, last = i === blocks.length - 1;
-      const from = left + (i ? tread * 0.6 : r.width * 0.12);
-      const to = last ? left + r.width * 0.42 : r.right - box.left - 3 * tread - stride * 0.4;
+    const tread = px("--tread"), rise = px("--rise");
+    scale = Math.min(1.05, (px("--man") - 26) / 122);
+    const stride = 27 * scale, wide = 74 * scale;
+    walk = []; exit = [];
+    const reached = [];
+    const stroll = (list, from, to, y) => {
       const n = Math.max(1, Math.round((to - from) / stride));
-      reached.push(plants.length);
-      for (let k = 0; k <= n; k++) plants.push({ x: from + ((to - from) * k) / n, y });
-      if (!last) for (let k = 0; k < 3; k++) plants.push({ x: r.right - box.left - (2.5 - k) * tread, y: y - ((k + 1) * rise) / 4 });
-      else part.flag.setAttribute("transform", "translate(" + (left + r.width * 0.68) + " " + y + ") scale(" + scale * 1.1 + ")");
+      for (let k = 0; k <= n; k++) list.push({ x: from + ((to - from) * k) / n, y: y });
+    };
+    const rect = blocks.map((b) => {
+      const r = b.getBoundingClientRect();
+      return { l: r.left - box.left, r: r.right - box.left, w: r.width, y: r.top - box.top };
     });
-    // Bring both feet together at the top.
-    const end = plants[plants.length - 1];
-    plants.push({ x: end.x + 5 * scale, y: end.y });
+    rect.slice(0, 4).forEach((r, i) => {
+      const gap = i < 3 ? 3 * tread : wide;
+      reached.push(walk.length);
+      stroll(walk, r.l + (i ? tread * 0.6 : r.w * 0.1), r.r - gap - stride * 0.45, r.y);
+      if (i < 3) for (let k = 0; k < 3; k++) walk.push({ x: r.r - (2.5 - k) * tread, y: r.y - ((k + 1) * rise) / 4 });
+      const narrow = r.w < 90;
+      const art = Math.min(scale * (narrow ? 0.72 : 1), i ? 9 : (r.w - gap * 0.6) / 100);
+      // On narrow landings the second scissor lift would not fit.
+      if (i === 1) part.m1.lastChild.style.display = r.w < 150 ? "none" : "";
+      move("m" + i, r.l + (r.w - gap) / 2 - (i === 1 && r.w >= 150 ? 22 * art : 0), r.y - 1, art);
+    });
+    signWidth = rect[3].w < 90 ? 0.5 : 1; // short boards where the landing is narrow
+    signs.forEach((g) => { g.lastChild.style.display = scale < 0.85 ? "none" : ""; });
+    const low = rect[3], top = rect[4];
+    lift = { x: low.r - wide / 2 - 2 * scale, y: low.y, from: DECK, to: (low.y - top.y) / scale };
+    const deckY = low.y - DECK * scale;
+    walk.push({ x: lift.x - 8 * scale, y: deckY }, { x: lift.x + 4 * scale, y: deckY }, { x: lift.x - 1 * scale, y: deckY });
+    exit.push({ x: lift.x + 1 * scale, y: top.y });
+    stroll(exit, top.l + 10 * scale, top.l + top.w * (top.w < 90 ? 0.3 : 0.42), top.y);
+    exit.push({ x: exit[exit.length - 1].x + 5 * scale, y: top.y });
+    move("flag", top.l + top.w * (top.w < 90 ? 0.74 : 0.68), top.y, scale);
+
+    const aboard = START + (walk.length - 1) * PACE;
+    times = reached.map((n) => (n ? START + n * PACE : 0));
+    times.push(aboard + WAIT * 2 + RIDE + PACE);
+    lift.start = aboard + WAIT;
+    lift.off = aboard + WAIT * 2 + RIDE;
+    total = lift.off + (exit.length - 1) * PACE + FINISH;
+
+    // Backdrop, only where there is open space above the stairs.
+    const W = box.width, roomy = W > 850;
+    back.style.display = roomy ? "" : "none";
+    if (roomy) {
+      const m = W * 0.44, y = 46, foot = rect[2].y, r = W * 0.735, bx = W * 0.6, step = W * 0.04;
+      let d = "M" + (m - 7) + " " + foot + "V" + y + "M" + (m + 7) + " " + foot + "V" + y;
+      for (let k = y; k < foot - 14; k += 14) d += "M" + (m - 7) + " " + k + "l14 14M" + (m + 7) + " " + k + "l-14 14";
+      d += "M" + (m - 80) + " " + y + "H" + r + "M" + (m - 80) + " " + (y + 12) + "H" + r + "V" + y + "M" + (m - 80) + " " + y + "v26h26v-14";
+      for (let k = m + 7; k < r - 12; k += 12) d += "M" + k + " " + (y + 12) + "l6-12 6 12";
+      d += "M" + m + " " + (y - 30) + "L" + (m - 74) + " " + y + "M" + m + " " + (y - 30) + "L" + (r - 40) + " " + y + "M" + (m - 7) + " " + y + "L" + m + " " + (y - 30) + "l7 30";
+      for (let c = 0; c < 5; c++) d += "M" + (bx + c * step) + " " + low.y + "V" + (150 + (c > 2 ? 46 : 0));
+      for (let f = 0; f * 46 + 150 < low.y; f++) d += "M" + bx + " " + (150 + f * 46) + "H" + (bx + step * (f ? 4 : 2));
+      set("site", d);
+      jib = { from: m + 40, to: r - 30, y: y + 12 };
+    } else jib = null;
   }
 
   // Middle joint of a two-part limb; side picks which way it bends.
@@ -69,59 +145,120 @@
     const a = Math.atan2(dy, dx) + side * Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
     return [ax + l1 * Math.cos(a), ay + l1 * Math.sin(a)];
   }
-  const line = (...p) => "M" + p.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L");
 
-  // pos: whole part = footsteps taken, fraction = progress through the next one. cheer: 0 to 1.
-  function draw(pos, cheer) {
-    const lastStep = plants.length - 2;
-    const n = Math.min(Math.floor(pos), lastStep);
-    const t = Math.min(1, pos - n);
-    const stand = plants[n], prev = plants[Math.max(0, n - 1)], next = plants[n + 1];
-    const e = t * t * (3 - 2 * t);
+  // steps: footfalls. pos: whole part = steps taken, fraction = progress through the next one.
+  // rest: 0 walking, 1 standing tall. wave: 0 to 1. up: how far the lift has carried him.
+  function drawMan(steps, pos, rest, wave, up) {
+    const n = Math.min(Math.floor(pos), steps.length - 2);
+    const t = Math.min(1, pos - n), e = ease(t);
+    const stand = steps[n], prev = steps[Math.max(0, n - 1)], next = steps[n + 1];
     const climb = Math.max(0, prev.y - next.y) / scale;
-    const lift = Math.sin(Math.PI * t) * (9 + climb * 0.35) * scale;
+    const raise = Math.sin(Math.PI * t) * (Math.min(9, Math.abs(next.x - prev.x) / scale) + climb * 0.35) * scale;
     // Rise early in the swing so the toe clears the edge of the stair.
-    const swing = { x: prev.x + (next.x - prev.x) * e, y: prev.y + (next.y - prev.y) * Math.min(1, e * 1.5) - lift };
+    const swing = { x: prev.x + (next.x - prev.x) * e, y: prev.y + (next.y - prev.y) * Math.min(1, e * 1.5) - raise };
     const x0 = (prev.x + stand.x) / 2, x1 = (stand.x + next.x) / 2;
     const y0 = (prev.y + stand.y) / 2, y1 = (stand.y + next.y) / 2;
     const ox = x0 + (x1 - x0) * t, oy = y0 + (y1 - y0) * t;
-    part.man.setAttribute("transform", "translate(" + ox + " " + oy + ") scale(" + scale + ")");
+    move("man", ox, oy - up, scale);
     const local = (q) => [(q.x - ox) / scale, (q.y - oy) / scale];
     const a = local(stand), b = local(swing);
     const feet = n % 2 ? [b, a] : [a, b]; // front foot, back foot
-    const hip = [0, -51 + Math.abs(Math.cos(Math.PI * t)) * 2.5 * (1 - cheer) - 4.5 * cheer]; // stands tall at the top
+    const hip = [0, -51 + Math.abs(Math.cos(Math.PI * t)) * 2.5 * (1 - rest) - 4.5 * rest];
     ["F", "B"].forEach((side, k) => {
       const ankle = [feet[k][0] - 1, feet[k][1] - 6];
       const knee = joint(hip[0], hip[1], ankle[0], ankle[1], THIGH, SHIN, -1);
-      part["leg" + side].setAttribute("d", line(hip, knee, ankle));
-      part["shoe" + side].setAttribute("d", line([feet[k][0] - 2, feet[k][1] - 3.5], [feet[k][0] + 6, feet[k][1] - 3.5]));
+      set("leg" + side, line(hip, knee, ankle));
+      set("shoe" + side, line([feet[k][0] - 2, feet[k][1] - 3.5], [feet[k][0] + 6, feet[k][1] - 3.5]));
     });
-    part.body.setAttribute("transform", "translate(" + hip[0] + " " + hip[1] + ") rotate(" + (5 * (1 - cheer)) + ")");
+    part.body.setAttribute("transform", "translate(" + num(hip[0]) + " " + num(hip[1]) + ") rotate(" + num(5 * (1 - rest)) + ")");
     // Arms swing opposite to the legs.
     const shoulder = [hip[0] + 4, hip[1] - 32];
     const reach = Math.max(-1, Math.min(1, (feet[0][0] - feet[1][0]) / 45));
     [["armF", -reach], ["armB", reach]].forEach(([name, s], k) => {
       let u = Math.PI / 2 - s * 0.75, f = u - 0.55;
-      if (k === 0) { u += (-0.45 - u) * cheer; f += (-1.25 - f) * cheer; }
+      if (k === 0) { u += (-0.45 - u) * wave; f += (-1.25 - f) * wave; }
       const elbow = [shoulder[0] + UPPER * Math.cos(u), shoulder[1] + UPPER * Math.sin(u)];
       const hand = [elbow[0] + FORE * Math.cos(f), elbow[1] + FORE * Math.sin(f)];
-      part[name].setAttribute("d", line(shoulder, elbow, hand));
-      if (k === 0) { part.hand.setAttribute("cx", hand[0]); part.hand.setAttribute("cy", hand[1]); }
+      set(name, line(shoulder, elbow, hand));
+      if (k === 0) { part.hand.setAttribute("cx", num(hand[0])); part.hand.setAttribute("cy", num(hand[1])); }
     });
-    items.forEach((li, i) => li.classList.toggle("is-on", pos >= reached[i]));
+    move("tag", ox + 5 * scale, oy - up - 124 * scale, Math.max(0.8, scale));
+  }
+
+  // Scissor lift of half-width w with its deck h above the ground; n pairs of arms.
+  function scissor(w, h, n) {
+    const bottom = -11, each = (h + bottom - 1) / n;
+    let arms = "M" + -w + "-11H" + w + "V-5H" + -w + "zM" + (-w + 9) + "-3a3 3 0 1 0 .1 0M" + (w - 9) + "-3a3 3 0 1 0 .1 0";
+    for (let k = 0; k < n; k++) {
+      const y = bottom - k * each, x = w - 5;
+      arms += line([-x, y], [x, y - each]) + line([x, y], [-x, y - each]);
+    }
+    return { arms: arms, deck: line([-w, -h], [w, -h]) };
+  }
+  const rails = (w, h, tall) => "M" + -w + " " + num(-h) + "v" + -tall + "H" + w + "v" + tall + "M" + -w + " " + num(-h - tall / 2) + "H" + w;
+
+  function render(ms) {
+    const on = items.map((li, i) => ms >= times[i]);
+    items.forEach((li, i) => li.classList.toggle("is-on", on[i]));
+    const go = (i, dur) => ease(clamp((ms - times[i]) / dur));
+
+    // Machines wake up as he reaches them.
+    part.gate.setAttribute("stroke-dashoffset", (1 - clamp(ms / 1600)).toFixed(3));
+    const fleet = go(1, 1300);
+    [["1", fleet, 70], ["2", clamp(fleet * 1.3 - 0.3), 52]].forEach(([k, p, high]) => {
+      const h = 22 + (high - 22) * p, s = scissor(24, h, 3);
+      set("s" + k, s.arms);
+      set("t" + k, s.deck + rails(24, h, 18));
+    });
+    const b = go(2, 1500);
+    const elbow = [-20 + 14 * b, -24 - 38 * b], tip = [elbow[0] + 46 + 4 * b, elbow[1] + 6 - 30 * b];
+    set("base", "M-44-10H4V-20H-44zM-34-6a4 4 0 1 0 .1 0M-6-6a4 4 0 1 0 .1 0M-32-20v-6h18v6");
+    set("boom", line([-24, -26], elbow, tip));
+    set("cage", "M" + num(tip[0]) + " " + num(tip[1] + 6) + "h18v-20h-18zm0-10h18");
+    signs.forEach((g, k) => {
+      const p = ease(clamp((ms - times[3] - k * 170) / 350));
+      g.setAttribute("transform", "scale(" + (p * signWidth).toFixed(3) + " 1)");
+    });
+    ["m1", "m2", "m3"].forEach((m, k) => part[m].setAttribute("opacity", (0.45 + 0.55 * go(k + 1, 500)).toFixed(2)));
+
+    // The lift waits low, rides up with him, and stays up.
+    const ride = ease(clamp((ms - lift.start) / RIDE));
+    const h = lift.from + (lift.to - lift.from) * ride;
+    const s = scissor(35, h, 4);
+    move("lift", lift.x, lift.y, scale);
+    set("stack", s.arms); set("deck", s.deck); set("rail", rails(35, h, 34));
+
+    if (ms < lift.off) {
+      const pos = Math.max(0, Math.min(walk.length - 1, (ms - START) / PACE));
+      const rest = pos === 0 ? 1 : pos < walk.length - 1 ? 0 : clamp((ms - lift.start + WAIT) / 250);
+      drawMan(walk, pos, rest, 0, (h - lift.from) * scale);
+    } else {
+      const pos = Math.min(exit.length - 1, (ms - lift.off) / PACE);
+      const done = clamp((ms - total + FINISH) / 450);
+      drawMan(exit, pos, done, done, 0);
+    }
+    const raised = ease(clamp((ms - times[4]) / 900));
+    part.cloth.setAttribute("transform", "translate(0 " + num(68 * (1 - raised)) + ")");
+
+    let i = on.lastIndexOf(true);
+    if (i < 0) i = 0;
+    const next = Math.min(i + 1, 4);
+    const share = next === i ? 0 : clamp((ms - times[i]) / (times[next] - times[i]));
+    part.year.textContent = Math.floor(years[i] + (years[next] - years[i]) * share);
+    if (jib) {
+      const x = jib.from + (jib.to - jib.from) * ease(clamp(ms / total));
+      set("hook", "M" + num(x - 8) + " " + jib.y + "h16M" + num(x) + " " + jib.y + "v46m0 0l-13 13h26zm-15 13h30v8h-30z");
+    }
   }
 
   let clock = 0, lastTime = 0, frame = 0, paused = false, visible = false, done = false;
 
   function tick(now) {
     frame = 0;
-    clock += Math.max(0, Math.min(50, now - lastTime)); // the first frame can predate run()
+    clock = Math.min(total, clock + Math.max(0, Math.min(50, now - lastTime))); // the first frame can predate run()
     lastTime = now;
-    const end = plants.length - 1;
-    const pos = Math.min(end, clock / PACE);
-    const cheer = Math.max(0, Math.min(1, (clock - end * PACE) / 400));
-    draw(pos, cheer);
-    if (cheer < 1) return run();
+    render(clock);
+    if (clock < total) return run();
     done = true;
     button.textContent = "Play again";
   }
@@ -133,16 +270,16 @@
 
   measure();
   window.addEventListener("resize", () => {
-    const share = clock / ((plants.length - 1) * PACE);
+    const share = done || reduced ? 1 : clock / total;
     measure();
-    if (!done && !reduced) clock = share * (plants.length - 1) * PACE;
-    if (done || reduced) draw(plants.length - 1, 1); else draw(Math.min(plants.length - 1, clock / PACE), 0);
+    clock = share * total;
+    render(clock);
   }, { passive: true });
 
-  if (reduced) { draw(plants.length - 1, 1); return; }
+  if (reduced) { render(total); return; }
 
   root.classList.add("is-climbing");
-  draw(0, 0);
+  render(0);
   button.hidden = false;
   button.addEventListener("click", () => {
     if (done) { done = paused = false; clock = 0; }
