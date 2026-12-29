@@ -318,7 +318,7 @@ def read_product_page(doc):
     specs = {}
 
     def add_spec(label, value):
-        label, value = label.strip().rstrip(":"), value.strip()
+        label, value = label.strip().rstrip(":"), value.replace("\u200b", "").strip()
         if label and value and label.lower() not in {k.lower() for k in specs} and len(label) < 60 and len(value) < 120:
             specs[label] = value
 
@@ -356,7 +356,8 @@ def product_description(doc):
             if isinstance(entry, dict) and entry.get("@type") in ("Product", "ProductGroup") and entry.get("description"):
                 text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(str(entry["description"])))).strip()
                 # These pages sell machines, so a text written for the rental page would mislead.
-                return "" if re.match(r"(rent|hire)\b", text, re.I) else text
+                # A few words are a slogan from the page, not a description.
+                return "" if re.match(r"(rent|hire)\b", text, re.I) or len(text) < 40 else text
     return ""
 
 
@@ -365,6 +366,9 @@ def spec_height(specs):
     match = re.match(r"\s*(\d+(?:\.\d+)?)\s*(?:m|mtrs?|met(?:er|re)s?)?\s*$", specs.get("Working Height", ""), re.I)
     height = float(match.group(1)) if match else 0
     return (int(height) if height.is_integer() else height) if 2 <= height <= 100 else None
+
+
+BAD_SPECS = set()  # machines with a specification that was left out
 
 
 def spec_problem(label, value):
@@ -557,9 +561,10 @@ def to_site_product(item, page, base_url):
     for label, value in list(product["extra"].items()):
         problem = spec_problem(label, value)
         if problem:
+            BAD_SPECS.add(item["slug"])
             log.warning(f"  left out {label} '{value}' of {item['name']}: {problem}")
             del product["extra"][label]
-    if not product["h"] and item["family"] != "RE Parts":
+    if not product["h"] and product_type not in NO_HEIGHT_TYPES:
         product["h"] = spec_height(product["extra"])
     if model and facts["power"] == "diesel" and not model.startswith("RED") and re.search(r"diesel", item["name"], re.I):
         product["suffix"] = "Diesel"
@@ -915,6 +920,10 @@ def main():
     # 5. Safety checks before overwriting anything
     if len(products) < config["min_products"]:
         log.error(f"Only {len(products)} products read from Odoo; keeping the current files. Is {base} reachable?")
+        sys.exit(1)
+    # Many wrong specifications at once means Odoo's pages changed, not a typing mistake. GitHub emails the owner when a sync fails.
+    if len(BAD_SPECS) > 10 and not args.force:
+        log.error(f"{len(BAD_SPECS)} machines have specifications that can't be right; keeping the current files.")
         sys.exit(1)
     # A machine Odoo still lists must open: if not, "not found" answers prove nothing about the missing ones.
     if not any(fetcher.is_public(p["odooUrl"]) for p in products[:3]):

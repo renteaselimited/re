@@ -21,13 +21,7 @@
 <meta name="theme-color" content="#4A4949">
 <link rel="icon" type="image/png" href="images/re-logo.png">
 <!-- Fonts: in Odoo 19 add these three in Website > Theme > Fonts (all are Google Fonts) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css">
+<link rel="stylesheet" href="css/fonts.css">
 <!-- PREVIEW ONLY: tiny copy of the Bootstrap 5 grid. Odoo 19 already ships Bootstrap 5.3, so leave this file out there. -->
 <link rel="stylesheet" href="css/grid-preview.css">
 <link rel="stylesheet" href="css/style.css">
@@ -286,7 +280,7 @@
           <form class="re-finder" data-re="finder" onsubmit="return false">
             <fieldset class="re-field">
               <legend>Working height you need <output class="re-finder__h" for="finder-h">12 m</output></legend>
-              <input class="re-range" type="range" id="finder-h" name="h" min="4" max="60" value="12" step="1">
+              <input class="re-range" type="range" id="finder-h" name="h" aria-label="Working height you need, in metres" min="4" max="60" value="12" step="1">
               <div class="re-range__scale" aria-hidden="true"><span>4 m</span><span>20 m</span><span>40 m</span><span>60 m</span></div>
             </fieldset>
             <fieldset class="re-field">
@@ -328,7 +322,7 @@
           <h2 class="re-h2">Industries</h2>
         </div>
       </div>
-      <div class="re-table-wrap">
+      <div class="re-table-wrap" tabindex="0" role="region" aria-label="Industries table">
         <table class="re-ind">
           <thead><tr><th scope="col">Industry</th><th scope="col">Typical jobs</th><th scope="col">Machines we usually send</th></tr></thead>
           <tbody>
@@ -423,13 +417,14 @@
       <nav class="re-crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span aria-current="page">Buy</span></nav>
       <h1 class="re-h1">Equipment for sale</h1>
       <p class="re-lead">New RE equipment and inspected used machines. Every price is a quote, because delivery, attachments and service plans change it. Tick up to three machines to compare.</p>
-      <div class="re-tabs-family" role="tablist" aria-label="Product family" data-re="catalog-family">
+      <div class="re-tabs-family" data-re="catalog-family"><div class="re-tabs-family__list" role="tablist" aria-label="Product family">
         <button role="tab" data-family="all" aria-selected="true">All</button>
         <button role="tab" data-family="RELift" aria-selected="false">RELift</button>
         <button role="tab" data-family="RE Move" aria-selected="false">RE Move</button>
         <button role="tab" data-family="RE Weld" aria-selected="false">RE Weld</button>
         <button role="tab" data-family="RE Power" aria-selected="false">RE Power</button>
         <button role="tab" data-family="RE Used" aria-selected="false">RE Used</button>
+        </div>
         <a class="re-tabs-family__link" href="#parts">RE Parts</a>
       </div>
     </div>
@@ -444,7 +439,7 @@
             <fieldset><legend>Power</legend><div data-filter="power"></div></fieldset>
             <fieldset>
               <legend>Minimum height class</legend>
-              <select name="minh" class="re-input">
+              <select name="minh" class="re-input" aria-label="Minimum height class">
                 <option value="0">Any height</option><option value="10">10 m or more</option><option value="16">16 m or more</option><option value="20">20 m or more</option><option value="28">28 m or more</option><option value="35">35 m or more</option><option value="45">45 m or more</option>
               </select>
             </fieldset>
@@ -463,6 +458,7 @@
             </label>
           </div>
           <div class="re-grid" data-grid></div>
+          <div class="re-more" data-more hidden><p class="re-more__count"></p><button type="button" class="re-btn re-btn--line re-btn--lg">Show more machines</button></div>
         </div>
       </div>
     </div>
@@ -629,7 +625,7 @@
               <tr><th scope="row">Add-ons</th><td>Operator training, on-site technician support</td></tr>
             </tbody>
           </table>
-          <p class="re-small">Full conditions are in our <a href="terms.html">Terms of supply and hire</a>.</p>
+          <p class="re-small">Full conditions are in our <a href="terms.html">Terms and conditions</a>.</p>
         </div>
         <div class="col-lg-6">
           <p class="re-eyebrow" id="rent-faq">Questions we get asked</p>
@@ -1046,7 +1042,7 @@
         <div class="col-lg-5">
           <dl class="re-ledger re-ledger--stack">
             <div><dt>Headquarters</dt><dd class="re-dd-sm">Nerul MIDC, Navi Mumbai</dd></div>
-            <div><dt>Operations</dt><dd class="re-dd-sm">Navi Mumbai · Bangalore · Haripuram, Andhra Pradesh</dd></div>
+            <div><dt>Operations</dt><dd class="re-dd-sm">Navi Mumbai · Khalapur · Bangalore · Ahmedabad · Kolkata · Greater Noida · Indore · Haripuram, Andhra Pradesh</dd></div>
             <div><dt>Brands</dt><dd class="re-dd-sm">RE (sales, parts, distribution) · Rentease (rental)</dd></div>
           </dl>
         </div>
@@ -1089,7 +1085,7 @@
     <div class="container">
       <p class="re-eyebrow">Policies</p>
       <ul class="re-legal">
-        <li><a href="terms.html">Terms of supply and hire</a></li>
+        <li><a href="terms.html">Terms and conditions</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>
         <li><a href="cookie-policy.html">Cookie policy</a></li>
       </ul>
@@ -1151,6 +1147,7 @@
       <div class="row g-5">
         <div class="col-lg-8">
           <form class="re-form" data-re="form" novalidate>
+            <div class="re-trap" aria-hidden="true"><label>Leave this empty<input type="text" name="re_check" tabindex="-1" autocomplete="off"></label></div>
             <fieldset class="re-field">
               <legend>What do you need?</legend>
               <div class="re-seg re-seg--wrap">
@@ -1200,8 +1197,8 @@
               <div class="col-md-6"><label class="re-label" for="f-email">Email</label><input class="re-input" id="f-email" name="email" type="email" autocomplete="email"></div>
               <div class="col-12"><label class="re-label" for="f-site">Site city or location</label><input class="re-input" id="f-site" name="site" placeholder="City, area"></div>
               <div class="col-12"><label class="re-label" for="f-msg">Anything else we should know?</label><textarea class="re-input" id="f-msg" name="message" rows="4"></textarea></div>
-              <div class="col-12"><label class="re-check re-check--block"><input type="checkbox" name="whatsapp_ok" checked> You can reply on WhatsApp</label></div>
-              <div class="col-12"><button class="re-btn re-btn--amber re-btn--lg" type="submit">Send request</button></div>
+              <div class="col-12"><label class="re-check re-check--block"><input type="checkbox" name="whatsapp_ok"> You can reply on WhatsApp</label></div>
+              <div class="col-12"><p class="re-form__privacy">We use the details you enter here to answer your request, and store them in our customer system. You can ask us to correct or delete them at any time. Read our <a href="privacy.html">privacy policy</a>.</p><button class="re-btn re-btn--amber re-btn--lg" type="submit">Send request</button></div>
             </div>
             <div class="re-form__done" hidden tabindex="-1">
               <svg class="re-ico re-ico--lg" aria-hidden="true"><use href="#i-check"/></svg>
@@ -1260,7 +1257,7 @@
     <!-- machine-links:end -->
     <div class="re-footer__base">
       <p>© 2026 Rentease Limited</p>
-      <ul><li><a href="terms.html">Terms of supply and hire</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="cookie-policy.html">Cookie policy</a></li></ul>
+      <ul><li><a href="terms.html">Terms and conditions</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="cookie-policy.html">Cookie policy</a></li></ul>
     </div>
   </div>
 </footer>

@@ -81,13 +81,20 @@
   const byId = function (id) { return PRODUCTS.find(function (p) { return p.id === id; }); };
   const hLabel = function (p) { return p.hText || (p.h ? p.h + " m" : "—"); };
   const typeOf = function (p) { return TYPES[p.type] || { label: "Equipment", icon: "i-power", blurb: "" }; };
+  // Extra specifications from Odoo, without the ones the site already shows in its own words.
+  const extraKeys = function (p) { return Object.keys(p.extra || {}).filter(function (k) { return !(p.power && k === "Power"); }); };
   const productArt = function (p, fallbackIcon) {
     return p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : icon(fallbackIcon);
   };
 
   const LOCATIONS = [
     { name: "Navi Mumbai head office and depot", kind: "Head office", area: "Nerul MIDC, Navi Mumbai, Maharashtra", region: "West", services: ["Sales", "Rental", "Service", "Training", "Parts"] },
-    { name: "Bangalore depot", kind: "Depot", area: "Bangalore, Karnataka", region: "South", services: ["Rental", "Service"] },
+    { name: "Mumbai depot", kind: "Depot", area: "Khalapur, Raigad, Maharashtra", region: "West", services: ["Sales", "Rental", "Service"] },
+    { name: "Bangalore depot", kind: "Depot", area: "Dasanapura Hobli, Bangalore, Karnataka", region: "South", services: ["Sales", "Rental", "Service"] },
+    { name: "Gujarat depot", kind: "Depot", area: "Sanand, Ahmedabad, Gujarat", region: "West", services: ["Sales", "Rental", "Service"] },
+    { name: "Kolkata depot", kind: "Depot", area: "Singur, Hooghly, West Bengal", region: "East", services: ["Sales", "Rental", "Service"] },
+    { name: "Noida depot", kind: "Depot", area: "Greater Noida, Uttar Pradesh", region: "North", services: ["Sales", "Rental", "Service"] },
+    { name: "Indore depot", kind: "Depot", area: "Rau Pithampur Road, Indore, Madhya Pradesh", region: "Central", services: ["Sales", "Rental", "Service"] },
     { name: "Haripuram depot", kind: "Depot", area: "Haripuram, Andhra Pradesh", region: "South", services: ["Rental", "Service"] }
   ];
 
@@ -269,13 +276,13 @@
     const specs = [];
     if (p.h) specs.push(["Height class", hLabel(p)]);
     if (p.power) specs.push(["Power", POWER[p.power]]);
-    if (p.extra) Object.keys(p.extra).slice(0, 1).forEach(function (k) { specs.push([k, p.extra[k]]); });
+    extraKeys(p).slice(0, 1).forEach(function (k) { specs.push([k, p.extra[k]]); });
     const checked = compare.ids.indexOf(p.id) !== -1 ? " checked" : "";
     return '<article class="re-card">' +
       '<a class="re-card__art" href="#product?m=' + p.id + '" tabindex="-1" aria-hidden="true">' + productArt(p, t.icon) + '<span class="re-card__fam">' + esc(p.family) + "</span></a>" +
       '<div class="re-card__body"><p class="re-card__type">' + t.label + "</p>" +
       '<h3 class="re-card__model"><a href="#product?m=' + p.id + '">' + esc(p.name) + "</a>" + (p.suffix ? "<small>" + esc(p.suffix) + "</small>" : "") + "</h3>" +
-      '<dl class="re-card__specs">' + specs.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      '<dl class="re-card__specs">' + specs.map(function (s) { return "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl>" +
       '<div class="re-card__actions"><a class="re-btn re-btn--ink re-btn--sm" href="#contact?type=buy&amp;model=' + encodeURIComponent(p.name) + '">Get price</a>' +
       '<a class="re-link" href="#product?m=' + p.id + '">Details</a>' +
       '<label class="re-check"><input type="checkbox" data-compare="' + p.id + '"' + checked + "> Compare</label></div></div></article>";
@@ -284,13 +291,15 @@
   register("catalog", function (root) {
     const tabs = $('[data-re="catalog-family"]');
     const grid = $("[data-grid]", root);
+    const more = $("[data-more]", root);
+    const PAGE_SIZE = 24;
     const count = $(".re-catalog__count", root);
     const typeBox = $('[data-filter="type"]', root);
     const powerBox = $('[data-filter="power"]', root);
     const qInput = $('[data-filter="q"]', root);
     const minh = $('select[name="minh"]', root);
     const sort = $('select[name="sort"]', root);
-    const state = { family: "all", types: [], powers: [], q: "" };
+    const state = { family: "all", types: [], powers: [], q: "", limit: PAGE_SIZE };
 
     const buildFilters = function () {
       typeBox.innerHTML = Object.keys(TYPES).map(function (k) {
@@ -343,18 +352,32 @@
         grid.classList.remove("is-refresh"); void grid.offsetWidth; grid.classList.add("is-refresh");
         if (window.REFX) window.REFX.scan(grid);
       };
+      more.hidden = true;
       if (!list.length) {
         const e = emptyFor[state.family] || ["No machines match those filters.", "Clear a filter, or tell us the job and we'll suggest a machine.", "Ask our team"];
         paint('<div class="re-empty"><h3 class="re-h3">' + e[0] + "</h3><p>" + e[1] + '</p><div class="re-actions"><a class="re-btn re-btn--amber" href="' + waLink(e[2] + " (" + state.family + ")") + '" target="_blank" rel="noopener">' + icon("i-chat", "re-ico") + e[2] + ' on WhatsApp</a><a class="re-btn re-btn--line" href="#contact?type=buy">Use the quote form</a></div></div>');
         return;
       }
-      let html = list.map(productCard).join("");
+      // The first machines only; the button under the list shows more. New filters start again.
+      const view = [state.family, state.types, state.powers, h, q, s].join("|");
+      if (view !== state.view) { state.view = view; state.limit = PAGE_SIZE; }
+      const shown = Math.min(state.limit, list.length);
+      more.hidden = shown === list.length;
+      $(".re-more__count", more).textContent = "Showing " + shown + " of " + list.length;
+      let html = list.slice(0, shown).map(productCard).join("");
       if (state.family === "RE Move" || (state.family === "all" && state.types.indexOf("pallet") !== -1)) {
         html += '<div class="re-card re-card--info"><p class="re-eyebrow">Also in RE Move</p><h3 class="re-h3">Forklifts, stackers and duct lifts</h3><p class="re-small">Ask for current models and lead times.</p><a class="re-link" href="#contact?type=buy&amp;equip=RE Move material handling">Ask about RE Move ' + icon("i-arrow", "re-ico") + "</a></div>";
       }
       paint(html);
     };
 
+    $("button", more).addEventListener("click", function () {
+      const from = state.limit;
+      state.limit += PAGE_SIZE;
+      render();
+      const next = $$(".re-card__model a", grid)[from];
+      if (next) next.focus({ preventScroll: true });
+    });
     tabs.addEventListener("click", function (e) { const b = e.target.closest("button"); if (!b) return; state.family = b.dataset.family; render(); });
     let qTimer;
     qInput.addEventListener("input", function () {
@@ -421,11 +444,11 @@
       if (a.dataset.action === "open") {
         const ps = compare.ids.map(byId);
         const keys = {};
-        ps.forEach(function (p) { if (p.extra) Object.keys(p.extra).forEach(function (k) { keys[k] = 1; }); });
+        ps.forEach(function (p) { extraKeys(p).forEach(function (k) { keys[k] = 1; }); });
         const rows = [["Family", function (p) { return p.family; }], ["Type", function (p) { return typeOf(p).label; }], ["Height class", hLabel], ["Power", function (p) { return POWER[p.power] || "—"; }]]
           .concat(Object.keys(keys).map(function (k) { return [k, function (p) { return (p.extra && p.extra[k]) || "—"; }]; }));
         table.innerHTML = "<thead><tr><th></th>" + ps.map(function (p) { return '<th scope="col">' + esc(p.name) + (p.suffix ? " " + esc(p.suffix) : "") + "</th>"; }).join("") + "</tr></thead><tbody>" +
-          rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th>" + ps.map(function (p) { return "<td>" + esc(r[1](p)) + "</td>"; }).join("") + "</tr>"; }).join("") +
+          rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th>" + ps.map(function (p) { return "<td>" + esc(r[1](p)) + "</td>"; }).join("") + "</tr>"; }).join("") +
           '<tr><th scope="row"></th>' + ps.map(function (p) { return '<td><a class="re-btn re-btn--ink re-btn--sm" href="#contact?type=buy&amp;model=' + encodeURIComponent(p.name) + '">Get price</a></td>'; }).join("") + "</tr></tbody>";
         dlg.showModal();
       }
@@ -457,7 +480,7 @@
       const rows = [["Model", p.name + (p.suffix ? " (" + p.suffix + ")" : "")], ["Family", p.family], ["Type", t.label]];
       if (p.h) rows.push(["Height class", hLabel(p)]);
       if (p.power) rows.push(["Power", POWER[p.power]]);
-      if (p.extra) Object.keys(p.extra).forEach(function (k) { rows.push([k, p.extra[k]]); });
+      extraKeys(p).forEach(function (k) { rows.push([k, p.extra[k]]); });
       const key = [["Height class", hLabel(p)], ["Power", POWER[p.power] || "—"], ["Family", p.family]];
       const related = PRODUCTS.filter(function (x) { return x.type === p.type && x.id !== p.id; }).slice(0, 3);
       root.innerHTML =
@@ -477,7 +500,7 @@
         '<button role="tab" id="pt-doc" aria-controls="pp-doc" aria-selected="false" tabindex="-1">Documents</button>' +
         '<button role="tab" id="pt-sup" aria-controls="pp-sup" aria-selected="false" tabindex="-1">Support</button></div>' +
         '<div class="re-tabs__panel" role="tabpanel" id="pp-spec" aria-labelledby="pt-spec"><table class="re-spec"><tbody>' +
-        rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("") +
+        rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("") +
         '</tbody></table><p class="re-small">Need outreach, load chart or dimensions? <a href="#contact?type=buy&amp;model=' + encodeURIComponent(p.name) + '&amp;msg=' + encodeURIComponent("Please send the full spec sheet") + '">Request the full spec sheet</a>.</p></div>' +
         '<div class="re-tabs__panel" role="tabpanel" id="pp-doc" aria-labelledby="pt-doc" hidden><ul class="re-ticks"><li>Spec sheet and load chart</li><li>Operator manual</li><li>Service schedule</li></ul>' +
         '<a class="re-btn re-btn--ink" href="#contact?type=buy&amp;model=' + encodeURIComponent(p.name) + '&amp;msg=' + encodeURIComponent("Please send the documents") + '">Send me the documents</a></div>' +
@@ -545,7 +568,7 @@
   function quoteFields(form) {
     const fields = [];
     $$("input,select,textarea", form).forEach(function (el) {
-      if (el.disabled || !el.name || (el.type === "radio" && !el.checked)) return;
+      if (el.disabled || !el.name || el.name === "re_check" || (el.type === "radio" && !el.checked)) return;
       const label = el.type === "radio" && el.id ? form.querySelector('label[for="' + el.id + '"]') : null;
       const value = el.type === "checkbox" ? (el.checked ? "Yes" : "No") : label ? label.textContent.trim() : el.value.trim();
       if (value) fields.push([QUOTE_LABELS[el.name] || el.name, value]);
@@ -553,7 +576,11 @@
     return fields;
   }
 
+  // Hidden field that people never see: only automated spam fills it in.
+  function looksLikeSpam(form) { const trap = $('[name="re_check"]', form); return !!(trap && trap.value); }
+
   function sendQuote(form) {
+    if (looksLikeSpam(form)) return Promise.resolve();
     const fields = quoteFields(form);
     const get = function (label) { const f = fields.find(function (x) { return x[0] === label; }); return f ? f[1] : ""; };
     const subject = "Website request: " + (get("Request type") || "quote") + (get("Model") || get("Equipment") ? " – " + (get("Model") || get("Equipment")) : "") + " – " + (get("Company") || get("Name"));
@@ -570,6 +597,7 @@
     const input = $('input[type="email"]', form), button = $('button[type="submit"]', form), msg = $(".re-newsletter__msg", form);
     form.addEventListener("submit", function () {
       const email = input.value.trim();
+      if (looksLikeSpam(form)) { form.reset(); return; }
       button.disabled = true;
       sendToOdoo({ name: "Newsletter sign-up – " + email, email_from: email, description: "Signed up for the newsletter on the website's News page." })
         .then(function () { form.reset(); msg.textContent = "Thanks, you're signed up."; })

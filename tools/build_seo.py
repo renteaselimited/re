@@ -15,7 +15,7 @@ Run it after editing the config, the header or footer in about.html, or those se
 index.html. The Odoo sync runs it too, so a machine published in Odoo gets a page and an
 unpublished one loses it. Spare parts (RE Parts) are for logged-in customers and never included.
 
-Product "extra" values are not shown: the sync currently stores Odoo's internal numbers there.
+Product "extra" values are not shown on these pages; the product view in index.html lists them.
 Only the Python standard library is used.
 """
 from __future__ import annotations
@@ -109,9 +109,12 @@ def load_products():
             title = f"{model} {what}"
         if used:
             title = f"Used {title}"
-        slug = slugify(title)
+        # The address only has the height when the Odoo name has it, so filling in a height in Odoo never moves a page.
+        height = f"{p['h']} m " if p.get("h") and not re.search(rf"\b0*{re.escape(str(p['h']))}\s*m\b", full, re.I) else ""
+        address = title.replace(f" {height}", " ", 1) if height else title
+        slug = slugify(address)
         if slug in seen:  # two listings with the same facts: keep both, told apart by Odoo's own id
-            slug = slugify(f"{title} {p['odooUrl'].rsplit('-', 1)[-1]}")
+            slug = slugify(f"{address} {p['odooUrl'].rsplit('-', 1)[-1]}")
         seen.add(slug)
         products.append({**p, "key": key, "kind": boom_kind(full) if key == "boom" else None, "model": model,
                          "used": used, "title": title, "what": what, "typeName": type_name(key, full),

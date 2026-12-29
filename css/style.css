@@ -22,7 +22,7 @@
   --re-line:rgba(74,73,73,.18);
   --re-line-strong:rgba(74,73,73,.9);
   --re-ok:#1F7A4A;
-  --re-wa:#1E9E55;
+  --re-wa:#187A42;
   --re-danger:#A8321E;
 
   --re-f-display:"Archivo Narrow","Arial Narrow","Roboto Condensed",sans-serif;
@@ -246,7 +246,7 @@ main:focus{outline:none}
 .re-ruler__readout strong{font-family:var(--re-f-display);font-size:1.5rem;line-height:1}
 .re-ruler__readout span{font-size:.85rem;color:rgba(255,255,255,.7)}
 .re-ruler__readout a{grid-row:span 2;color:var(--re-accent-soft);font-weight:600;text-decoration:none;border-bottom:1.5px solid}
-@media(max-width:991px){.re-ruler{min-height:520px}}
+@media(max-width:991px){.re-ruler{min-height:580px}}
 
 /* ---------- routes ---------- */
 .re-routes{border-bottom:1px solid var(--re-line)}
@@ -512,7 +512,7 @@ textarea.re-input{resize:vertical;min-height:110px}
 .re-contact{list-style:none;display:grid;gap:1.25rem}
 .re-contact li{display:grid;grid-template-columns:24px 1fr;gap:.85rem;align-items:start}
 .re-contact .re-ico{width:22px;height:22px;color:var(--re-accent-soft);margin-top:.2rem}
-.re-contact span{display:block;font-family:var(--re-f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.re-contact span{display:block;font-family:var(--re-f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .re-contact a{color:var(--re-paper);font-weight:600;font-size:1.05rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
 .re-contact a span{display:inline;font:inherit;letter-spacing:0;text-transform:none;color:inherit}
 .re-contact a:hover{color:var(--re-accent-soft);border-color:var(--re-accent-soft)}
@@ -765,3 +765,14 @@ html,body{overflow-x:clip}
 .re-account__form fieldset .re-check{margin-bottom:.75rem}
 .re-account__form .re-input+.re-small{display:block;margin-top:.3rem}
 @media(min-width:992px){.re-account{align-items:start}}
+
+/* ---------- Form notes, spam trap, catalogue paging ---------- */
+.re-form__privacy{font-size:.85rem;color:var(--re-steel);margin:0 0 1rem}
+.re-newsletter .re-form__privacy{color:rgba(255,255,255,.85);margin:.75rem 0 0;flex-basis:100%}
+.re-newsletter .re-form__privacy a{color:inherit}
+.re-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.re-more{text-align:center;padding:2rem 0 0}
+.re-more[hidden]{display:none}
+.re-more__count{font-size:.9rem;color:var(--re-steel);margin:0 0 .75rem}
+.re-ruler__mark{min-height:24px}
+.re-tabs-family__list{display:contents}
