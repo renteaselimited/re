@@ -368,9 +368,9 @@ main:focus{outline:none}
 .re-catalog__count{font-family:var(--re-f-mono);font-size:.8rem;color:var(--re-steel);margin:0}
 .re-sort{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--re-steel)}
 .re-sort .re-input{width:auto;min-width:210px;padding:.45rem 2.2rem .45rem .6rem}
-.re-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--re-line);border-left:1px solid var(--re-line)}
-@media(max-width:1199px){.re-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:575px){.re-grid{grid-template-columns:1fr}}
+.re-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--re-line);border-left:1px solid var(--re-line)}
+@media(max-width:1199px){.re-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575px){.re-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:991px){.re-filters{position:static;display:grid;grid-template-columns:1fr 1fr;gap:1rem}}
 
 .re-card{display:flex;flex-direction:column;border-right:1px solid var(--re-line);border-bottom:1px solid var(--re-line);background:transparent;transition:background .15s}
@@ -381,7 +381,7 @@ main:focus{outline:none}
 .re-card__fam{position:absolute;top:1.25rem;left:1.25rem;font-family:var(--re-f-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;background:var(--re-ink);color:var(--re-paper);padding:.2rem .45rem}
 .re-card__body{display:flex;flex-direction:column;flex:1;padding:.5rem 1.25rem 1.25rem}
 .re-card__type{font-size:.82rem;color:var(--re-steel);margin:0 0 .15rem}
-.re-card__model{font-family:var(--re-f-mono);font-weight:500;font-size:1.25rem;margin:0 0 .75rem;letter-spacing:-.01em}
+.re-card__model{font-family:var(--re-f-mono);font-weight:500;font-size:1.25rem;margin:0 0 .75rem;letter-spacing:-.01em;overflow-wrap:anywhere}
 .re-card__model a{text-decoration:none}
 .re-card__model a:hover{text-decoration:underline;text-decoration-color:var(--re-accent);text-decoration-thickness:2px}
 .re-card__model small{font-family:var(--re-f-body);font-size:.78rem;color:var(--re-steel);font-weight:500;margin-left:.35rem}
