@@ -172,36 +172,33 @@
   transform: scale(1.1) rotate(5deg);
 }
 
-.re-timeline-item {
-  position: relative;
-  padding-left: 2rem;
-}
-
-.re-timeline-item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--re-line);
-}
-
-.re-timeline-item::after {
-  content: '';
-  position: absolute;
-  left: -5px;
-  top: 8px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--re-accent);
-  border: 3px solid var(--re-paper);
-  transition: transform 0.3s ease;
-}
-
-.re-timeline-item:hover::after {
-  transform: scale(1.3);
+/* The Journey: milestones on a red line that draws itself down as the panel appears */
+.re-journey { --node: 52px; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.re-journey__item { position: relative; display: grid; grid-template-columns: var(--node) 5.25rem minmax(0, 1fr); column-gap: 1.1rem; align-items: start; padding-bottom: 2rem; }
+.re-journey__item:last-child { padding-bottom: 0; }
+.re-journey__item:not(:last-child)::before { content: ''; position: absolute; left: calc(var(--node) / 2 - 1px); top: var(--node); bottom: 0; width: 2px; background: var(--re-accent); transform-origin: top; }
+.re-journey__node { width: var(--node); height: var(--node); border: 2px solid var(--re-accent); border-radius: 50%; display: grid; place-items: center; background: var(--re-ink-deep); color: #fff; transition: background-color .3s ease; }
+.re-journey__node svg { width: 30px; height: 30px; }
+.re-journey__item:hover .re-journey__node, .re-journey__item--now .re-journey__node { background: var(--re-accent); }
+.re-journey time { font-family: var(--re-f-display); font-size: 2.25rem; font-weight: 700; line-height: var(--node); color: var(--re-accent-soft); }
+.re-journey__text { padding-top: .7rem; }
+.re-journey strong { display: block; margin-bottom: .3rem; font-family: var(--re-f-display); font-size: 1.4rem; line-height: 1.2; color: #fff; }
+.re-journey p { margin: 0; color: rgba(255, 255, 255, .82); }
+.re-journey__nb { white-space: nowrap; }
+.re-journey__item--now time { color: #fff; }
+.re-journey__item--now .re-journey__text { padding: 1rem 1.15rem 1.1rem; background: var(--re-accent); }
+.re-journey__item--now p { color: #fff; }
+.re-motion .re-journey__item > * { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease, background-color .3s ease; transition-delay: calc(var(--i) * .22s + .2s), calc(var(--i) * .22s + .2s), 0s; }
+.re-motion .re-journey__item::before { transform: scaleY(0); transition: transform .35s ease calc(var(--i) * .22s + .4s); }
+.re-motion .is-in .re-journey__item > * { opacity: 1; transform: none; }
+.re-motion .is-in .re-journey__item::before { transform: none; }
+@media (max-width: 575px) {
+  .re-journey { --node: 46px; }
+  .re-journey__item { grid-template-columns: var(--node) minmax(0, 1fr); }
+  .re-journey__node { grid-row: 1 / span 2; }
+  .re-journey time { font-size: 2rem; }
+  .re-journey__text { grid-column: 2; padding-top: 0; }
+  .re-journey__item--now .re-journey__text { margin-top: .35rem; }
 }
 
 .re-team-card {
@@ -272,6 +269,9 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-lift-sm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V3h14v4M4 7h16M6 7l12 5.5L6 18M18 7 6 12.5 18 18M4 18h16"/><circle cx="7.5" cy="20.2" r="1.3"/><circle cx="16.5" cy="20.2" r="1.3"/></g></symbol>
+    <symbol id="i-boom-sm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-3.5h9V18zM7.5 14.5 5 8.5 17 5.5M17 3.5h4.5v4H17z"/><circle cx="5" cy="20" r="1.4"/><circle cx="10" cy="20" r="1.4"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4 5.6 4 9s-1 6.4-4 9c-3-2.6-4-5.6-4-9s1-6.4 4-9z"/></g></symbol>
     <symbol id="i-person" viewBox="0 0 100 100"><path fill="currentColor" d="M50 14a21 21 0 0 1 21 21v4a21 21 0 0 1-42 0v-4a21 21 0 0 1 21-21zM10 100c0-22 16-33 40-33s40 11 40 33z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
   </defs>
@@ -444,26 +444,31 @@
       <div class="col-lg-6 re-animate-fade-right">
         <div class="re-panel re-dark">
           <p class="re-eyebrow">The Journey</p>
-          <ol class="re-timeline">
-            <li class="re-timeline-item">
+          <ol class="re-journey">
+            <li class="re-journey__item" style="--i:0">
+              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
               <time>2017</time>
-              <div><strong>Founded in Mumbai</strong><p>RentEase International set up to rent aerial work platforms.</p></div>
+              <div class="re-journey__text"><strong>Founded in Mumbai</strong><p>RentEase International set up to rent aerial work platforms.</p></div>
             </li>
-            <li class="re-timeline-item">
+            <li class="re-journey__item" style="--i:1">
+              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-lift-sm"/></svg></span>
               <time>2018</time>
-              <div><strong>Fleet growth</strong><p>52 new Haulotte platforms delivered and 48 more ordered.</p></div>
+              <div class="re-journey__text"><strong>Fleet growth</strong><p>52 new Haulotte platforms delivered and 48 more ordered.</p></div>
             </li>
-            <li class="re-timeline-item">
+            <li class="re-journey__item" style="--i:2">
+              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-boom-sm"/></svg></span>
               <time>2020</time>
-              <div><strong>Niftylift distribution</strong><p>Appointed Niftylift's partner and distributor in India.</p></div>
+              <div class="re-journey__text"><strong>Niftylift distribution</strong><p>Appointed Niftylift's partner and distributor in India.</p></div>
             </li>
-            <li class="re-timeline-item">
+            <li class="re-journey__item" style="--i:3">
+              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
               <time>2022</time>
-              <div><strong>International expansion</strong><p>Operations expanded to Dubai, USA, Sri Lanka and Bangladesh.</p></div>
+              <div class="re-journey__text"><strong>International expansion</strong><p>Operations expanded to Dubai, USA, Sri Lanka and Bangladesh.</p></div>
             </li>
-            <li class="re-timeline-item">
+            <li class="re-journey__item re-journey__item--now" style="--i:4">
+              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
               <time>2026</time>
-              <div><strong>RE brand launched</strong><p>RE-Lift, RE-Move and RE-Weld unveiled at bauma CONEXPO INDIA.</p></div>
+              <div class="re-journey__text"><strong>RE brand launched</strong><p>RE-Lift, RE-Move and <span class="re-journey__nb">RE-Weld</span> unveiled at bauma CONEXPO INDIA.</p></div>
             </li>
           </ol>
         </div>
