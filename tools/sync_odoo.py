@@ -812,6 +812,9 @@ def main():
         elif url not in configured_names:
             families.append({"name": family_label(url, meta, discovered, configured_names),
                              "url": url, "auto": True})
+    # Families for logged-in customers only (spare parts) must never reach the public website files.
+    login_only = set(config["login_only_families"])
+    families = [f for f in families if f["name"] not in login_only]
     # Children first, roots last: a machine listed in both keeps its specific category.
     auto_rent.sort(key=lambda c: -len(c["ancestors"]))
     rent_categories += auto_rent
@@ -881,7 +884,8 @@ def main():
             return []
         return keep_if_public(fetcher, current, previous, config["parallel_requests"])
 
-    before, before_rentals = previous_records(PRODUCTS_FILE), previous_records(RENTALS_FILE)
+    before = [p for p in previous_records(PRODUCTS_FILE) if p["family"] not in login_only]
+    before_rentals = previous_records(RENTALS_FILE)
     kept_products = missing_records(products, before, products_unread)
     kept_rentals = missing_records(rentals, before_rentals, rentals_unread)
     products = unique_ids(products + kept_products)

@@ -82,6 +82,9 @@
       "url": "/shop/category/re-used-spider-lift-65"
     }
   ],
+  "login_only_families": [
+    "RE Parts"
+  ],
   "blog_feed": "/blog/resources-32/feed",
   "news_limit": 6,
   "max_pages_per_family": 200,
