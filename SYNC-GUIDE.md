@@ -24,7 +24,7 @@ Quote and parts forms ──► Odoo website form ──► new lead in CRM
 | Home page news | The blog's public feed (`/blog/resources-32/feed`), newest 3 posts |
 | Careers: open positions, openings, Apply links | Jobs published in Odoo Recruitment (`/jobs`). Apply opens Odoo's own application form, which takes the resume. |
 
-These stay in the website files, because Odoo has no public page for them: contact numbers (in `js/main.js`, `CONFIG`), depots, the RE Parts catalogue and the static page text.
+These stay in the website files, because Odoo has no public page for them: contact numbers (in `js/main.js`, `CONFIG`), depots and the static page text.
 
 ## Setup
 
@@ -105,7 +105,7 @@ sitemap), so a category you add or publish in Odoo is picked up on the next
 sync without editing `sync-config.json`:
 
 - A discovered category is grouped under its nearest configured family
-  (e.g. a new `RE Parts` sub-category still shows as family "RE Parts"), so
+  (e.g. a new `RE Used` sub-category still shows as family "RE Used"), so
   the Buy tabs don't multiply.
 - Anything in the Rentease subtree joins the rental fleet. Its tab key is
   derived from the slug; for a proper tab label/icon, add an entry to
@@ -189,4 +189,4 @@ each machine type page. `tools/build_seo.py` turns it into pages, `sitemap.xml` 
 - **When the site moves to its own domain,** change `base_url` in `tools/seo-config.json` and run the script.
 - **Google Search Console:** put the code from its "HTML tag" option in `google_site_verification`, run the
   script and publish. Then submit `sitemap.xml` in Search Console.
-- **Spare parts** are for logged-in customers, so they never get a page or a sitemap entry.
+- **Spare parts** are for logged-in customers, so they never get a page or a sitemap entry. The sync skips every family listed under `login_only_families` in `tools/sync-config.json`.
