@@ -172,34 +172,43 @@
   transform: scale(1.1) rotate(5deg);
 }
 
-/* The Journey: milestones on a red line that draws itself down as the panel appears */
-.re-journey { --node: 52px; list-style: none; margin: 1.5rem 0 0; padding: 0; }
-.re-journey__item { position: relative; display: grid; grid-template-columns: var(--node) 5.25rem minmax(0, 1fr); column-gap: 1.1rem; align-items: start; padding-bottom: 2rem; }
-.re-journey__item:last-child { padding-bottom: 0; }
-.re-journey__item:not(:last-child)::before { content: ''; position: absolute; left: calc(var(--node) / 2 - 1px); top: var(--node); bottom: 0; width: 2px; background: var(--re-accent); transform-origin: top; }
-.re-journey__node { width: var(--node); height: var(--node); border: 2px solid var(--re-accent); border-radius: 50%; display: grid; place-items: center; background: var(--re-ink-deep); color: #fff; transition: background-color .3s ease; }
-.re-journey__node svg { width: 30px; height: 30px; }
-.re-journey__item:hover .re-journey__node, .re-journey__item--now .re-journey__node { background: var(--re-accent); }
-.re-journey time { font-family: var(--re-f-display); font-size: 2.25rem; font-weight: 700; line-height: var(--node); color: var(--re-accent-soft); }
-.re-journey__text { padding-top: .7rem; }
-.re-journey strong { display: block; margin-bottom: .3rem; font-family: var(--re-f-display); font-size: 1.4rem; line-height: 1.2; color: #fff; }
-.re-journey p { margin: 0; color: rgba(255, 255, 255, .82); }
-.re-journey__nb { white-space: nowrap; }
-.re-journey__item--now time { color: #fff; }
-.re-journey__item--now .re-journey__text { padding: 1rem 1.15rem 1.1rem; background: var(--re-accent); }
-.re-journey__item--now p { color: #fff; }
-.re-motion .re-journey__item > * { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease, background-color .3s ease; transition-delay: calc(var(--i) * .22s + .2s), calc(var(--i) * .22s + .2s), 0s; }
-.re-motion .re-journey__item::before { transform: scaleY(0); transition: transform .35s ease calc(var(--i) * .22s + .4s); }
-.re-motion .is-in .re-journey__item > * { opacity: 1; transform: none; }
-.re-motion .is-in .re-journey__item::before { transform: none; }
-@media (max-width: 575px) {
-  .re-journey { --node: 46px; }
-  .re-journey__item { grid-template-columns: var(--node) minmax(0, 1fr); }
-  .re-journey__node { grid-row: 1 / span 2; }
-  .re-journey time { font-size: 2rem; }
-  .re-journey__text { grid-column: 2; padding-top: 0; }
-  .re-journey__item--now .re-journey__text { margin-top: .35rem; }
+/* The Journey: a staircase, one landing per milestone, climbed by the figure the script below draws */
+.re-climb { position: relative; margin: 3rem 0 0; padding: 2rem 2rem 0; overflow: hidden; }
+.re-climb__head { position: absolute; z-index: 1; top: 2rem; left: 2rem; }
+.re-climb__head .re-h2 { margin: 0 0 1rem; }
+.re-climb__btn { min-height: 40px; padding: .4rem 1rem; border: 1px solid rgba(255, 255, 255, .5); border-radius: var(--re-radius); background: transparent; color: #fff; font: 500 .9rem var(--re-f-body); cursor: pointer; }
+.re-climb__btn:hover { background: #fff; color: var(--re-ink); }
+.re-climb__stage { --base: 268px; --rise: 68px; --tread: 24px; --man: 150px; position: relative; }
+.re-climb__steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: calc(var(--base) + 4 * var(--rise) + var(--man)); list-style: none; margin: 0; padding: 0; }
+.re-climb__steps li { display: contents; }
+.re-climb__block { --h: calc(var(--base) + var(--i) * var(--rise)); position: relative; grid-row: 1; grid-column: calc(var(--i) + 1); align-self: end; height: var(--h); padding: 1rem 1.15rem 0; border-top: 4px solid var(--re-accent); background: var(--re-ink-deep); transition: background-color .5s ease; }
+/* three small stairs up to the next landing: a red copy, then a dark copy 4px lower */
+.re-climb__block:not(.re-climb__block--top)::before, .re-climb__block:not(.re-climb__block--top)::after { content: ''; position: absolute; right: 0; bottom: 100%; width: calc(3 * var(--tread)); height: calc(var(--rise) * .75); margin-bottom: 4px; background: var(--re-accent); clip-path: polygon(0 66.67%, 33.33% 66.67%, 33.33% 33.33%, 66.67% 33.33%, 66.67% 0, 100% 0, 100% 100%, 0 100%); }
+.re-climb__block:not(.re-climb__block--top)::before { clip-path: polygon(0 66.67%, 33.33% 66.67%, 33.33% 33.33%, 66.67% 33.33%, 66.67% 0, 99% 0, 99% 85%, 1% 85%); }
+.re-climb__block:not(.re-climb__block--top)::after { margin-bottom: -1px; background: var(--re-ink-deep); }
+.re-climb time { display: block; font-family: var(--re-f-display); font-size: 2.5rem; font-weight: 700; line-height: 1.1; color: var(--re-accent-soft); transform-origin: left center; transition: color .4s ease, transform .4s cubic-bezier(.2, 1.8, .4, 1); }
+.re-climb__text { position: relative; grid-row: 1; grid-column: calc(var(--i) + 1); align-self: end; height: calc(var(--base) + var(--i) * var(--rise) - 4.6rem); padding: 0 1.15rem; }
+.re-climb__text strong { display: block; margin-bottom: .35rem; font-family: var(--re-f-display); font-size: 1.35rem; line-height: 1.2; color: #fff; }
+.re-climb__text p { margin: 0; color: rgba(255, 255, 255, .85); }
+.re-climb__block--top { background: var(--re-accent); }
+.re-climb__block--top time, .re-climb__block--top + .re-climb__text p { color: #fff; }
+/* while the figure is on its way, landings it has not reached yet stay quiet */
+.is-climbing li:not(.is-on) .re-climb__block { background: var(--re-ink-deep); }
+.is-climbing li:not(.is-on) time { color: rgba(255, 255, 255, .6); transform: scale(.85); }
+.re-climb__man { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.re-nb { white-space: nowrap; }
+@media (min-width: 992px) and (max-width: 1199px) { .re-climb__stage { --base: 318px; --rise: 60px; --tread: 20px; } }
+@media (max-width: 991px) {
+  .re-climb { padding: 1.5rem 1.25rem; }
+  .re-climb__head { position: static; }
+  .re-climb__stage { --base: 48px; --rise: 40px; --tread: 14px; --man: 100px; }
+  .re-climb__steps { grid-template-rows: calc(var(--base) + 4 * var(--rise) + var(--man)); }
+  .re-climb__block { padding: .55rem 0 0; text-align: center; }
+  .re-climb time { font-size: 1.35rem; transform-origin: center; }
+  .re-climb__text { grid-row: calc(var(--i) + 2); grid-column: 1 / -1; height: auto; padding: 1.1rem 0 0 4.25rem; }
+  .re-climb__text::before { content: attr(data-year); position: absolute; left: 0; top: 1rem; font-family: var(--re-f-display); font-size: 1.6rem; font-weight: 700; line-height: 1.2; color: var(--re-accent-soft); }
 }
+@media (max-width: 575px) { .re-climb__stage { --base: 40px; --rise: 26px; --tread: 9px; --man: 70px; } .re-climb time { font-size: 1.1rem; } }
 
 .re-team-card {
   transition: transform 0.3s ease;
@@ -269,9 +278,6 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
-    <symbol id="i-lift-sm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V3h14v4M4 7h16M6 7l12 5.5L6 18M18 7 6 12.5 18 18M4 18h16"/><circle cx="7.5" cy="20.2" r="1.3"/><circle cx="16.5" cy="20.2" r="1.3"/></g></symbol>
-    <symbol id="i-boom-sm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-3.5h9V18zM7.5 14.5 5 8.5 17 5.5M17 3.5h4.5v4H17z"/><circle cx="5" cy="20" r="1.4"/><circle cx="10" cy="20" r="1.4"/></g></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4 5.6 4 9s-1 6.4-4 9c-3-2.6-4-5.6-4-9s1-6.4 4-9z"/></g></symbol>
     <symbol id="i-person" viewBox="0 0 100 100"><path fill="currentColor" d="M50 14a21 21 0 0 1 21 21v4a21 21 0 0 1-42 0v-4a21 21 0 0 1 21-21zM10 100c0-22 16-33 40-33s40 11 40 33z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
   </defs>
@@ -438,40 +444,41 @@
     <div class="row g-5">
       <div class="col-lg-6 re-animate-fade-left">
         <p class="re-lead">We started in 2017 renting aerial work platforms in India, at a time when few companies were investing in new access equipment. Nearly a decade of rental work taught us what operators and owners need from a machine.</p>
+      </div>
+      <div class="col-lg-6 re-animate-fade-right">
         <p>RE is where we put that learning into equipment of our own. Every design decision comes from real job sites, real challenges, and real feedback from the people who use our machines every day.</p>
         <p>Today, Rentease Limited brings together operations in India, Dubai, the USA, Sri Lanka and Bangladesh. We don't just rent equipment—we build it, service it, and support it through its entire lifecycle.</p>
       </div>
-      <div class="col-lg-6 re-animate-fade-right">
-        <div class="re-panel re-dark">
-          <p class="re-eyebrow">The Journey</p>
-          <ol class="re-journey">
-            <li class="re-journey__item" style="--i:0">
-              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
-              <time>2017</time>
-              <div class="re-journey__text"><strong>Founded in Mumbai</strong><p>RentEase International set up to rent aerial work platforms.</p></div>
-            </li>
-            <li class="re-journey__item" style="--i:1">
-              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-lift-sm"/></svg></span>
-              <time>2018</time>
-              <div class="re-journey__text"><strong>Fleet growth</strong><p>52 new Haulotte platforms delivered and 48 more ordered.</p></div>
-            </li>
-            <li class="re-journey__item" style="--i:2">
-              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-boom-sm"/></svg></span>
-              <time>2020</time>
-              <div class="re-journey__text"><strong>Niftylift distribution</strong><p>Appointed Niftylift's partner and distributor in India.</p></div>
-            </li>
-            <li class="re-journey__item" style="--i:3">
-              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
-              <time>2022</time>
-              <div class="re-journey__text"><strong>International expansion</strong><p>Operations expanded to Dubai, USA, Sri Lanka and Bangladesh.</p></div>
-            </li>
-            <li class="re-journey__item re-journey__item--now" style="--i:4">
-              <span class="re-journey__node" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
-              <time>2026</time>
-              <div class="re-journey__text"><strong>RE brand launched</strong><p>RE-Lift, RE-Move and <span class="re-journey__nb">RE-Weld</span> unveiled at bauma CONEXPO INDIA.</p></div>
-            </li>
-          </ol>
-        </div>
+    </div>
+    <div class="re-panel re-dark re-climb" id="journey">
+      <div class="re-climb__head">
+        <p class="re-eyebrow">The Journey</p>
+        <h3 class="re-h2">From 2017 to today</h3>
+        <button class="re-climb__btn" type="button" hidden>Pause</button>
+      </div>
+      <div class="re-climb__stage">
+        <ol class="re-climb__steps">
+          <li style="--i:0">
+            <div class="re-climb__block"><time>2017</time></div>
+            <div class="re-climb__text" data-year="2017"><strong>Founded in Mumbai</strong><p>RentEase International set up to rent aerial work platforms.</p></div>
+          </li>
+          <li style="--i:1">
+            <div class="re-climb__block"><time>2018</time></div>
+            <div class="re-climb__text" data-year="2018"><strong>Fleet growth</strong><p>52 new Haulotte platforms delivered and 48 more ordered.</p></div>
+          </li>
+          <li style="--i:2">
+            <div class="re-climb__block"><time>2020</time></div>
+            <div class="re-climb__text" data-year="2020"><strong>Niftylift distribution</strong><p>Appointed Niftylift's partner and distributor in India.</p></div>
+          </li>
+          <li style="--i:3">
+            <div class="re-climb__block"><time>2022</time></div>
+            <div class="re-climb__text" data-year="2022"><strong>International expansion</strong><p>Operations expanded to Dubai, USA, Sri Lanka and Bangladesh.</p></div>
+          </li>
+          <li style="--i:4">
+            <div class="re-climb__block re-climb__block--top"><time>2026</time></div>
+            <div class="re-climb__text" data-year="2026"><strong>RE brand launched</strong><p>RE-Lift, RE-Move and <span class="re-nb">RE-Weld</span> unveiled at bauma CONEXPO INDIA.</p></div>
+          </li>
+        </ol>
       </div>
     </div>
   </div>
@@ -692,6 +699,7 @@
 <a class="re-wa" data-cfg="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg class="re-ico" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
 
 <script src="js/fx.js"></script>
+<script src="js/journey.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
