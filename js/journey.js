@@ -47,11 +47,13 @@
     '<g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">' +
       // 2017 Mumbai: the Gateway of India
       '<g data-p="m0"><path data-p="gate" pathLength="1" stroke-dasharray="1" d="M-48 0V-46H-26V-58H26V-46H48V0M-48-38H-26M26-38H48M-26 0V-58M26 0V-58M-15 0V-26A15 17 0 0 1 15-26V0M-42 0V-18A5 6 0 0 1-32-18V0M32 0V-18A5 6 0 0 1 42-18V0M-26-50H26M-26-58V-74M-18-58V-74M18-58V-74M26-58V-74M-29-74H-15M15-74H29M-26-74Q-22-84-18-74M18-74Q22-84 26-74M-14-58Q0-78 14-58"/></g>' +
-      // 2018 fleet growth: scissor lifts, 2020 Niftylift: a boom
-      '<g data-p="m1"><g><path data-p="s1"/><path data-p="t1" stroke="' + RED + '" stroke-width="3"/></g><g transform="translate(48 0) scale(.8)"><path data-p="s2"/><path data-p="t2" stroke="' + RED + '" stroke-width="3"/></g></g>' +
+      // 2018 fleet growth: a scissor lift and a truck-mounted lift, 2020 Niftylift: a boom
+      '<g data-p="m1"><path data-p="stack1"/><path data-p="deck1" stroke="' + RED + '" stroke-width="3"/></g>' +
+      '<g data-p="truck"><path d="M-50-13H18V-21H-50zM18-13V-37H33L44-25V-13zM24-31H31L37-25H24zM-43-21v-7h16v7M-36-11.5a5.5 5.5 0 1 0 .1 0M32-11.5a5.5 5.5 0 1 0 .1 0" fill="#4A4949"/><path data-p="truckBoom" stroke-width="4"/><path data-p="truckCage" stroke="' + RED + '" stroke-width="3"/></g>' +
       '<g data-p="m2"><path data-p="base"/><path data-p="boom" stroke-width="4"/><path data-p="cage" stroke="' + RED + '" stroke-width="3"/></g>' +
-      // 2022: a signpost to the four countries
-      '<g data-p="m3"><path d="M0 0V-104M-9 0H9" stroke-width="3"/>' + plank(-100, "DUBAI", 1) + plank(-80, "USA", -1) + plank(-60, "SRI LANKA", 1) + plank(-40, "BANGLADESH", -1) + "</g>" +
+      // 2022: a signpost to the four countries, and a spider lift
+      '<g data-p="m3"><path d="M0 0V-117M-9 0H9" stroke-width="3"/>' + plank(-113, "DUBAI", 1) + plank(-95, "USA", -1) + plank(-77, "SRI LANKA", 1) + plank(-59, "BANGLADESH", -1) + "</g>" +
+      '<g data-p="spider"><path data-p="legs"/><path d="M-14-11H14V-22H-14zM-11-9H11a3.8 3.8 0 0 1 0 7.6H-11a3.8 3.8 0 0 1 0-7.6" fill="#4A4949"/><path data-p="spiderBoom" stroke-width="3.6"/><path data-p="spiderCage" stroke="' + RED + '" stroke-width="3"/></g>' +
       '<g data-p="lift"><path data-p="stack" stroke="#DAD7D2"/><path data-p="deck" stroke="' + RED + '" stroke-width="4"/><path data-p="rail" stroke="' + RED + '" stroke-width="2.4"/></g>' +
     "</g>" +
     '<g data-p="flag"><path d="M0 0V-100" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g data-p="cloth"><path d="M1-99h44l-9 13 9 13H1z" fill="' + RED + '"/><text x="7" y="-80" fill="#fff" font-family="Archivo Narrow,Arial Narrow,sans-serif" font-weight="700" font-size="18">RE</text></g></g>' +
@@ -72,7 +74,7 @@
   const move = (name, x, y, s) => part[name].setAttribute("transform", at(x, y, s));
 
   const THIGH = 25, SHIN = 25, UPPER = 15, FORE = 14, DECK = 17;
-  let scale, walk, exit, times, total, lift, jib, signWidth;
+  let scale, walk, exit, times, total, lift, jib;
 
   // Turn the staircase as laid out now into footfalls and a timetable.
   function measure() {
@@ -98,13 +100,22 @@
       stroll(walk, r.l + (i ? tread * 0.6 : r.w * 0.1), r.r - gap - stride * 0.45, r.y);
       if (i < 3) for (let k = 0; k < 3; k++) walk.push({ x: r.r - (2.5 - k) * tread, y: r.y - ((k + 1) * rise) / 4 });
       const narrow = r.w < 90;
-      const art = Math.min(scale * (narrow ? 0.72 : 1), i ? 9 : (r.w - gap * 0.6) / 100);
-      // On narrow landings the second scissor lift would not fit.
-      if (i === 1) part.m1.lastChild.style.display = r.w < 150 ? "none" : "";
-      move("m" + i, r.l + (r.w - gap) / 2 - (i === 1 && r.w >= 150 ? 22 * art : 0), r.y - 1, art);
+      const room = r.w - gap, mid = r.l + room / 2, y = r.y - 1;
+      // Width of the drawing on each landing; the signs may lean out over the stairs before them.
+      const size = [100, 168, 116, 166][i], spare = [gap * 0.4, 0, 9999, 44][i];
+      const art = Math.min(scale * (narrow ? 0.72 : 1), narrow && i ? 9 : (room + spare) / size);
+      if (i === 1) {
+        move("m1", mid - 54 * art, y, art);
+        move("truck", mid + (narrow ? 0 : 34 * art), y, art);
+      } else if (i === 3) {
+        const post = r.l + room - 96 * art;
+        move("m3", post, y, art);
+        move("spider", narrow ? mid : post + 42 * art, y, art);
+        signs.forEach((g) => { g.lastChild.style.display = art < 0.85 ? "none" : ""; });
+      } else move("m" + i, mid, y, art);
+      // A phone has room for one machine per landing; the lift he rides is the scissor lift.
+      if (i === 1 || i === 3) part["m" + i].style.display = narrow ? "none" : "";
     });
-    signWidth = rect[3].w < 90 ? 0.5 : 1; // short boards where the landing is narrow
-    signs.forEach((g) => { g.lastChild.style.display = scale < 0.85 ? "none" : ""; });
     const low = rect[3], top = rect[4];
     lift = { x: low.r - wide / 2 - 2 * scale, y: low.y, from: DECK, to: (low.y - top.y) / scale };
     const deckY = low.y - DECK * scale;
@@ -204,12 +215,18 @@
 
     // Machines wake up as he reaches them.
     part.gate.setAttribute("stroke-dashoffset", (1 - clamp(ms / 1600)).toFixed(3));
-    const fleet = go(1, 1300);
-    [["1", fleet, 70], ["2", clamp(fleet * 1.3 - 0.3), 52]].forEach(([k, p, high]) => {
-      const h = 22 + (high - 22) * p, s = scissor(24, h, 3);
-      set("s" + k, s.arms);
-      set("t" + k, s.deck + rails(24, h, 18));
-    });
+    const high = 22 + 48 * go(1, 1300), small = scissor(24, high, 3);
+    set("stack1", small.arms);
+    set("deck1", small.deck + rails(24, high, 18));
+    const cage = (tip) => "M" + num(tip[0]) + " " + num(tip[1] + 5) + "h16v-17h-16zm0-8.5h16";
+    const mix = (p, a, b) => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p];
+    const tr = go(1, 1900), truckTip = mix(tr, [30, -46], [32, -102]);
+    set("truckBoom", line([-35, -28], mix(tr, [-4, -42], [-12, -74]), truckTip));
+    set("truckCage", cage(truckTip));
+    const sp = go(3, 1700), foot = 19 + 14 * sp, spiderTip = mix(sp, [12, -36], [34, -106]);
+    set("legs", "M-12-17L" + num(-foot + 6) + "-21L" + num(-foot) + " 0M" + num(-foot - 4) + " 0h8M12-17L" + num(foot - 6) + "-21L" + num(foot) + " 0M" + num(foot - 4) + " 0h8");
+    set("spiderBoom", line([0, -22], mix(sp, [-14, -34], [27, -54]), spiderTip));
+    set("spiderCage", cage(spiderTip));
     const b = go(2, 1500);
     const elbow = [-20 + 14 * b, -24 - 38 * b], tip = [elbow[0] + 46 + 4 * b, elbow[1] + 6 - 30 * b];
     set("base", "M-44-10H4V-20H-44zM-34-6a4 4 0 1 0 .1 0M-6-6a4 4 0 1 0 .1 0M-32-20v-6h18v6");
@@ -217,9 +234,9 @@
     set("cage", "M" + num(tip[0]) + " " + num(tip[1] + 6) + "h18v-20h-18zm0-10h18");
     signs.forEach((g, k) => {
       const p = ease(clamp((ms - times[3] - k * 170) / 350));
-      g.setAttribute("transform", "scale(" + (p * signWidth).toFixed(3) + " 1)");
+      g.setAttribute("transform", "scale(" + p.toFixed(3) + " 1)");
     });
-    ["m1", "m2", "m3"].forEach((m, k) => part[m].setAttribute("opacity", (0.45 + 0.55 * go(k + 1, 500)).toFixed(2)));
+    [["m1", 1], ["truck", 1], ["m2", 2], ["m3", 3], ["spider", 3]].forEach(([m, k]) => part[m].setAttribute("opacity", (0.45 + 0.55 * go(k, 500)).toFixed(2)));
 
     // The lift waits low, rides up with him, and stays up.
     const ride = ease(clamp((ms - lift.start) / RIDE));
