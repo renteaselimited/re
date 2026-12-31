@@ -17,7 +17,7 @@
     email: "info@rentease.co",       // TODO: confirm address
     // Requests from the website's forms become leads in this Odoo's CRM.
     odooUrl: "https://rentease-international-llp1.odoo.com",
-    // Careers requests are emailed here instead. Odoo only emails an address it has signed: the signature is the
+    // Careers requests are emailed here instead, once careersSignature is set. Odoo only emails an address it has signed: the signature is the
     // hidden website_form_signature field of an Odoo form whose recipient is exactly this address (see SYNC-GUIDE.md).
     careersEmail: "hr@rentease.co",
     careersSignature: ""
@@ -573,16 +573,23 @@
     region: "Region", business: "Business", name: "Name", company: "Company", phone: "Mobile", email: "Email", site: "Site / city",
     message: "Message", whatsapp_ok: "Reply on WhatsApp" };
 
-  /* Careers requests: Odoo emails them, with the resume attached, to CONFIG.careersEmail. No CRM lead is made. */
-  function sendCareers(name, email, fields, resume) {
-    if (!CONFIG.careersSignature) return Promise.reject(new Error("careersSignature is not set"));
+  /* Careers requests: Odoo emails them, with the resume attached, to CONFIG.careersEmail.
+     Until careersSignature is set they become CRM leads like the other requests, with the resume attached to the lead. */
+  function sendCareers(fields, get, resume) {
+    const subject = "Careers application – " + get("Name");
+    const lines = fields.concat([["Resume file", resume ? resume.name + " (attached)" : "Not provided"]]);
+    if (!CONFIG.careersSignature) {
+      return sendToOdoo({
+        name: subject, contact_name: get("Name"), partner_name: get("Company"), phone: get("Mobile"), email_from: get("Email"),
+        description: lines.map(function (f) { return f[0] + ": " + f[1]; }).join("\n"), Resume: resume,
+      });
+    }
     const mail = {
       email_to: CONFIG.careersEmail, website_form_signature: CONFIG.careersSignature,
-      subject: "Careers application – " + name, email_from: email, Resume: resume,
+      subject: subject, email_from: get("Email"), Resume: resume,
     };
     // Odoo lists every other field in the email body as "label : value", and adds email_from itself.
-    fields.forEach(function (f) { if (f[0] !== QUOTE_LABELS.email) mail[f[0]] = f[1]; });
-    mail["Resume file"] = resume ? resume.name + " (attached)" : "Not provided";
+    lines.forEach(function (f) { if (f[0] !== QUOTE_LABELS.email) mail[f[0]] = f[1]; });
     return postOdooForm("mail.mail", mail);
   }
 
@@ -607,7 +614,7 @@
     const subject = "Website request: " + (get("Request type") || "quote") + (get("Model") || get("Equipment") ? " – " + (get("Model") || get("Equipment")) : "") + " – " + (get("Company") || get("Name"));
     const body = fields.map(function (f) { return f[0] + ": " + f[1]; }).join("\n");
     if ($('input[name="request_type"]:checked', form).value === "careers") {
-      return sendCareers(get("Name"), get("Email"), fields, $("#f-resume", form).files[0]);
+      return sendCareers(fields, get, $("#f-resume", form).files[0]);
     }
     return sendToOdoo({
       name: subject, contact_name: get("Name"), partner_name: get("Company"),
