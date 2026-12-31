@@ -19,7 +19,7 @@
     odooUrl: "https://rentease-international-llp1.odoo.com",
     // Careers requests are emailed here instead, once careersSignature is set. Odoo only emails an address it has signed: the signature is the
     // hidden website_form_signature field of an Odoo form whose recipient is exactly this address (see SYNC-GUIDE.md).
-    careersEmail: "hr@rentease.co",
+    careersEmail: "hr1@rentease.co",
     careersSignature: ""
   };
 
