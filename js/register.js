@@ -46,7 +46,7 @@
         ["Mobile", value("reg-mobile")],
         ["Company", value("reg-company")],
         ["Job title", value("reg-job")],
-        ["GST number", value("reg-gst").toUpperCase() || "not given"],
+        ["GST number", value("reg-gst").toUpperCase()],
         ["Permanent address", address("perm")],
         ["Delivery address", same.checked ? "same as permanent address" : address("del")]
       ].map(function (line) { return line[0] + ": " + line[1]; }).join("\n")
