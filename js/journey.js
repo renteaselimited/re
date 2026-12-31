@@ -103,7 +103,7 @@
       const narrow = r.w < 90;
       const room = r.w - gap, mid = r.l + room / 2, y = r.y - 1;
       // Width of the drawing on each landing; the signs may lean out over the stairs before them.
-      const size = [100, 168, 116, 166][i], spare = [gap * 0.4, 0, 9999, 44][i];
+      const size = [100, 168, 116, 166][i], spare = [gap * 0.4, 0, 9999, 34][i];
       const art = Math.min(scale * (narrow ? 0.72 : 1), narrow && i ? 9 : (room + spare) / size);
       if (i === 1) {
         move("m1", mid - 54 * art, y, art);
@@ -112,7 +112,7 @@
         const post = r.l + room - 96 * art;
         move("m3", post, y, art);
         move("spider", narrow ? mid : post + 42 * art, y, art);
-        signs.forEach((g) => { g.lastChild.style.display = art < 0.85 ? "none" : ""; });
+        signs.forEach((g) => { g.lastChild.style.display = art < 0.78 ? "none" : ""; });
       } else move("m" + i, mid, y, art);
       // A phone has room for one machine per landing; the lift he rides is the scissor lift.
       if (i === 1 || i === 3) part["m" + i].style.display = narrow ? "none" : "";
