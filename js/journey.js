@@ -45,8 +45,9 @@
   // Units: the figure is about 112 tall, feet at y = 0, facing right.
   const front = layer(
     '<g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">' +
-      // 2017 Mumbai: the Gateway of India
-      '<g data-p="m0"><path data-p="gate" pathLength="1" stroke-dasharray="1" d="M-48 0V-46H-26V-58H26V-46H48V0M-48-38H-26M26-38H48M-26 0V-58M26 0V-58M-15 0V-26A15 17 0 0 1 15-26V0M-42 0V-18A5 6 0 0 1-32-18V0M32 0V-18A5 6 0 0 1 42-18V0M-26-50H26M-26-58V-74M-18-58V-74M18-58V-74M26-58V-74M-29-74H-15M15-74H29M-26-74Q-22-84-18-74M18-74Q22-84 26-74M-14-58Q0-78 14-58"/></g>' +
+      // 2017 Navi Mumbai: its towers, and a flamingo from the Thane Creek wetlands
+      '<g data-p="m0"><path data-p="gate" pathLength="1" stroke-dasharray="1" d="M-49 0V-52H-31V0M-31-34H-29V-78L-20-86-11-78V0M-11-46H6V0M-43-42h6M-43-32h6M-43-22h6M-43-12h6M-23-68h6M-23-56h6M-23-44h6M-23-32h6M-23-20h6M-5-36h5M-5-26h5M-5-16h5"/>' +
+        '<path data-p="bird" pathLength="1" stroke-dasharray="1" stroke="#FFB3B5" stroke-width="2.6" d="M29 0V-32M29-16L37-22 30-29M23 0H33M13-36Q22-52 36-47C46-43 42-31 30-31Q20-31 13-36M39-44C52-52 30-62 36-73Q41-80 47-74L49-66 45-69"/></g>' +
       // 2018 fleet growth: a scissor lift and a truck-mounted lift, 2020 Niftylift: a boom
       '<g data-p="m1"><path data-p="stack1"/><path data-p="deck1" stroke="' + RED + '" stroke-width="3"/></g>' +
       '<g data-p="truck"><path d="M-50-13H18V-21H-50zM18-13V-37H33L44-25V-13zM24-31H31L37-25H24zM-43-21v-7h16v7M-36-11.5a5.5 5.5 0 1 0 .1 0M32-11.5a5.5 5.5 0 1 0 .1 0" fill="#4A4949"/><path data-p="truckBoom" stroke-width="4"/><path data-p="truckCage" stroke="' + RED + '" stroke-width="3"/></g>' +
@@ -214,7 +215,7 @@
     const go = (i, dur) => ease(clamp((ms - times[i]) / dur));
 
     // Machines wake up as he reaches them.
-    part.gate.setAttribute("stroke-dashoffset", (1 - clamp(ms / 1600)).toFixed(3));
+    ["gate", "bird"].forEach((name, k) => part[name].setAttribute("stroke-dashoffset", (1 - clamp((ms - k * 500) / 1400)).toFixed(3)));
     const high = 22 + 48 * go(1, 1300), small = scissor(24, high, 3);
     set("stack1", small.arms);
     set("deck1", small.deck + rails(24, high, 18));
