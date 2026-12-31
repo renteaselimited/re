@@ -67,6 +67,11 @@
   const DRAFT_TTL = 24 * 60 * 60 * 1000;
   const PRODUCTS = (function () {
     try {
+      // Visitors never have a draft, so nothing is saved for them.
+      if (!localStorage.getItem(DRAFT_KEY)) {
+        localStorage.removeItem(DRAFT_AT_KEY);
+        return Array.isArray(window.RE_PRODUCTS) ? window.RE_PRODUCTS : [];
+      }
       let at = parseInt(localStorage.getItem(DRAFT_AT_KEY) || "0", 10);
       if (!at) { // draft saved before timestamps existed: give it one grace period, then it expires
         at = Date.now();
@@ -767,6 +772,87 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- cookie choice ----------
+     Asks every visitor to accept or reject optional cookies, and adds a "Cookie settings" link to each footer.
+     The site sets no optional cookies today. Anything added later (Google Analytics, ad pixels...) must load only through
+       window.REConsent.whenAccepted(function () { ...load it here... });
+     and must be listed in cookie-policy.html. */
+  const COOKIE_KEY = "re-world:cookie-choice";
+  const COOKIE_TTL = 365 * 24 * 60 * 60 * 1000; // ask again after a year
+  let cookieChoice = (function () {
+    try {
+      const saved = JSON.parse(localStorage.getItem(COOKIE_KEY));
+      if (saved && (saved.choice === "accepted" || saved.choice === "rejected") && Date.now() - saved.at < COOKIE_TTL) return saved.choice;
+    } catch (e) { /* no storage: ask on each page */ }
+    return "";
+  })();
+  const onCookiesAccepted = [];
+  window.REConsent = Object.freeze({
+    choice: function () { return cookieChoice; }, // "accepted", "rejected" or "" (not chosen yet)
+    whenAccepted: function (fn) { if (cookieChoice === "accepted") fn(); else onCookiesAccepted.push(fn); }
+  });
+
+  function setupCookieChoice() {
+    const policyLink = $('.re-footer__base a[href$="cookie-policy.html"]');
+    const policyHref = policyLink ? policyLink.getAttribute("href") : "cookie-policy.html";
+    let box = null;
+    let opener = null;
+
+    function fit() { // keeps the WhatsApp button clear of the box on phones
+      if (box) document.documentElement.style.setProperty("--re-cookie-h", box.offsetHeight + "px");
+    }
+    function close() {
+      box.remove();
+      box = null;
+      document.body.classList.remove("has-cookie-box");
+      window.removeEventListener("resize", fit);
+      if (opener) opener.focus();
+      opener = null;
+    }
+    function choose(choice) {
+      const withdrawn = cookieChoice === "accepted" && choice === "rejected";
+      cookieChoice = choice;
+      try { localStorage.setItem(COOKIE_KEY, JSON.stringify({ choice: choice, at: Date.now() })); } catch (e) { /* ignore */ }
+      close();
+      if (choice === "accepted") onCookiesAccepted.splice(0).forEach(function (fn) { fn(); });
+      if (withdrawn) location.reload(); // stops anything that was already running
+    }
+    function open(from) {
+      opener = from || null;
+      if (!box) {
+        box = document.createElement("section");
+        box.className = "re-cookie";
+        box.tabIndex = -1;
+        box.setAttribute("aria-labelledby", "re-cookie-title");
+        box.innerHTML = '<h2 class="re-cookie__title" id="re-cookie-title">Your cookie choice</h2>' +
+          '<p>Can we use optional cookies on this website, for example to count visits? If you reject, we save only what the site needs to work. Read our <a href="' + esc(policyHref) + '">cookie policy</a>.</p>' +
+          (cookieChoice ? '<p class="re-cookie__now">Your current choice: <strong>' + cookieChoice + '</strong></p>' : '') +
+          '<div class="re-cookie__actions"><button type="button" class="re-btn re-btn--ink" data-cookie="rejected">Reject</button>' +
+          '<button type="button" class="re-btn re-btn--amber" data-cookie="accepted">Accept</button></div>';
+        $$("[data-cookie]", box).forEach(function (button) {
+          button.addEventListener("click", function () { choose(button.dataset.cookie); });
+        });
+        const skip = $(".re-skip");
+        if (skip) skip.after(box); else document.body.prepend(box);
+        document.body.classList.add("has-cookie-box");
+        window.addEventListener("resize", fit);
+        fit();
+      }
+      if (from) box.focus();
+    }
+
+    if (policyLink) {
+      const item = document.createElement("li");
+      item.innerHTML = '<button type="button" class="re-cookie-link">Cookie settings</button>';
+      policyLink.closest("li").after(item);
+    }
+    $$(".re-cookie-link").forEach(function (link) {
+      link.hidden = false;
+      link.addEventListener("click", function () { open(link); });
+    });
+    if (!cookieChoice) open();
+  }
+
   /* ---------- boot ---------- */
   /* Shown only in the browser that has an unpublished draft from admin.html. */
   function showDraftNotice() {
@@ -844,6 +930,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     showDraftNotice();
+    setupCookieChoice();
     renderNews();
     applyConfig(document);
     start(document);

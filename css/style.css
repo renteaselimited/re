@@ -783,3 +783,22 @@ html,body{overflow-x:clip}
 .re-more__count{font-size:.9rem;color:var(--re-steel);margin:0 0 .75rem}
 .re-ruler__mark{min-height:24px}
 .re-tabs-family__list{display:contents}
+
+/* ---------- cookie choice (js/main.js) ---------- */
+/* Below the header (50) so the phone menu opens over it, above the WhatsApp button and the compare bar. */
+.re-cookie{position:fixed;left:20px;bottom:20px;z-index:46;width:min(430px,calc(100vw - 40px));background:var(--re-white);color:var(--re-ink);border:1px solid var(--re-line);border-top:3px solid var(--re-accent);border-radius:var(--re-radius);padding:1.1rem 1.25rem 1.25rem;box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:.92rem;line-height:1.5}
+.re-cookie:focus{outline:none}
+.re-cookie p{margin:0 0 .9rem}
+.re-cookie__title{font-family:var(--re-f-display);font-weight:700;font-size:1.3rem;line-height:1.1;margin:0 0 .45rem}
+.re-cookie__actions{display:flex;gap:.6rem}
+.re-cookie__actions .re-btn{flex:1}
+.re-cookie-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.re-cookie-link:hover{text-decoration:underline}
+.re-legal-content .re-cookie-link{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.re-footer__base{padding-bottom:4.5rem} /* room for the WhatsApp button, so it never covers these links */
+@media (max-width:767.98px){
+  .re-cookie{left:0;right:0;bottom:0;width:auto;border-width:3px 0 0;padding:1rem 1.25rem calc(1rem + env(safe-area-inset-bottom))}
+  .has-cookie-box .re-wa{bottom:calc(var(--re-cookie-h,0px) + 14px)}
+  .re-footer__base ul{flex-wrap:wrap;gap:.6rem 1.5rem}
+}
+@media print{.re-cookie{display:none}}
