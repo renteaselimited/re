@@ -15,7 +15,7 @@ Run it after editing the config, the header or footer in about.html, or those se
 index.html. The Odoo sync runs it too, so a machine published in Odoo gets a page and an
 unpublished one loses it. Spare parts (RE Parts) are for logged-in customers and never included.
 
-Product "extra" values are not shown: the sync currently stores Odoo's internal numbers there.
+Product "extra" values are not shown on these pages; the product view in index.html lists them.
 Only the Python standard library is used.
 """
 from __future__ import annotations
@@ -73,8 +73,13 @@ def type_name(key, text):
     return TYPES[key]["name"].lower()
 
 
+def brand_name(text):
+    """Range names are shown with a hyphen (RE-Lift, RE-Used); the data keeps Odoo's own category names."""
+    return re.sub(r"\bRE ?(Lift|Move|Weld|Power|Used|Parts)\b", r"RE-\1", text)
+
+
 def tidy_model(name):
-    name = re.sub(r"\s*\(.*$", "", name).strip()
+    name = brand_name(re.sub(r"\s*\(.*$", "", name).strip())
     first, _, rest = name.partition(" ")
     # Used machines are typed in capitals in Odoo; JLG, MEC and TCA really are initials.
     if rest and first in ("GENIE", "HAULOTTE", "MANITOU", "SKYJACK", "TEUPEN", "AICHI"):
@@ -109,9 +114,12 @@ def load_products():
             title = f"{model} {what}"
         if used:
             title = f"Used {title}"
-        slug = slugify(title)
+        # The address only has the height when the Odoo name has it, so filling in a height in Odoo never moves a page.
+        height = f"{p['h']} m " if p.get("h") and not re.search(rf"\b0*{re.escape(str(p['h']))}\s*m\b", full, re.I) else ""
+        address = title.replace(f" {height}", " ", 1) if height else title
+        slug = slugify(address)
         if slug in seen:  # two listings with the same facts: keep both, told apart by Odoo's own id
-            slug = slugify(f"{title} {p['odooUrl'].rsplit('-', 1)[-1]}")
+            slug = slugify(f"{address} {p['odooUrl'].rsplit('-', 1)[-1]}")
         seen.add(slug)
         products.append({**p, "key": key, "kind": boom_kind(full) if key == "boom" else None, "model": model,
                          "used": used, "title": title, "what": what, "typeName": type_name(key, full),
@@ -348,7 +356,7 @@ def type_page(shell, t, products, rentals):
     if new:
         body.append(section("New equipment", f"New {t['plural'].lower()} for sale", grid(map(sale_card, new))))
     if used:
-        body.append(section("RE Used", f"Used {t['plural'].lower()} for sale", grid(map(sale_card, used))))
+        body.append(section("RE-Used", f"Used {t['plural'].lower()} for sale", grid(map(sale_card, used))))
     if rent:
         body.append(section("Rental fleet", f"{t['plural']} for rent", grid(map(rent_card, rent)), anchor="rent-fleet"))
     where = ('<p>Depots in Navi Mumbai, Mumbai, Bangalore, Gujarat, Kolkata, Noida and Indore, with a sales and service network covering 200+ cities.</p>'
@@ -366,13 +374,13 @@ def type_page(shell, t, products, rentals):
 def model_page(shell, p, products, rentals):
     parent = TYPES[p["kind"] or p["key"]]
     heights = f" {p['h']} m height class." if p.get("h") else ""
-    status = "Inspected used machine" if p["used"] else f"New from the {p['family']} range"
+    status = "Inspected used machine" if p["used"] else f"New from the {brand_name(p['family'])} range"
     # Short enough for Google to show whole, with the model first because that's what people type.
     title = p["title"] + " for sale"
     page = {"title": title + (" | RE World" if len(title) < 55 else ""),
             "description": f"{p['title']} for sale in India.{heights} {status}. Get a price from RE World."}
     trail = [HOME, HUB, (parent["plural"], parent["file"]), (p["model"], p["file"])]
-    rows = [("Model", p["model"]), ("Type", p["typeName"].capitalize()), ("Range", p["family"]), ("Condition", "Used" if p["used"] else "New"),
+    rows = [("Model", p["model"]), ("Type", p["typeName"].capitalize()), ("Range", brand_name(p["family"])), ("Condition", "Used" if p["used"] else "New"),
             ("Height class", f"{p['h']} m" if p.get("h") else ""), ("Power", POWER.get(p.get("power"), ""))]
     table = "".join(f'<tr><th scope="row">{k}</th><td>{esc(v)}</td></tr>' for k, v in rows if v)
     spec_link = link("buy", p["model"]) + "&amp;msg=" + urllib.parse.quote("Please send the full spec sheet", safe="")

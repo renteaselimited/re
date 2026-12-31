@@ -49,13 +49,13 @@
     spider:  { label: "Spider lift", icon: "i-spider", blurb: "Tracked spider lift that fits through narrow access and sets up on outriggers on delicate or uneven ground." },
     truck:   { label: "Truck-mounted lift", icon: "i-truck", blurb: "Boom on a road-going truck chassis. Drives between jobs and sets up quickly for street, façade and utility work." },
     pallet:  { label: "Pallet truck", icon: "i-pallet", blurb: "Battery pallet truck for moving loads in warehouses and plants." },
-    weld:    { label: "Welding equipment", icon: "i-weld", blurb: "Welding equipment from the RE Weld range." },
-    forklift: { label: "Forklift", icon: "i-pallet", blurb: "Forklift from the RE Move range." },
-    stacker: { label: "Stacker", icon: "i-mast", blurb: "Stacker from the RE Move range." },
+    weld:    { label: "Welding equipment", icon: "i-weld", blurb: "Welding equipment from the RE-Weld range." },
+    forklift: { label: "Forklift", icon: "i-pallet", blurb: "Forklift from the RE-Move range." },
+    stacker: { label: "Stacker", icon: "i-mast", blurb: "Stacker from the RE-Move range." },
     duct:    { label: "Duct lift", icon: "i-mast", blurb: "Duct lift for raising ducts, pipes and panels into place." },
     deck:    { label: "Deck rider", icon: "i-scissor", blurb: "Ride-on deck platform." },
     climber: { label: "Mast climber", icon: "i-mast", blurb: "Mast climbing work platform for façade work." },
-    power:   { label: "Power station", icon: "i-power", blurb: "Site power from the RE Power range." }
+    power:   { label: "Power station", icon: "i-power", blurb: "Site power from the RE-Power range." }
   };
   const POWER = { lithium: "Lithium battery", battery: "Battery electric", electric: "Electric", diesel: "Diesel", hybrid: "Hybrid" };
 
@@ -87,19 +87,28 @@
   const byId = function (id) { return PRODUCTS.find(function (p) { return p.id === id; }); };
   const hLabel = function (p) { return p.hText || (p.h ? p.h + " m" : "—"); };
   const typeOf = function (p) { return TYPES[p.type] || { label: "Equipment", icon: "i-power", blurb: "" }; };
+  // Extra specifications from Odoo, without the ones the site already shows in its own words.
+  const extraKeys = function (p) { return Object.keys(p.extra || {}).filter(function (k) { return !(p.power && k === "Power"); }); };
   const productArt = function (p, fallbackIcon) {
-    return p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : icon(fallbackIcon);
+    return p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(brandName(p.name)) + '" loading="lazy">' : icon(fallbackIcon);
   };
 
   const LOCATIONS = [
     { name: "Navi Mumbai head office and depot", kind: "Head office", area: "Nerul MIDC, Navi Mumbai, Maharashtra", region: "West", services: ["Sales", "Rental", "Service", "Training", "Parts"] },
-    { name: "Bangalore depot", kind: "Depot", area: "Bangalore, Karnataka", region: "South", services: ["Rental", "Service"] },
+    { name: "Mumbai depot", kind: "Depot", area: "Khalapur, Raigad, Maharashtra", region: "West", services: ["Sales", "Rental", "Service"] },
+    { name: "Bangalore depot", kind: "Depot", area: "Dasanapura Hobli, Bangalore, Karnataka", region: "South", services: ["Sales", "Rental", "Service"] },
+    { name: "Gujarat depot", kind: "Depot", area: "Sanand, Ahmedabad, Gujarat", region: "West", services: ["Sales", "Rental", "Service"] },
+    { name: "Kolkata depot", kind: "Depot", area: "Singur, Hooghly, West Bengal", region: "East", services: ["Sales", "Rental", "Service"] },
+    { name: "Noida depot", kind: "Depot", area: "Greater Noida, Uttar Pradesh", region: "North", services: ["Sales", "Rental", "Service"] },
+    { name: "Indore depot", kind: "Depot", area: "Rau Pithampur Road, Indore, Madhya Pradesh", region: "Central", services: ["Sales", "Rental", "Service"] },
     { name: "Haripuram depot", kind: "Depot", area: "Haripuram, Andhra Pradesh", region: "South", services: ["Rental", "Service"] }
   ];
 
   /* ---------- helpers ---------- */
   const $ = function (s, r) { return (r || document).querySelector(s); };
   const $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  // Range names are shown with a hyphen (RE-Lift, RE-Used). The data and the links keep Odoo's own category names.
+  const brandName = function (s) { return String(s).replace(/\bRE ?(Lift|Move|Weld|Power|Used|Parts)\b/g, "RE-$1"); };
   const esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   const icon = function (id, cls) { return '<svg class="' + (cls || "") + '" aria-hidden="true"><use href="#' + id + '"/></svg>'; };
   const waLink = function (text) { return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text || CONFIG.whatsappText); };
@@ -188,13 +197,13 @@
     }
     picks.forEach(function (p, i) {
       const len = 26 + (i % 2) * 70;
-      html += '<button type="button" class="re-ruler__mark" style="bottom:' + (p.h / MAX * 100) + "%;--len:" + len + "px;--rd:" + (750 + i * 55) + 'ms" data-id="' + p.id + '"><b>' + esc(p.name) + "</b><em>" + p.h + " m</em></button>";
+      html += '<button type="button" class="re-ruler__mark" style="bottom:' + (p.h / MAX * 100) + "%;--len:" + len + "px;--rd:" + (750 + i * 55) + 'ms" data-id="' + p.id + '"><b>' + esc(brandName(p.name)) + "</b><em>" + p.h + " m</em></button>";
     });
     track.innerHTML = html;
     const show = function (p) {
       $$(".re-ruler__mark", track).forEach(function (b) { b.classList.toggle("is-active", b.dataset.id === p.id); });
       const floors = Math.round(p.h / 3);
-      out.innerHTML = "<strong>" + esc(p.name) + "</strong>" +
+      out.innerHTML = "<strong>" + esc(brandName(p.name)) + "</strong>" +
         '<a href="#product?m=' + p.id + '">View machine</a>' +
         "<span>" + typeOf(p).label + " · " + hLabel(p) + " class · about " + floors + " storeys</span>";
     };
@@ -250,7 +259,7 @@
         list.map(function (p, i) {
           return '<li><a class="re-pick' + (i === 0 ? " re-pick--first" : "") + '" href="#product?m=' + p.id + '">' +
             (i === 0 ? '<span class="re-pick__tag">Closest fit</span>' : '<span class="re-pick__tag">Also fits</span>') +
-            icon(typeOf(p).icon) + "<strong>" + esc(p.name) + "</strong><span>" + [typeOf(p).label, hLabel(p), POWER[p.power]].filter(Boolean).join(" · ") + "</span></a></li>";
+            icon(typeOf(p).icon) + "<strong>" + esc(brandName(p.name)) + "</strong><span>" + [typeOf(p).label, hLabel(p), POWER[p.power]].filter(Boolean).join(" · ") + "</span></a></li>";
         }).join("") + "</ul>";
     };
     form.addEventListener("input", run);
@@ -275,14 +284,14 @@
     const specs = [];
     if (p.h) specs.push(["Height class", hLabel(p)]);
     if (p.power) specs.push(["Power", POWER[p.power]]);
-    if (p.extra) Object.keys(p.extra).slice(0, 1).forEach(function (k) { specs.push([k, p.extra[k]]); });
+    extraKeys(p).slice(0, 1).forEach(function (k) { specs.push([k, p.extra[k]]); });
     const checked = compare.ids.indexOf(p.id) !== -1 ? " checked" : "";
     return '<article class="re-card">' +
-      '<a class="re-card__art" href="#product?m=' + p.id + '" tabindex="-1" aria-hidden="true">' + productArt(p, t.icon) + '<span class="re-card__fam">' + esc(p.family) + "</span></a>" +
+      '<a class="re-card__art" href="#product?m=' + p.id + '" tabindex="-1" aria-hidden="true">' + productArt(p, t.icon) + '<span class="re-card__fam">' + esc(brandName(p.family)) + "</span></a>" +
       '<div class="re-card__body"><p class="re-card__type">' + t.label + "</p>" +
-      '<h3 class="re-card__model"><a href="#product?m=' + p.id + '">' + esc(p.name) + "</a>" + (p.suffix ? "<small>" + esc(p.suffix) + "</small>" : "") + "</h3>" +
-      '<dl class="re-card__specs">' + specs.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl>" +
-      '<div class="re-card__actions"><a class="re-btn re-btn--ink re-btn--sm" href="#contact?type=buy&amp;model=' + encodeURIComponent(p.name) + '">Get price</a>' +
+      '<h3 class="re-card__model"><a href="#product?m=' + p.id + '">' + esc(brandName(p.name)) + "</a>" + (p.suffix ? "<small>" + esc(p.suffix) + "</small>" : "") + "</h3>" +
+      '<dl class="re-card__specs">' + specs.map(function (s) { return "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      '<div class="re-card__actions"><a class="re-btn re-btn--ink re-btn--sm" href="#contact?type=buy&amp;model=' + encodeURIComponent(brandName(p.name)) + '">Get price</a>' +
       '<a class="re-link" href="#product?m=' + p.id + '">Details</a>' +
       '<label class="re-check"><input type="checkbox" data-compare="' + p.id + '"' + checked + "> Compare</label></div></div></article>";
   }
@@ -290,13 +299,15 @@
   register("catalog", function (root) {
     const tabs = $('[data-re="catalog-family"]');
     const grid = $("[data-grid]", root);
+    const more = $("[data-more]", root);
+    const PAGE_SIZE = 24;
     const count = $(".re-catalog__count", root);
     const typeBox = $('[data-filter="type"]', root);
     const powerBox = $('[data-filter="power"]', root);
     const qInput = $('[data-filter="q"]', root);
     const minh = $('select[name="minh"]', root);
     const sort = $('select[name="sort"]', root);
-    const state = { family: "all", types: [], powers: [], q: "" };
+    const state = { family: "all", types: [], powers: [], q: "", limit: PAGE_SIZE };
 
     const buildFilters = function () {
       typeBox.innerHTML = Object.keys(TYPES).map(function (k) {
@@ -312,7 +323,7 @@
 
     // Everything a visitor might type: model, full Odoo name, family, type, power, specs.
     const haystack = function (p) {
-      const parts = [p.name, p.id, p.fullName, p.family, p.description, hLabel(p)];
+      const parts = [p.name, p.id, p.fullName, p.family, brandName(p.name), brandName(p.family), p.description, hLabel(p)];
       const t = typeOf(p);
       parts.push(t.label);
       if (p.power) parts.push(POWER[p.power] || p.power);
@@ -322,7 +333,7 @@
 
     const emptyFor = {
       "RE Used": ["Used stock changes every week.", "Tell us the type and height you need and we'll send you this week's list of inspected ex-fleet machines on WhatsApp.", "Get the used list"],
-      "RE Power": ["Power stations are quoted to your site's load.", "Tell us what you need to run and for how long, and we'll recommend a model.", "Ask about RE Power"]
+      "RE Power": ["Power stations are quoted to your site's load.", "Tell us what you need to run and for how long, and we'll recommend a model.", "Ask about RE-Power"]
     };
 
     const render = function () {
@@ -349,18 +360,32 @@
         grid.classList.remove("is-refresh"); void grid.offsetWidth; grid.classList.add("is-refresh");
         if (window.REFX) window.REFX.scan(grid);
       };
+      more.hidden = true;
       if (!list.length) {
         const e = emptyFor[state.family] || ["No machines match those filters.", "Clear a filter, or tell us the job and we'll suggest a machine.", "Ask our team"];
-        paint('<div class="re-empty"><h3 class="re-h3">' + e[0] + "</h3><p>" + e[1] + '</p><div class="re-actions"><a class="re-btn re-btn--amber" href="' + waLink(e[2] + " (" + state.family + ")") + '" target="_blank" rel="noopener">' + icon("i-chat", "re-ico") + e[2] + ' on WhatsApp</a><a class="re-btn re-btn--line" href="#contact?type=buy">Use the quote form</a></div></div>');
+        paint('<div class="re-empty"><h3 class="re-h3">' + e[0] + "</h3><p>" + e[1] + '</p><div class="re-actions"><a class="re-btn re-btn--amber" href="' + waLink(e[2] + " (" + brandName(state.family) + ")") + '" target="_blank" rel="noopener">' + icon("i-chat", "re-ico") + e[2] + ' on WhatsApp</a><a class="re-btn re-btn--line" href="#contact?type=buy">Use the quote form</a></div></div>');
         return;
       }
-      let html = list.map(productCard).join("");
+      // The first machines only; the button under the list shows more. New filters start again.
+      const view = [state.family, state.types, state.powers, h, q, s].join("|");
+      if (view !== state.view) { state.view = view; state.limit = PAGE_SIZE; }
+      const shown = Math.min(state.limit, list.length);
+      more.hidden = shown === list.length;
+      $(".re-more__count", more).textContent = "Showing " + shown + " of " + list.length;
+      let html = list.slice(0, shown).map(productCard).join("");
       if (state.family === "RE Move" || (state.family === "all" && state.types.indexOf("pallet") !== -1)) {
-        html += '<div class="re-card re-card--info"><p class="re-eyebrow">Also in RE Move</p><h3 class="re-h3">Forklifts, stackers and duct lifts</h3><p class="re-small">Ask for current models and lead times.</p><a class="re-link" href="#contact?type=buy&amp;equip=RE Move material handling">Ask about RE Move ' + icon("i-arrow", "re-ico") + "</a></div>";
+        html += '<div class="re-card re-card--info"><p class="re-eyebrow">Also in RE-Move</p><h3 class="re-h3">Forklifts, stackers and duct lifts</h3><p class="re-small">Ask for current models and lead times.</p><a class="re-link" href="#contact?type=buy&amp;equip=RE-Move material handling">Ask about RE-Move ' + icon("i-arrow", "re-ico") + "</a></div>";
       }
       paint(html);
     };
 
+    $("button", more).addEventListener("click", function () {
+      const from = state.limit;
+      state.limit += PAGE_SIZE;
+      render();
+      const next = $$(".re-card__model a", grid)[from];
+      if (next) next.focus({ preventScroll: true });
+    });
     tabs.addEventListener("click", function (e) { const b = e.target.closest("button"); if (!b) return; state.family = b.dataset.family; render(); });
     let qTimer;
     qInput.addEventListener("input", function () {
@@ -416,7 +441,7 @@
       const on = compare.ids.length > 0;
       root.classList.toggle("is-open", on);
       document.body.classList.toggle("has-compare", on);
-      chips.innerHTML = compare.ids.map(function (id) { return "<li>" + esc(byId(id).name) + (byId(id).suffix ? " " + byId(id).suffix : "") + ' <button type="button" data-remove="' + id + '" aria-label="Remove ' + esc(byId(id).name) + '">×</button></li>'; }).join("");
+      chips.innerHTML = compare.ids.map(function (id) { return "<li>" + esc(brandName(byId(id).name)) + (byId(id).suffix ? " " + byId(id).suffix : "") + ' <button type="button" data-remove="' + id + '" aria-label="Remove ' + esc(brandName(byId(id).name)) + '">×</button></li>'; }).join("");
       $('[data-action="open"]', root).disabled = compare.ids.length < 2;
     };
     root.addEventListener("click", function (e) {
@@ -427,12 +452,12 @@
       if (a.dataset.action === "open") {
         const ps = compare.ids.map(byId);
         const keys = {};
-        ps.forEach(function (p) { if (p.extra) Object.keys(p.extra).forEach(function (k) { keys[k] = 1; }); });
-        const rows = [["Family", function (p) { return p.family; }], ["Type", function (p) { return typeOf(p).label; }], ["Height class", hLabel], ["Power", function (p) { return POWER[p.power] || "—"; }]]
+        ps.forEach(function (p) { extraKeys(p).forEach(function (k) { keys[k] = 1; }); });
+        const rows = [["Family", function (p) { return brandName(p.family); }], ["Type", function (p) { return typeOf(p).label; }], ["Height class", hLabel], ["Power", function (p) { return POWER[p.power] || "—"; }]]
           .concat(Object.keys(keys).map(function (k) { return [k, function (p) { return (p.extra && p.extra[k]) || "—"; }]; }));
-        table.innerHTML = "<thead><tr><th></th>" + ps.map(function (p) { return '<th scope="col">' + esc(p.name) + (p.suffix ? " " + esc(p.suffix) : "") + "</th>"; }).join("") + "</tr></thead><tbody>" +
-          rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th>" + ps.map(function (p) { return "<td>" + esc(r[1](p)) + "</td>"; }).join("") + "</tr>"; }).join("") +
-          '<tr><th scope="row"></th>' + ps.map(function (p) { return '<td><a class="re-btn re-btn--ink re-btn--sm" href="#contact?type=buy&amp;model=' + encodeURIComponent(p.name) + '">Get price</a></td>'; }).join("") + "</tr></tbody>";
+        table.innerHTML = "<thead><tr><th></th>" + ps.map(function (p) { return '<th scope="col">' + esc(brandName(p.name)) + (p.suffix ? " " + esc(p.suffix) : "") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th>" + ps.map(function (p) { return "<td>" + esc(r[1](p)) + "</td>"; }).join("") + "</tr>"; }).join("") +
+          '<tr><th scope="row"></th>' + ps.map(function (p) { return '<td><a class="re-btn re-btn--ink re-btn--sm" href="#contact?type=buy&amp;model=' + encodeURIComponent(brandName(p.name)) + '">Get price</a></td>'; }).join("") + "</tr></tbody>";
         dlg.showModal();
       }
     });
@@ -459,34 +484,34 @@
       }
       if (!p) { root.innerHTML = '<section class="re-product"><div class="container"><p>No products are published yet.</p></div></section>'; return; }
       const t = typeOf(p);
-      document.title = p.name + " " + t.label.toLowerCase() + " | RE World";
-      const rows = [["Model", p.name + (p.suffix ? " (" + p.suffix + ")" : "")], ["Family", p.family], ["Type", t.label]];
+      document.title = brandName(p.name) + " " + t.label.toLowerCase() + " | RE World";
+      const rows = [["Model", brandName(p.name) + (p.suffix ? " (" + p.suffix + ")" : "")], ["Family", brandName(p.family)], ["Type", t.label]];
       if (p.h) rows.push(["Height class", hLabel(p)]);
       if (p.power) rows.push(["Power", POWER[p.power]]);
-      if (p.extra) Object.keys(p.extra).forEach(function (k) { rows.push([k, p.extra[k]]); });
-      const key = [["Height class", hLabel(p)], ["Power", POWER[p.power] || "—"], ["Family", p.family]];
+      extraKeys(p).forEach(function (k) { rows.push([k, p.extra[k]]); });
+      const key = [["Height class", hLabel(p)], ["Power", POWER[p.power] || "—"], ["Family", brandName(p.family)]];
       const related = PRODUCTS.filter(function (x) { return x.type === p.type && x.id !== p.id; }).slice(0, 3);
       root.innerHTML =
         '<section class="re-product"><div class="container">' +
-        '<nav class="re-crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#buy?family=' + encodeURIComponent(p.family) + '">' + esc(p.family) + '</a><span>/</span><span aria-current="page">' + esc(p.name) + "</span></nav>" +
+        '<nav class="re-crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#buy?family=' + encodeURIComponent(p.family) + '">' + esc(brandName(p.family)) + '</a><span>/</span><span aria-current="page">' + esc(brandName(p.name)) + "</span></nav>" +
         '<div class="row g-5"><div class="col-lg-6"><div class="re-product__art">' + productArt(p, t.icon) +
-        '<div class="re-product__plate"><span>' + esc(p.name) + "</span><span>" + t.label + "</span></div>" +
+        '<div class="re-product__plate"><span>' + esc(brandName(p.name)) + "</span><span>" + t.label + "</span></div>" +
         (p.image ? "" : '<p class="re-product__photo-note">Product photos and video go here.</p>') + '</div></div>' +
-        '<div class="col-lg-6"><p class="re-product__type">' + t.label + "</p><h1>" + esc(p.name) + (p.suffix ? ' <small class="re-muted" style="font-size:.45em">' + esc(p.suffix) + "</small>" : "") + "</h1>" +
+        '<div class="col-lg-6"><p class="re-product__type">' + t.label + "</p><h1>" + esc(brandName(p.name)) + (p.suffix ? ' <small class="re-muted" style="font-size:.45em">' + esc(p.suffix) + "</small>" : "") + "</h1>" +
         '<p class="re-lead">' + esc(p.description || t.blurb) + "</p>" +
         '<dl class="re-ledger">' + key.map(function (k) { return "<div><dt>" + k[0] + "</dt><dd>" + esc(k[1]) + "</dd></div>"; }).join("") + "</dl>" +
-        '<div class="re-actions"><a class="re-btn re-btn--amber re-btn--lg" href="#contact?type=buy&amp;model=' + encodeURIComponent(p.name) + '">Get a price</a>' +
-        (p.family === "RELift" ? '<a class="re-btn re-btn--line re-btn--lg" href="#contact?type=rent&amp;model=' + encodeURIComponent(p.name) + '">Rent this machine</a>' : "") +
-        '<a class="re-btn re-btn--line re-btn--lg" href="' + waLink("Hi, I'd like details on the " + p.name) + '" target="_blank" rel="noopener">' + icon("i-chat", "re-ico") + "WhatsApp</a></div>" +
+        '<div class="re-actions"><a class="re-btn re-btn--amber re-btn--lg" href="#contact?type=buy&amp;model=' + encodeURIComponent(brandName(p.name)) + '">Get a price</a>' +
+        (p.family === "RELift" ? '<a class="re-btn re-btn--line re-btn--lg" href="#contact?type=rent&amp;model=' + encodeURIComponent(brandName(p.name)) + '">Rent this machine</a>' : "") +
+        '<a class="re-btn re-btn--line re-btn--lg" href="' + waLink("Hi, I'd like details on the " + brandName(p.name)) + '" target="_blank" rel="noopener">' + icon("i-chat", "re-ico") + "WhatsApp</a></div>" +
         '<div class="re-tabs" data-re="tabs"><div class="re-tabs__list" role="tablist" aria-label="Product information">' +
         '<button role="tab" id="pt-spec" aria-controls="pp-spec" aria-selected="true">Specifications</button>' +
         '<button role="tab" id="pt-doc" aria-controls="pp-doc" aria-selected="false" tabindex="-1">Documents</button>' +
         '<button role="tab" id="pt-sup" aria-controls="pp-sup" aria-selected="false" tabindex="-1">Support</button></div>' +
         '<div class="re-tabs__panel" role="tabpanel" id="pp-spec" aria-labelledby="pt-spec"><table class="re-spec"><tbody>' +
-        rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("") +
-        '</tbody></table><p class="re-small">Need outreach, load chart or dimensions? <a href="#contact?type=buy&amp;model=' + encodeURIComponent(p.name) + '&amp;msg=' + encodeURIComponent("Please send the full spec sheet") + '">Request the full spec sheet</a>.</p></div>' +
+        rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("") +
+        '</tbody></table><p class="re-small">Need outreach, load chart or dimensions? <a href="#contact?type=buy&amp;model=' + encodeURIComponent(brandName(p.name)) + '&amp;msg=' + encodeURIComponent("Please send the full spec sheet") + '">Request the full spec sheet</a>.</p></div>' +
         '<div class="re-tabs__panel" role="tabpanel" id="pp-doc" aria-labelledby="pt-doc" hidden><ul class="re-ticks"><li>Spec sheet and load chart</li><li>Operator manual</li><li>Service schedule</li></ul>' +
-        '<a class="re-btn re-btn--ink" href="#contact?type=buy&amp;model=' + encodeURIComponent(p.name) + '&amp;msg=' + encodeURIComponent("Please send the documents") + '">Send me the documents</a></div>' +
+        '<a class="re-btn re-btn--ink" href="#contact?type=buy&amp;model=' + encodeURIComponent(brandName(p.name)) + '&amp;msg=' + encodeURIComponent("Please send the documents") + '">Send me the documents</a></div>' +
         '<div class="re-tabs__panel" role="tabpanel" id="pp-sup" aria-labelledby="pt-sup" hidden><ul class="re-ticks"><li>Manufacturer-backed warranty</li><li>Genuine parts from RE</li><li>Maintenance plans and 24/7 breakdown line</li><li>Operator and demonstration training on delivery</li></ul>' +
         '<a class="re-link" href="#services">See services ' + icon("i-arrow", "re-ico") + "</a></div></div></div></div>" +
         (related.length ? '<div class="re-section__head" style="margin-top:4rem"><div><p class="re-eyebrow">Same type</p><h2 class="re-h2">Related machines</h2></div></div><div class="re-grid">' + related.map(productCard).join("") + "</div>" : "") +
@@ -549,21 +574,22 @@
     message: "Message", whatsapp_ok: "Reply on WhatsApp" };
 
   /* Careers requests: Odoo emails them, with the resume attached, to CONFIG.careersEmail. No CRM lead is made. */
-  function sendCareers(subject, email, fields, resume) {
+  function sendCareers(name, email, fields, resume) {
     if (!CONFIG.careersSignature) return Promise.reject(new Error("careersSignature is not set"));
     const mail = {
       email_to: CONFIG.careersEmail, website_form_signature: CONFIG.careersSignature,
-      subject: subject, email_from: email, Resume: resume,
+      subject: "Careers application – " + name, email_from: email, Resume: resume,
     };
     // Odoo lists every other field in the email body as "label : value", and adds email_from itself.
     fields.forEach(function (f) { if (f[0] !== QUOTE_LABELS.email) mail[f[0]] = f[1]; });
+    mail["Resume file"] = resume ? resume.name + " (attached)" : "Not provided";
     return postOdooForm("mail.mail", mail);
   }
 
   function quoteFields(form) {
     const fields = [];
     $$("input,select,textarea", form).forEach(function (el) {
-      if (el.disabled || !el.name || el.type === "file" || (el.type === "radio" && !el.checked)) return;
+      if (el.disabled || !el.name || el.name === "re_check" || el.type === "file" || (el.type === "radio" && !el.checked)) return;
       const label = el.type === "radio" && el.id ? form.querySelector('label[for="' + el.id + '"]') : null;
       const value = el.type === "checkbox" ? (el.checked ? "Yes" : "No") : label ? label.textContent.trim() : el.value.trim();
       if (value) fields.push([QUOTE_LABELS[el.name] || el.name, value]);
@@ -571,13 +597,17 @@
     return fields;
   }
 
+  // Hidden field that people never see: only automated spam fills it in.
+  function looksLikeSpam(form) { const trap = $('[name="re_check"]', form); return !!(trap && trap.value); }
+
   function sendQuote(form) {
+    if (looksLikeSpam(form)) return Promise.resolve();
     const fields = quoteFields(form);
     const get = function (label) { const f = fields.find(function (x) { return x[0] === label; }); return f ? f[1] : ""; };
     const subject = "Website request: " + (get("Request type") || "quote") + (get("Model") || get("Equipment") ? " – " + (get("Model") || get("Equipment")) : "") + " – " + (get("Company") || get("Name"));
     const body = fields.map(function (f) { return f[0] + ": " + f[1]; }).join("\n");
     if ($('input[name="request_type"]:checked', form).value === "careers") {
-      return sendCareers(subject, get("Email"), fields, $("#f-resume", form).files[0]);
+      return sendCareers(get("Name"), get("Email"), fields, $("#f-resume", form).files[0]);
     }
     return sendToOdoo({
       name: subject, contact_name: get("Name"), partner_name: get("Company"),
@@ -591,6 +621,7 @@
     const input = $('input[type="email"]', form), button = $('button[type="submit"]', form), msg = $(".re-newsletter__msg", form);
     form.addEventListener("submit", function () {
       const email = input.value.trim();
+      if (looksLikeSpam(form)) { form.reset(); return; }
       button.disabled = true;
       sendToOdoo({ name: "Newsletter sign-up – " + email, email_from: email, description: "Signed up for the newsletter on the website's News page." })
         .then(function () { form.reset(); msg.textContent = "Thanks, you're signed up."; })
@@ -685,7 +716,7 @@
       setType(type);
       if (p.model) { const m = $("#f-model", form); if (m) m.value = p.model; }
       if (p.equip) {
-        $$('select[name="equipment"]', form).forEach(function (s) { Array.prototype.forEach.call(s.options, function (o) { if (o.text === p.equip) s.value = o.value || o.text; }); });
+        $$('select[name="equipment"]', form).forEach(function (s) { Array.prototype.forEach.call(s.options, function (o) { if (o.text === brandName(p.equip)) s.value = o.value || o.text; }); });
       }
       if (p.svc) $("#f-svc", form).value = p.svc;
       if (p.course) $("#f-course", form).value = p.course;

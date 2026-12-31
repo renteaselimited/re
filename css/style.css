@@ -22,7 +22,7 @@
   --re-line:rgba(74,73,73,.18);
   --re-line-strong:rgba(74,73,73,.9);
   --re-ok:#1F7A4A;
-  --re-wa:#1E9E55;
+  --re-wa:#187A42;
   --re-danger:#A8321E;
 
   --re-f-display:"Archivo Narrow","Arial Narrow","Roboto Condensed",sans-serif;
@@ -246,7 +246,7 @@ main:focus{outline:none}
 .re-ruler__readout strong{font-family:var(--re-f-display);font-size:1.5rem;line-height:1}
 .re-ruler__readout span{font-size:.85rem;color:rgba(255,255,255,.7)}
 .re-ruler__readout a{grid-row:span 2;color:var(--re-accent-soft);font-weight:600;text-decoration:none;border-bottom:1.5px solid}
-@media(max-width:991px){.re-ruler{min-height:520px}}
+@media(max-width:991px){.re-ruler{min-height:580px}}
 
 /* ---------- routes ---------- */
 .re-routes{border-bottom:1px solid var(--re-line)}
@@ -368,9 +368,9 @@ main:focus{outline:none}
 .re-catalog__count{font-family:var(--re-f-mono);font-size:.8rem;color:var(--re-steel);margin:0}
 .re-sort{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--re-steel)}
 .re-sort .re-input{width:auto;min-width:210px;padding:.45rem 2.2rem .45rem .6rem}
-.re-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--re-line);border-left:1px solid var(--re-line)}
-@media(max-width:1199px){.re-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:575px){.re-grid{grid-template-columns:1fr}}
+.re-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--re-line);border-left:1px solid var(--re-line)}
+@media(max-width:1199px){.re-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575px){.re-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:991px){.re-filters{position:static;display:grid;grid-template-columns:1fr 1fr;gap:1rem}}
 
 .re-card{display:flex;flex-direction:column;border-right:1px solid var(--re-line);border-bottom:1px solid var(--re-line);background:transparent;transition:background .15s}
@@ -381,7 +381,7 @@ main:focus{outline:none}
 .re-card__fam{position:absolute;top:1.25rem;left:1.25rem;font-family:var(--re-f-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;background:var(--re-ink);color:var(--re-paper);padding:.2rem .45rem}
 .re-card__body{display:flex;flex-direction:column;flex:1;padding:.5rem 1.25rem 1.25rem}
 .re-card__type{font-size:.82rem;color:var(--re-steel);margin:0 0 .15rem}
-.re-card__model{font-family:var(--re-f-mono);font-weight:500;font-size:1.25rem;margin:0 0 .75rem;letter-spacing:-.01em}
+.re-card__model{font-family:var(--re-f-mono);font-weight:500;font-size:1.25rem;margin:0 0 .75rem;letter-spacing:-.01em;overflow-wrap:anywhere}
 .re-card__model a{text-decoration:none}
 .re-card__model a:hover{text-decoration:underline;text-decoration-color:var(--re-accent);text-decoration-thickness:2px}
 .re-card__model small{font-family:var(--re-f-body);font-size:.78rem;color:var(--re-steel);font-weight:500;margin-left:.35rem}
@@ -515,7 +515,7 @@ textarea.re-input{resize:vertical;min-height:110px}
 .re-contact{list-style:none;display:grid;gap:1.25rem}
 .re-contact li{display:grid;grid-template-columns:24px 1fr;gap:.85rem;align-items:start}
 .re-contact .re-ico{width:22px;height:22px;color:var(--re-accent-soft);margin-top:.2rem}
-.re-contact span{display:block;font-family:var(--re-f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.re-contact span{display:block;font-family:var(--re-f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .re-contact a{color:var(--re-paper);font-weight:600;font-size:1.05rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
 .re-contact a span{display:inline;font:inherit;letter-spacing:0;text-transform:none;color:inherit}
 .re-contact a:hover{color:var(--re-accent-soft);border-color:var(--re-accent-soft)}
@@ -768,3 +768,14 @@ html,body{overflow-x:clip}
 .re-account__form fieldset .re-check{margin-bottom:.75rem}
 .re-account__form .re-input+.re-small{display:block;margin-top:.3rem}
 @media(min-width:992px){.re-account{align-items:start}}
+
+/* ---------- Form notes, spam trap, catalogue paging ---------- */
+.re-form__privacy{font-size:.85rem;color:var(--re-steel);margin:0 0 1rem}
+.re-newsletter .re-form__privacy{color:rgba(255,255,255,.85);margin:.75rem 0 0;flex-basis:100%}
+.re-newsletter .re-form__privacy a{color:inherit}
+.re-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.re-more{text-align:center;padding:2rem 0 0}
+.re-more[hidden]{display:none}
+.re-more__count{font-size:.9rem;color:var(--re-steel);margin:0 0 .75rem}
+.re-ruler__mark{min-height:24px}
+.re-tabs-family__list{display:contents}

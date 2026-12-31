@@ -24,7 +24,7 @@ Quote and parts forms ──► Odoo website form ──► new lead in CRM
 | Home page news | The blog's public feed (`/blog/resources-32/feed`), newest 3 posts |
 | Careers: open positions, openings, Apply links | Jobs published in Odoo Recruitment (`/jobs`). Apply opens Odoo's own application form, which takes the resume. |
 
-These stay in the website files, because Odoo has no public page for them: contact numbers (in `js/main.js`, `CONFIG`), depots, the RE Parts catalogue and the static page text.
+These stay in the website files, because Odoo has no public page for them: contact numbers (in `js/main.js`, `CONFIG`), depots and the static page text.
 
 ## Setup
 
@@ -49,7 +49,7 @@ From then on the sync runs **every hour**. It changes the site only when somethi
 ### 3. Quote requests into Odoo CRM
 The quote and parts forms post to Odoo's public website form (`/website/form/crm.lead`), the same one Odoo's own `/get-a-quote` page uses. Each request becomes a lead in CRM. No API key is needed; the Odoo address is `CONFIG.odooUrl` in `js/main.js`.
 
-- **Careers requests** (contact form, Careers option) don't become leads. Odoo emails them to `CONFIG.careersEmail`, with the resume PDF attached. Odoo refuses to email an address it hasn't signed, so to change the address: in Odoo, make a page with a form whose action is "Send an E-mail" to the new address (no Cc or Bcc), publish it, and copy the value of its hidden `website_form_signature` field to `CONFIG.careersSignature` in `js/main.js`.
+- **Careers requests** (contact form, Careers option) don't become leads. Odoo emails them to `CONFIG.careersEmail`, with the resume PDF attached. Odoo refuses to email an address it hasn't signed, so to change the address: in Odoo, set the new address as the recipient of any form whose action is "Send an E-mail" (no Cc or Bcc) on a published page, save, and copy the value of its hidden `website_form_signature` field to `CONFIG.careersSignature` in `js/main.js`. The Odoo form can then go back to its old recipient, because the signature keeps working.
 - **Newsletter sign-ups** (News page) arrive as leads named "Newsletter sign-up – <email>".
 - **Which sales team gets the leads** is set in Odoo's website settings (default sales team and salesperson).
 - **The website can't read Odoo's answer.** It shows an error only when Odoo is unreachable, so after changing CRM or website form settings in Odoo, send a test request and check it arrives.
@@ -106,7 +106,7 @@ sitemap), so a category you add or publish in Odoo is picked up on the next
 sync without editing `sync-config.json`:
 
 - A discovered category is grouped under its nearest configured family
-  (e.g. a new `RE Parts` sub-category still shows as family "RE Parts"), so
+  (e.g. a new `RE Used` sub-category still shows as family "RE Used"), so
   the Buy tabs don't multiply.
 - Anything in the Rentease subtree joins the rental fleet. Its tab key is
   derived from the slug; for a proper tab label/icon, add an entry to
@@ -190,4 +190,4 @@ each machine type page. `tools/build_seo.py` turns it into pages, `sitemap.xml` 
 - **When the site moves to its own domain,** change `base_url` in `tools/seo-config.json` and run the script.
 - **Google Search Console:** put the code from its "HTML tag" option in `google_site_verification`, run the
   script and publish. Then submit `sitemap.xml` in Search Console.
-- **Spare parts** are for logged-in customers, so they never get a page or a sitemap entry.
+- **Spare parts** are for logged-in customers, so they never get a page or a sitemap entry. The sync skips every family listed under `login_only_families` in `tools/sync-config.json`.

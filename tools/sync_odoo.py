@@ -311,14 +311,14 @@ def read_family(fetcher, family, max_pages):
 def read_product_page(doc):
     detail = doc.find(attr_is("id", "product_details")) or doc
     heading = detail.find(lambda n: n.tag == "h1" and n.get("itemprop") == "name") or detail.find(tag_is("h1"))
+    # The page's "description" meta tag is no use here: Odoo fills it from the page's banner text.
     description_node = doc.find(lambda n: n.get("itemprop") == "description")
-    meta = doc.find(lambda n: n.tag == "meta" and n.get("name") == "description")
-    description = (description_node.text() if description_node else "") or (meta.get("content") if meta else "")
+    description = (description_node.text() if description_node else "") or product_description(doc)
 
     specs = {}
 
     def add_spec(label, value):
-        label, value = label.strip().rstrip(":"), value.strip()
+        label, value = label.strip().rstrip(":"), value.replace("\u200b", "").strip()
         if label and value and label.lower() not in {k.lower() for k in specs} and len(label) < 60 and len(value) < 120:
             specs[label] = value
 
@@ -331,9 +331,10 @@ def read_product_page(doc):
     for block in doc.find_all(lambda n: "variant_attribute" in n.classes or n.get("data-attribute_name")):
         label = block.get("data-attribute_name") or (block.find(lambda n: "attribute_name" in n.classes or n.tag in {"strong", "label"}) or Node("x")).text()
         options = block.find_all(lambda n: n.tag in {"option", "input"} and n.get("type") != "hidden")
-        chosen = next((o for o in options if "selected" in o.attrs or "checked" in o.attrs), options[0] if len(options) == 1 else None)
-        if chosen is not None:
-            add_spec(label, chosen.get("data-value_name") or chosen.text() or chosen.get("value"))
+        # A used machine can be on offer in several versions (such as several years): list them all.
+        # Never fall back to the option's own value: that is Odoo's internal number, not something to show.
+        values = [(o.get("data-value-name") or o.get("data-value_name") or o.get("title") or o.text()).strip() for o in options]
+        add_spec(label, ", ".join(dict.fromkeys(v for v in values if v)))
 
     images = []
     for img in doc.find_all(tag_is("img")):
@@ -342,6 +343,45 @@ def read_product_page(doc):
         if src and "/web/image/" in src and (in_gallery or img.get("itemprop") == "image") and src not in images:
             images.append(src)
     return {"name": heading.text() if heading else "", "description": description.strip(), "specs": specs, "images": images}
+
+
+def product_description(doc):
+    """The team's own description, from the product data Odoo puts in the page for search engines."""
+    for script in doc.find_all(lambda n: n.tag == "script" and n.get("type") == "application/ld+json"):
+        try:
+            data = json.loads("".join(c for c in script.children if isinstance(c, str)))
+        except ValueError:
+            continue
+        for entry in data if isinstance(data, list) else [data]:
+            if isinstance(entry, dict) and entry.get("@type") in ("Product", "ProductGroup") and entry.get("description"):
+                text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(str(entry["description"])))).strip()
+                # These pages sell machines, so a text written for the rental page would mislead.
+                # A few words are a slogan from the page, not a description.
+                return "" if re.match(r"(rent|hire)\b", text, re.I) or len(text) < 40 else text
+    return ""
+
+
+def spec_height(specs):
+    """Working height in metres from the product page, for machines whose name doesn't say."""
+    match = re.match(r"\s*(\d+(?:\.\d+)?)\s*(?:m|mtrs?|met(?:er|re)s?)?\s*$", specs.get("Working Height", ""), re.I)
+    height = float(match.group(1)) if match else 0
+    return (int(height) if height.is_integer() else height) if 2 <= height <= 100 else None
+
+
+BAD_SPECS = set()  # machines with a specification that was left out
+
+
+def spec_problem(label, value):
+    """Why a specification can't be right, or None. Wrong ones are left off the site."""
+    if label.strip().upper() == "YOM":
+        years = re.findall(r"\d+", value)
+        if not years or any(not 1980 <= int(y) <= time.localtime().tm_year + 1 for y in years):
+            return "not a year"
+    if re.search(r"height|capacity", label, re.I):
+        number = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*", value)
+        if number and "height" in label.lower() and float(number.group(1)) > 100:
+            return "not a height"
+    return None
 
 
 def ancestors(node):
@@ -518,6 +558,14 @@ def to_site_product(item, page, base_url):
         "odooUrl": urllib.parse.urljoin(base_url + "/", item["path"].lstrip("/")),
         "fullName": item["name"],
     }
+    for label, value in list(product["extra"].items()):
+        problem = spec_problem(label, value)
+        if problem:
+            BAD_SPECS.add(item["slug"])
+            log.warning(f"  left out {label} '{value}' of {item['name']}: {problem}")
+            del product["extra"][label]
+    if not product["h"] and product_type not in NO_HEIGHT_TYPES:
+        product["h"] = spec_height(product["extra"])
     if model and facts["power"] == "diesel" and not model.startswith("RED") and re.search(r"diesel", item["name"], re.I):
         product["suffix"] = "Diesel"
     if not product["power"]:  # take it from the product page when the name doesn't say
@@ -812,6 +860,9 @@ def main():
         elif url not in configured_names:
             families.append({"name": family_label(url, meta, discovered, configured_names),
                              "url": url, "auto": True})
+    # Families for logged-in customers only (spare parts) must never reach the public website files.
+    login_only = set(config["login_only_families"])
+    families = [f for f in families if f["name"] not in login_only]
     # Children first, roots last: a machine listed in both keeps its specific category.
     auto_rent.sort(key=lambda c: -len(c["ancestors"]))
     rent_categories += auto_rent
@@ -870,6 +921,10 @@ def main():
     if len(products) < config["min_products"]:
         log.error(f"Only {len(products)} products read from Odoo; keeping the current files. Is {base} reachable?")
         sys.exit(1)
+    # Many wrong specifications at once means Odoo's pages changed, not a typing mistake. GitHub emails the owner when a sync fails.
+    if len(BAD_SPECS) > 10 and not args.force:
+        log.error(f"{len(BAD_SPECS)} machines have specifications that can't be right; keeping the current files.")
+        sys.exit(1)
     # A machine Odoo still lists must open: if not, "not found" answers prove nothing about the missing ones.
     if not any(fetcher.is_public(p["odooUrl"]) for p in products[:3]):
         log.error("Odoo lists products but their pages don't open; keeping the current files.")
@@ -881,7 +936,8 @@ def main():
             return []
         return keep_if_public(fetcher, current, previous, config["parallel_requests"])
 
-    before, before_rentals = previous_records(PRODUCTS_FILE), previous_records(RENTALS_FILE)
+    before = [p for p in previous_records(PRODUCTS_FILE) if p["family"] not in login_only]
+    before_rentals = previous_records(RENTALS_FILE)
     kept_products = missing_records(products, before, products_unread)
     kept_rentals = missing_records(rentals, before_rentals, rentals_unread)
     products = unique_ids(products + kept_products)
