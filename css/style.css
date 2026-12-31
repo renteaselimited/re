@@ -527,6 +527,10 @@ textarea.re-input{resize:vertical;min-height:110px}
 .re-footer__h{font-family:var(--re-f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.9rem}
 .re-footer ul{list-style:none;display:grid;gap:.5rem}
 .re-footer a{text-decoration:none}
+.re-footer .re-footer__social{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0 0;padding:0}
+.re-footer__social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);color:var(--re-paper);transition:background .2s,border-color .2s}
+.re-footer__social svg{width:18px;height:18px}
+.re-footer .re-footer__social a:hover,.re-footer__social a:focus-visible{background:var(--re-accent);border-color:var(--re-accent);color:#fff}
 .re-footer ul a:hover{color:var(--re-accent-soft)}
 .re-footer__base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,.15);margin-top:3rem;padding-top:1.25rem;color:rgba(255,255,255,.6);font-size:.82rem}
 .re-footer__base p{margin:0}
